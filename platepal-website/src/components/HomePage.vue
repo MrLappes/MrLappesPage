@@ -342,7 +342,9 @@ onMounted(() => {
                   <span>GitHub</span>
                 </a>
                 <a 
-                  href="/privacy" 
+                  href="https://plate-pal-dfecc.web.app/tracker/privacy" 
+                  target="_blank"
+                  rel="noopener noreferrer"
                   class="px-4 py-2 rounded-md bg-[#e384c7] text-white hover:bg-[#d16db3] transition-colors duration-200"
                 >
                   {{ t('home.trackerProject.privacyButton') }}
@@ -357,8 +359,6 @@ onMounted(() => {
 </template>
 
 <style scoped>
-@import url('https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css');
-
 /* Make text unselectable */
 .no-select {
   -webkit-user-select: none;

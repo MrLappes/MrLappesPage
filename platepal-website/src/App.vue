@@ -424,8 +424,6 @@ const toggleTouchMode = () => {
 </template>
 
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
-
 :root {
   --primary: #e384c7;
   --secondary: #9e6593;

@@ -224,40 +224,46 @@ export default {
         "copyright": "© {year} PlatePal. Alle Rechte vorbehalten."
     },
     "privacy": {
-        "title": "Datenschutzerklärung für PlatePal Tracker",
-        "effective": "Gültig ab: 11. April 2025",
-        "intro": {
-            "title": "Einleitung",
-            "content": "Willkommen beim PlatePal Tracker. Wir respektieren Ihre Privatsphäre und setzen uns für den Schutz Ihrer persönlichen Daten ein. Diese Datenschutzerklärung erläutert, wie im Rahmen der Nutzung dieser Anwendung Ihre Daten verarbeitet werden."
+        "title": "Datenschutz",
+        "intro": "Diese Seite beschreibt, wie wir auf dieser Website Daten verarbeiten. Für unsere Apps gelten eigene Datenschutzerklärungen.",
+        "controller": {
+            "title": "Verantwortlicher",
+            "country": "Deutschland",
+            "email": "E-Mail"
         },
-        "data": {
-            "title": "Welche Daten wir sammeln und wie wir sie verwenden",
-            "camera": {
-                "title": "Kamerazugriff",
-                "content": "PlatePal Tracker benötigt Zugriff auf die Kamera Ihres Geräts. Dieser Zugriff wird ausschließlich zum Fotografieren von Speisen für Tracking-Zwecke verwendet. Alle über unsere App aufgenommenen Bilder werden zunächst lokal auf Ihrem Gerät gespeichert."
+        "apps": {
+            "title": "Apps",
+            "intro": "Für unsere Apps gelten eigene Datenschutzerklärungen:",
+            "platepal": "PlatePal (Mahlzeiten teilen)",
+            "tracker": "PlatePal Tracker (Ernährungstagebuch)",
+            "deleteAccount": "PlatePal-Konto löschen"
+        },
+        "website": {
+            "title": "Diese Website",
+            "hosting": {
+                "title": "Hosting und Server-Logs",
+                "content": "Diese Website wird bei Hostinger International Ltd., 61 Lordou Vironos Street, 6023 Larnaca, Zypern, gehostet. Beim Aufruf verarbeitet der Server technisch notwendige Daten: IP-Adresse, Datum und Uhrzeit, aufgerufene Seite, Referrer und Browserkennung (User-Agent). Das dient dem sicheren Betrieb der Website (Art. 6 Abs. 1 lit. f DSGVO). Die Logdaten werden nach spätestens 14 Tagen gelöscht. Mit dem Hoster besteht ein Vertrag zur Auftragsverarbeitung."
             },
-            "processing": {
-                "title": "Bildverarbeitung",
-                "intro": "Wenn Sie Bilder zu Chat-Konversationen in der App hinzufügen:",
-                "account": "Im Konto-Modus: Bilder können zur Verarbeitung und Analyse an die Server von OpenAI übertragen werden",
-                "custom": "Im benutzerdefinierten API-Modus: Bilder können an Ihren gewählten Drittanbieter-API-Anbieter übertragen werden",
-                "purpose": "Diese Übertragungen sind für die Speisenerkennung und die Funktionen zur Ernährungsanalyse der App notwendig."
+            "storage": {
+                "title": "Cookies und lokale Speicherung",
+                "content": "Diese Website verwendet keine Analyse- oder Tracking-Dienste und setzt für Besucher keine Cookies. Schriftarten und Icons werden von unserem eigenen Server geladen. Deine Einstellungen (Sprache, Dark Mode, Partikel-Effekte) werden nur lokal in deinem Browser gespeichert (Local Storage) und nicht an uns übertragen. Nur der Admin-Login des Rezept-Wikis setzt ein technisch notwendiges Cookie."
             },
-            "local": {
-                "title": "Lokale Datenspeicherung",
-                "intro": "PlatePal Tracker speichert die folgenden Informationen lokal auf Ihrem Gerät:",
-                "images": "Lebensmittelbilder",
-                "nutrition": "Ernährungsinformationen",
-                "logs": "Lebensmittelprotokolle und Tracking-Daten",
-                "prefs": "Benutzereinstellungen",
-                "storage": "Diese Daten werden nicht an unsere Server übertragen und verbleiben ausschließlich auf Ihrem Gerät, es sei denn, Sie teilen sie ausdrücklich über die Chat-Funktion."
+            "tools": {
+                "title": "Werkzeuge",
+                "content": "Wenn du den MP3-Konverter nutzt, wird der eingegebene Link an unseren eigenen Server (magenta.jetzt) übertragen, um die Datei zu erstellen (Art. 6 Abs. 1 lit. b DSGVO)."
+            },
+            "email": {
+                "title": "Kontakt per E-Mail",
+                "content": "Wenn du uns schreibst, verarbeiten wir deine Nachricht und E-Mail-Adresse, um deine Anfrage zu beantworten (Art. 6 Abs. 1 lit. b bzw. f DSGVO). Danach löschen wir sie, sofern keine Aufbewahrungspflicht besteht."
             }
         },
-        "contact": {
-            "title": "Kontakt",
-            "content": "Wenn Sie Fragen zu dieser Datenschutzerklärung oder unseren Datenpraktiken haben, kontaktieren Sie uns bitte unter: support[at]platepal.com"
+        "rights": {
+            "title": "Deine Rechte",
+            "content": "Du hast das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung, Datenübertragbarkeit und Widerspruch. Erteilte Einwilligungen kannst du jederzeit widerrufen. Schreib dazu an {email}.",
+            "complaint": "Außerdem kannst du dich bei einer Datenschutz-Aufsichtsbehörde beschweren, z. B. beim {authority}.",
+            "authority": "Bayerischen Landesamt für Datenschutzaufsicht (BayLDA)"
         },
-        "lastUpdated": "Zuletzt aktualisiert: 11. April 2025"
+        "effective": "Stand: 1. Oktober 2026"
     },
     "animations": {
         "particleCount": "{current}/{max} Partikel",

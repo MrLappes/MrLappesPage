@@ -224,40 +224,46 @@ export default {
         "copyright": "© {year} PlatePal. Všechna práva vyhrazena."
     },
     "privacy": {
-        "title": "Prohlášení o ochraně osobních údajů pro PlatePal Tracker",
-        "effective": "Platné od: 11. dubna 2025",
-        "intro": {
-            "title": "Úvod",
-            "content": "Vítejte v PlatePal Trackeru. Respektujeme vaše soukromí a zavazujeme se chránit vaše osobní údaje. Toto prohlášení o ochraně osobních údajů vysvětluje, jak jsou vaše údaje zpracovávány při používání této aplikace."
+        "title": "Ochrana osobních údajů",
+        "intro": "Tato stránka vysvětluje, jak zpracováváme údaje na tomto webu. Pro naše aplikace platí samostatné zásady ochrany osobních údajů.",
+        "controller": {
+            "title": "Správce",
+            "country": "Německo",
+            "email": "E-mail"
         },
-        "data": {
-            "title": "Jaké údaje shromažďujeme a jak je používáme",
-            "camera": {
-                "title": "Přístup ke kameře",
-                "content": "PlatePal Tracker vyžaduje přístup ke kameře vašeho zařízení. Tento přístup se používá výhradně k fotografování potravin pro účely sledování. Všechny snímky pořízené prostřednictvím naší aplikace jsou zpočátku uloženy lokálně na vašem zařízení."
+        "apps": {
+            "title": "Aplikace",
+            "intro": "Pro naše aplikace platí samostatné zásady ochrany osobních údajů:",
+            "platepal": "PlatePal (sdílení jídel)",
+            "tracker": "PlatePal Tracker (deník výživy)",
+            "deleteAccount": "Smazat účet PlatePal"
+        },
+        "website": {
+            "title": "Tento web",
+            "hosting": {
+                "title": "Hosting a serverové logy",
+                "content": "Tento web je hostován u společnosti Hostinger International Ltd., 61 Lordou Vironos Street, 6023 Larnaca, Kypr. Při návštěvě server zpracovává technicky nezbytné údaje: IP adresu, datum a čas, požadovanou stránku, referrer a identifikátor prohlížeče (user agent). Slouží to k bezpečnému provozu webu (čl. 6 odst. 1 písm. f GDPR). Logy jsou smazány nejpozději po 14 dnech. S hostitelem máme uzavřenou smlouvu o zpracování osobních údajů."
             },
-            "processing": {
-                "title": "Zpracování obrazu",
-                "intro": "Když přidáte obrázky do chatovacích konverzací v aplikaci:",
-                "account": "V režimu účtu: Obrázky mohou být přenášeny na servery OpenAI pro zpracování a analýzu",
-                "custom": "V režimu vlastního API: Obrázky mohou být přenášeny k vašemu zvolenému poskytovateli API třetích stran",
-                "purpose": "Tyto přenosy jsou nezbytné pro funkce rozpoznávání potravin a analýzy výživových hodnot v aplikaci."
+            "storage": {
+                "title": "Cookies a místní úložiště",
+                "content": "Tento web nepoužívá žádné analytické ani sledovací služby a návštěvníkům nenastavuje žádné cookies. Písma a ikony se načítají z našeho vlastního serveru. Vaše nastavení (jazyk, tmavý režim, efekty částic) se ukládají pouze ve vašem prohlížeči (local storage) a nejsou nám odesílána. Technicky nezbytné cookie nastavuje pouze přihlášení administrátora do receptové wiki."
             },
-            "local": {
-                "title": "Lokální ukládání dat",
-                "intro": "PlatePal Tracker ukládá následující informace lokálně na vašem zařízení:",
-                "images": "Obrázky potravin",
-                "nutrition": "Informace o výživě",
-                "logs": "Záznamy o stravování a sledovací údaje",
-                "prefs": "Uživatelské preference",
-                "storage": "Tyto údaje nejsou přenášeny na naše servery a zůstávají pouze na vašem zařízení, pokud je výslovně nesdílíte prostřednictvím chatovací funkce."
+            "tools": {
+                "title": "Nástroje",
+                "content": "Pokud použijete převodník MP3, zadaný odkaz se odešle na náš vlastní server (magenta.jetzt), aby mohl být soubor vytvořen (čl. 6 odst. 1 písm. b GDPR)."
+            },
+            "email": {
+                "title": "Kontakt e-mailem",
+                "content": "Pokud nám napíšete, zpracováváme vaši zprávu a e-mailovou adresu, abychom mohli odpovědět na váš dotaz (čl. 6 odst. 1 písm. b, resp. f GDPR). Poté je smažeme, pokud nám zákon neukládá jejich uchování."
             }
         },
-        "contact": {
-            "title": "Kontakt",
-            "content": "Pokud máte jakékoli dotazy ohledně těchto zásad ochrany osobních údajů nebo našich postupů zpracování dat, kontaktujte nás prosím na adrese: support[at]platepal.com"
+        "rights": {
+            "title": "Vaše práva",
+            "content": "Máte právo na přístup, opravu, výmaz, omezení zpracování, přenositelnost údajů a vznesení námitky. Udělený souhlas můžete kdykoli odvolat. Napište nám na {email}.",
+            "complaint": "Můžete také podat stížnost u dozorového úřadu pro ochranu osobních údajů, např. u {authority}.",
+            "authority": "Bavorského zemského úřadu pro dozor nad ochranou osobních údajů (BayLDA)"
         },
-        "lastUpdated": "Naposledy aktualizováno: 11. dubna 2025"
+        "effective": "Platné od: 1. října 2026"
     },
     "animations": {
         "particleCount": "{current}/{max} Partiklů",

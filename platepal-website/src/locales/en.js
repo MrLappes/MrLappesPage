@@ -224,40 +224,46 @@ export default {
         "copyright": "© {year} PlatePal. All rights reserved."
     },
     "privacy": {
-        "title": "Privacy Policy for PlatePal Tracker",
-        "effective": "Effective Date: April 11, 2025",
-        "intro": {
-            "title": "Introduction",
-            "content": "Welcome to PlatePal Tracker. We respect your privacy and are committed to protecting your personal data. This privacy policy explains how we handle data when you use our application."
+        "title": "Privacy",
+        "intro": "This page explains how we process data on this website. Our apps have their own privacy policies.",
+        "controller": {
+            "title": "Controller",
+            "country": "Germany",
+            "email": "Email"
         },
-        "data": {
-            "title": "Data We Collect and How We Use It",
-            "camera": {
-                "title": "Camera Access",
-                "content": "PlatePal Tracker requests permission to use your device camera. This access is used solely for taking photos of food items for tracking purposes. All images captured through our app are initially stored locally on your device."
+        "apps": {
+            "title": "Apps",
+            "intro": "Our apps have their own privacy policies:",
+            "platepal": "PlatePal (meal sharing)",
+            "tracker": "PlatePal Tracker (nutrition diary)",
+            "deleteAccount": "Delete your PlatePal account"
+        },
+        "website": {
+            "title": "This website",
+            "hosting": {
+                "title": "Hosting and server logs",
+                "content": "This website is hosted by Hostinger International Ltd., 61 Lordou Vironos Street, 6023 Larnaca, Cyprus. When you visit it, the server processes technically necessary data: IP address, date and time, requested page, referrer and browser identifier (user agent). This is needed to run the website securely (Art. 6(1)(f) GDPR). Logs are deleted after 14 days at the latest. We have a data processing agreement with the host."
             },
-            "processing": {
-                "title": "Image Processing",
-                "intro": "When you add images to chat conversations within the app:",
-                "account": "In Account Mode: Images may be transmitted to OpenAI servers for processing and analysis",
-                "custom": "In Custom API Mode: Images may be transmitted to your chosen third-party API provider",
-                "purpose": "These transmissions are necessary for the app food recognition and nutritional analysis features."
+            "storage": {
+                "title": "Cookies and local storage",
+                "content": "This website uses no analytics or tracking services and sets no cookies for visitors. Fonts and icons are served from our own server. Your settings (language, dark mode, particle effects) are stored only in your browser (local storage) and are not sent to us. Only the admin login of the recipe wiki sets a technically necessary cookie."
             },
-            "local": {
-                "title": "Local Data Storage",
-                "intro": "PlatePal Tracker stores the following information locally on your device:",
-                "images": "Food images",
-                "nutrition": "Nutritional information",
-                "logs": "Food logs and tracking data",
-                "prefs": "User preferences",
-                "storage": "This data is not transmitted to our servers and remains solely on your device unless you specifically share it through the chat feature."
+            "tools": {
+                "title": "Tools",
+                "content": "If you use the MP3 converter, the link you enter is sent to our own server (magenta.jetzt) to create the file (Art. 6(1)(b) GDPR)."
+            },
+            "email": {
+                "title": "Contact by email",
+                "content": "If you email us, we process your message and email address to answer your request (Art. 6(1)(b) or (f) GDPR). We delete them afterwards unless we are legally required to keep them."
             }
         },
-        "contact": {
-            "title": "Contact Us",
-            "content": "If you have any questions about this privacy policy or our data practices, please contact us at: support[at]platepal.com"
+        "rights": {
+            "title": "Your rights",
+            "content": "You have the right to access, rectification, erasure, restriction of processing, data portability and objection. You can withdraw consent at any time. Contact {email}.",
+            "complaint": "You can also lodge a complaint with a data protection authority, e.g. the {authority}.",
+            "authority": "Bavarian State Office for Data Protection Supervision (BayLDA)"
         },
-        "lastUpdated": "Last updated: April 11, 2025"
+        "effective": "Effective: October 1, 2026"
     },
     "animations": {
         "particleCount": "{current}/{max} particles",
