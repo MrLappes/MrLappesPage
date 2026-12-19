@@ -198,30 +198,56 @@ export default {
             "backend": "Mostly Python with FastAPI",
             "discordbots": "Regular trash-bot coder (JS and Python)"
         },
+        "apps": {
+            "title": "Apps in closed beta"
+        },
         "project": {
-            "title": "PlatePal",
-            "description": "Share what you're eating and invite others to join you. Chat with them, invite your friends, and create groups that only your friends can join.",
+            "title": "PlatePal: Share Meals",
+            "description": "Cooking too much, eating out or grabbing takeaway? Create a plate and let others join you. Chat with guests, invite friends, start groups, get reminders and rate the meal afterwards. Optional AI suggests ingredients and the 14 major EU allergens.",
             "tags": {
                 "flutter": "Flutter",
-                "social": "Social App",
-                "coming": "Coming?"
+                "android": "Android",
+                "beta": "Closed beta"
             },
-            "soon": "(maybe) Coming Soon!"
+            "joinBeta": "Join the beta",
+            "privacyButton": "Privacy policy",
+            "qrLabel": "Scan to open the internal test"
         },
         "trackerProject": {
             "title": "PlatePal Tracker",
-            "description": "An open-source calorie tracking app that helps you monitor your food intake and nutritional habits. Take photos of your meals and get AI-powered nutritional analysis instantly.",
+            "description": "A private, local-first nutrition diary. Log meals, scan barcodes or search Open Food Facts, track calories and macros against your targets, and see weight and calorie trends. No account, ads or tracking. Optional AI chat with your own OpenAI-compatible key. Works with Health Connect.",
             "tags": {
-                "openSource": "Open Source",
-                "calorie": "Calorie Tracker",
-                "react": "React Native",
+                "flutter": "Flutter",
+                "openSource": "Open Source · GPL-2.0",
+                "android": "Android",
+                "beta": "Closed beta"
             },
-            "privacyButton": "Privacy Policy"
+            "joinBeta": "Join the beta",
+            "github": "GitHub",
+            "privacyButton": "Privacy policy",
+            "qrLabel": "Scan to open the internal test"
         }
     },
     "footer": {
-        "privacy": "Privacy Policy",
+        "privacy": "Privacy",
+        "impressum": "Impressum",
+        "deleteAccount": "Delete account",
         "copyright": "© {year} PlatePal. All rights reserved."
+    },
+    "impressum": {
+        "title": "Impressum",
+        "provider": "Information pursuant to § 5 DDG",
+        "country": "Germany",
+        "email": "Email",
+        "responsible": "Responsible for content pursuant to § 18 (2) MStV",
+        "sameAddress": "address as above",
+        "disputeTitle": "Consumer dispute resolution",
+        "dispute": "We are neither willing nor obliged to participate in dispute resolution proceedings before a consumer arbitration board."
+    },
+    "notFound": {
+        "title": "Page not found",
+        "text": "This page does not exist (anymore).",
+        "home": "Back to home"
     },
     "privacy": {
         "title": "Privacy",
@@ -248,10 +274,6 @@ export default {
                 "title": "Cookies and local storage",
                 "content": "This website uses no analytics or tracking services and sets no cookies for visitors. Fonts and icons are served from our own server. Your settings (language, dark mode, particle effects) are stored only in your browser (local storage) and are not sent to us. Only the admin login of the recipe wiki sets a technically necessary cookie."
             },
-            "tools": {
-                "title": "Tools",
-                "content": "If you use the MP3 converter, the link you enter is sent to our own server (magenta.jetzt) to create the file (Art. 6(1)(b) GDPR)."
-            },
             "email": {
                 "title": "Contact by email",
                 "content": "If you email us, we process your message and email address to answer your request (Art. 6(1)(b) or (f) GDPR). We delete them afterwards unless we are legally required to keep them."
@@ -263,7 +285,7 @@ export default {
             "complaint": "You can also lodge a complaint with a data protection authority, e.g. the {authority}.",
             "authority": "Bavarian State Office for Data Protection Supervision (BayLDA)"
         },
-        "effective": "Effective: October 1, 2026"
+        "effective": "Effective: December 19, 2026"
     },
     "animations": {
         "particleCount": "{current}/{max} particles",
@@ -282,5 +304,65 @@ export default {
             "games": "Games",
             "3d": "3D Printing"
         }
+    },
+    "waubble": {
+        "nav": "Waubble",
+        "eyebrow": "Free VST3 instrument · Windows x64",
+        "subtitle": "Turn a dog growl into a wobble bass synth.",
+        "description": "Waubble is a free 64-bit Windows VST3 instrument that turns a recorded dog growl into a layered wobble bass. The dog voice is the actual wavetable oscillator — phase-warped, wave-folded and driven by a tempo-synced wobble, with a clean sine sub underneath. A small animated dog performs while it sings.",
+        "download": "Download Waubble 3.7.0",
+        "previewButton": "Preview the plugin",
+        "freeBadge": "Free download",
+        "dogCaption": "Luna — my husky",
+        "previewTitle": "Take a look",
+        "previewSubtitle": "The exact 3.7.0 editor — compact controls and the extended wobble lab.",
+        "compact": "Compact",
+        "extended": "Extended",
+        "altCompact": "Waubble 3.7.0 compact editor screenshot",
+        "altExtended": "Waubble 3.7.0 extended editor screenshot",
+        "audioTitle": "Hear it",
+        "audioSubtitle": "Two-bar demo loop rendered from the default 3.7.0 patch — 140 BPM, C2, Growl 06.",
+        "audioFootnote": "Wobble bass · mono · C2 · 140 BPM",
+        "downloadTitle": "Free download",
+        "downloadText": "Grab the latest 3.7.0 build. No installer, no account, no tracking — just the VST3 file.",
+        "specVersion": "Version",
+        "specFormat": "Format",
+        "specPlatform": "Platform",
+        "specSize": "Size",
+        "checksumLabel": "SHA-256",
+        "copyChecksum": "Copy",
+        "copied": "Copied!",
+        "downloadNote": "Free to download. Downloads are rate-limited to keep the server healthy — if you hit the limit, wait a moment and try again.",
+        "featuresTitle": "What's inside",
+        "features": {
+            "dog": {
+                "title": "Dog-voice wavetable",
+                "text": "Nine cleaned growl recordings become single-cycle wavetables. The voice you pick is the actual oscillator, with live waveform deformation."
+            },
+            "layers": {
+                "title": "Three-layer rack",
+                "text": "SUB, BODY and TOP each choose DOG, SINE, TRI, SAW or SQR with independent pitch from -24 to +24 semitones and level."
+            },
+            "wobble": {
+                "title": "Tempo-synced wobble",
+                "text": "RATE snaps from 1/32 to 4/1. The Yoi LFO phase-warps, wave-folds, pumps and sweeps a resonant filter around the growl."
+            },
+            "controls": {
+                "title": "Twist knobs only",
+                "text": "Drag vertically to turn, hold Shift for fine control, double-click to reset. Seven knobs in compact, eighteen in the extended lab."
+            }
+        },
+        "installTitle": "Install",
+        "installSteps": {
+            "step1": "Copy Waubble.vst3 into your per-user VST3 folder: C:\\Users\\You\\AppData\\Local\\Programs\\Common\\VST3\\",
+            "step2": "Or copy it to the machine-wide folder: C:\\Program Files\\Common\\VST3\\",
+            "step3": "Restart your DAW, rescan plugins if needed, then add Waubble from the VST3 instruments list."
+        },
+        "installNote": "64-bit Windows VST3 host required (e.g. FL Studio). No installer needed — the Cexsons font is embedded in the plugin.",
+        "footerNote": "Waubble was made for my own music. Free to download — downloads are rate-limited to keep the server healthy.",
+        "trademark": "VST is a trademark of Steinberg Media Technologies GmbH, registered in Europe and other countries.",
+        "inspiredBy": "Inspired by Nyasynth and Delay Lama.",
+        "lunaNote": "Starring Luna, my husky.",
+        "mobileNote": "Windows 64-bit VST3 for desktop DAWs (e.g. FL Studio) — it does not run on phones."
     }
 }

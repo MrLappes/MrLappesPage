@@ -11,7 +11,7 @@ const appLinks = [
   { key: 'privacy.apps.tracker', url: `${APP_POLICIES_BASE}/tracker/privacy` },
   { key: 'privacy.apps.deleteAccount', url: `${APP_POLICIES_BASE}/delete-account` }
 ];
-const websiteSections = ['hosting', 'storage', 'tools', 'email'];
+const websiteSections = ['hosting', 'storage', 'email'];
 
 // Animation for content
 onMounted(() => {

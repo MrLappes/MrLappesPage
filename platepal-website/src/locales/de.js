@@ -198,30 +198,56 @@ export default {
             "backend": "Meist Python mit FastAPI",
             "discordbots": "Normaler trash-bot coder (JS und Python)"
         },
+        "apps": {
+            "title": "Apps in geschlossener Beta"
+        },
         "project": {
-            "title": "PlatePal",
-            "description": "Veröffentliche, was du isst und lade andere ein, mit dir zu essen. Chatte mit ihnen, lade deine Freunde ein und erstelle Gruppen, denen nur deine Freunde beitreten können.",
+            "title": "PlatePal: Gemeinsam essen",
+            "description": "Zu viel gekocht, essen gehen oder etwas zum Mitnehmen? Erstelle eine Plate und lass andere mitessen. Chatte mit deinen Gästen, lade Freunde ein, gründe Gruppen, lass dich erinnern und bewerte das Essen danach. Optional schlägt eine KI Zutaten und die 14 Hauptallergene der EU vor.",
             "tags": {
                 "flutter": "Flutter",
-                "social": "Social App",
-                "coming": "Kommt?",
+                "android": "Android",
+                "beta": "Geschlossene Beta"
             },
-            "soon": "(vielleicht) Bald verfügbar!"
+            "joinBeta": "Beta beitreten",
+            "privacyButton": "Datenschutz",
+            "qrLabel": "Scannen, um den internen Test zu öffnen"
         },
         "trackerProject": {
             "title": "PlatePal Tracker",
-            "description": "Eine Open-Source-App zur Kalorienerfassung, die dir hilft, deine Nahrungsaufnahme und Ernährungsgewohnheiten zu überwachen. Mache Fotos von deinen Mahlzeiten und erhalte sofort KI-gestützte Ernährungsanalysen.",
+            "description": "Ein privates Ernährungstagebuch, das deine Daten auf dem Gerät speichert. Mahlzeiten erfassen, Barcodes scannen oder Open Food Facts durchsuchen, Kalorien und Makros mit deinen Zielen vergleichen sowie Gewicht und Kalorien im Verlauf sehen. Kein Konto, keine Werbung, kein Tracking. Optionaler KI-Chat mit eigenem OpenAI-kompatiblen Schlüssel. Unterstützt Health Connect.",
             "tags": {
-                "openSource": "Open Source",
-                "calorie": "Kalorien-Tracker",
-                "react": "React Native",
+                "flutter": "Flutter",
+                "openSource": "Open Source · GPL-2.0",
+                "android": "Android",
+                "beta": "Geschlossene Beta"
             },
-            "privacyButton": "Datenschutzerklärung"
+            "joinBeta": "Beta beitreten",
+            "github": "GitHub",
+            "privacyButton": "Datenschutz",
+            "qrLabel": "Scannen, um den internen Test zu öffnen"
         }
     },
     "footer": {
-        "privacy": "Datenschutzerklärung",
+        "privacy": "Datenschutz",
+        "impressum": "Impressum",
+        "deleteAccount": "Konto löschen",
         "copyright": "© {year} PlatePal. Alle Rechte vorbehalten."
+    },
+    "impressum": {
+        "title": "Impressum",
+        "provider": "Angaben gemäß § 5 DDG",
+        "country": "Deutschland",
+        "email": "E-Mail",
+        "responsible": "Verantwortlich für den Inhalt nach § 18 Abs. 2 MStV",
+        "sameAddress": "Anschrift wie oben",
+        "disputeTitle": "Verbraucherstreitbeilegung",
+        "dispute": "Wir sind nicht bereit und nicht verpflichtet, an Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle teilzunehmen."
+    },
+    "notFound": {
+        "title": "Seite nicht gefunden",
+        "text": "Diese Seite gibt es nicht (mehr).",
+        "home": "Zur Startseite"
     },
     "privacy": {
         "title": "Datenschutz",
@@ -248,10 +274,6 @@ export default {
                 "title": "Cookies und lokale Speicherung",
                 "content": "Diese Website verwendet keine Analyse- oder Tracking-Dienste und setzt für Besucher keine Cookies. Schriftarten und Icons werden von unserem eigenen Server geladen. Deine Einstellungen (Sprache, Dark Mode, Partikel-Effekte) werden nur lokal in deinem Browser gespeichert (Local Storage) und nicht an uns übertragen. Nur der Admin-Login des Rezept-Wikis setzt ein technisch notwendiges Cookie."
             },
-            "tools": {
-                "title": "Werkzeuge",
-                "content": "Wenn du den MP3-Konverter nutzt, wird der eingegebene Link an unseren eigenen Server (magenta.jetzt) übertragen, um die Datei zu erstellen (Art. 6 Abs. 1 lit. b DSGVO)."
-            },
             "email": {
                 "title": "Kontakt per E-Mail",
                 "content": "Wenn du uns schreibst, verarbeiten wir deine Nachricht und E-Mail-Adresse, um deine Anfrage zu beantworten (Art. 6 Abs. 1 lit. b bzw. f DSGVO). Danach löschen wir sie, sofern keine Aufbewahrungspflicht besteht."
@@ -263,7 +285,7 @@ export default {
             "complaint": "Außerdem kannst du dich bei einer Datenschutz-Aufsichtsbehörde beschweren, z. B. beim {authority}.",
             "authority": "Bayerischen Landesamt für Datenschutzaufsicht (BayLDA)"
         },
-        "effective": "Stand: 1. Oktober 2026"
+        "effective": "Stand: 19. Dezember 2026"
     },
     "animations": {
         "particleCount": "{current}/{max} Partikel",
@@ -282,5 +304,65 @@ export default {
             "games": "Spiele",
             "3d": "3D-Druck"
         }
+    },
+    "waubble": {
+        "nav": "Waubble",
+        "eyebrow": "Kostenloses VST3-Instrument · Windows x64",
+        "subtitle": "Mach aus einem Hunde-Knurren einen Wobble-Bass-Synth.",
+        "description": "Waubble ist ein kostenloses 64-Bit-Windows-VST3-Instrument, das aus einer aufgenommenen Hunde-Knurrung einen mehrschichtigen Wobble-Bass macht. Die Hunde-Stimme ist die eigentliche Wavetable-Oszillatorquelle — phasenverzerrt, wave-gefaltet und von einem tempo-synchronen Wobble angetrieben, mit einem sauberen Sinus-Sub darunter. Ein kleiner animierter Hund performt, während er singt.",
+        "download": "Waubble 3.7.0 herunterladen",
+        "previewButton": "Plugin ansehen",
+        "freeBadge": "Gratis-Download",
+        "dogCaption": "Luna — mein Husky",
+        "previewTitle": "Sieh es dir an",
+        "previewSubtitle": "Der echte 3.7.0-Editor — kompakte Regler und das erweiterte Wobble-Labor.",
+        "compact": "Kompakt",
+        "extended": "Erweitert",
+        "altCompact": "Waubble 3.7.0 Kompakt-Editor Screenshot",
+        "altExtended": "Waubble 3.7.0 Erweitert-Editor Screenshot",
+        "audioTitle": "Hör rein",
+        "audioSubtitle": "Zwei Takte Demo-Loop aus dem Standard-3.7.0-Patch — 140 BPM, C2, Growl 06.",
+        "audioFootnote": "Wobble-Bass · Mono · C2 · 140 BPM",
+        "downloadTitle": "Gratis-Download",
+        "downloadText": "Hol dir den aktuellen 3.7.0-Build. Kein Installer, kein Konto, kein Tracking — nur die VST3-Datei.",
+        "specVersion": "Version",
+        "specFormat": "Format",
+        "specPlatform": "Plattform",
+        "specSize": "Größe",
+        "checksumLabel": "SHA-256",
+        "copyChecksum": "Kopieren",
+        "copied": "Kopiert!",
+        "downloadNote": "Kostenlos. Downloads sind ratenbegrenzt, damit der Server gesund bleibt — wenn du ins Limit läufst, warte kurz und versuch es erneut.",
+        "featuresTitle": "Was drin ist",
+        "features": {
+            "dog": {
+                "title": "Hunde-Wavetable",
+                "text": "Neun bereinigte Knurr-Aufnahmen werden zu Single-Cycle-Wavetables. Die gewählte Stimme ist der echte Oszillator mit Live-Wellenverformung."
+            },
+            "layers": {
+                "title": "Drei-Schicht-Rack",
+                "text": "SUB, BODY und TOP wählen jeweils DOG, SINE, TRI, SAW oder SQR mit eigenem Pitch von -24 bis +24 Halbtönen und eigenem Level."
+            },
+            "wobble": {
+                "title": "Tempo-synchroner Wobble",
+                "text": "RATE rastet von 1/32 bis 4/1 ein. Der Yoi-LFO verzerrt die Phase, faltet die Welle, pumpt und fährt den resonanten Filter um das Knurren."
+            },
+            "controls": {
+                "title": "Nur Twist-Regler",
+                "text": "Vertikal ziehen zum Drehen, Shift für feine Kontrolle, Doppelklick zum Zurücksetzen. Sieben Regler kompakt, achtzehn im Extended-Labor."
+            }
+        },
+        "installTitle": "Installation",
+        "installSteps": {
+            "step1": "Kopiere Waubble.vst3 in deinen VST3-Ordner pro Benutzer: C:\\Users\\You\\AppData\\Local\\Programs\\Common\\VST3\\",
+            "step2": "Oder in den systemweiten Ordner: C:\\Program Files\\Common\\VST3\\",
+            "step3": "Starte deine DAW neu, scanne Plugins bei Bedarf neu und füge Waubble aus der VST3-Instrumentenliste hinzu."
+        },
+        "installNote": "64-Bit-Windows-VST3-Host erforderlich (z. B. FL Studio). Kein Installer nötig — die Cexsons-Schrift ist im Plugin eingebettet.",
+        "footerNote": "Waubble entstand für meine eigene Musik. Kostenloser Download — Downloads sind ratenbegrenzt, damit der Server gesund bleibt.",
+        "trademark": "VST ist eine Marke der Steinberg Media Technologies GmbH, eingetragen in Europa und anderen Ländern.",
+        "inspiredBy": "Inspiriert von Nyasynth und Delay Lama.",
+        "lunaNote": "Mit Luna, meinem Husky.",
+        "mobileNote": "Windows-64-Bit-VST3 für Desktop-DAWs (z. B. FL Studio) — läuft nicht auf Smartphones."
     }
 }

@@ -13,15 +13,22 @@ const routes = [
     name: 'Privacy',
     component: () => import('../views/PrivacyPolicy.vue') // Lazy-loaded
   },
+  { path: '/datenschutz', redirect: '/privacy' },
+  { path: '/privacy-policy', redirect: '/privacy' },
   {
-    path: '/convert-to-mp3',
-    name: 'ConvertToMP3',
-    component: () => import('../views/ConvertToMP3.vue') // Lazy-loaded
+    path: '/impressum',
+    name: 'Impressum',
+    component: () => import('../views/Impressum.vue')
   },
   {
     path: '/linktree',
     name: 'LinkTree',
     component: () => import('../views/LinkTree.vue') // Lazy-loaded
+  },
+  {
+    path: '/waubble',
+    name: 'Waubble',
+    component: () => import('../views/Waubble.vue')
   },
   // --- Recipe wiki (public) ---
   {
@@ -87,6 +94,12 @@ const routes = [
     component: () => import('../views/wiki/IngredientEditor.vue'),
     props: true,
     meta: { requiresAdmin: true }
+  },
+  { path: '/imprint', redirect: '/impressum' },
+  {
+    path: '/:pathMatch(.*)*',
+    name: 'NotFound',
+    component: () => import('../views/NotFound.vue')
   }
 ];
 

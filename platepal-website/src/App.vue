@@ -160,6 +160,15 @@ const toggleTouchMode = () => {
             Links
           </router-link>
           <router-link
+            to="/waubble"
+            class="px-3 py-1.5 rounded-md text-sm font-medium transition-colors duration-200"
+            :class="route.path === '/waubble'
+              ? 'bg-[#e27143]/15 text-[#b34a22] dark:text-[#ff9a68]'
+              : 'text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700'"
+          >
+            {{ t('waubble.nav') }}
+          </router-link>
+          <router-link
             to="/wiki"
             class="px-3 py-1.5 rounded-md text-sm font-medium transition-colors duration-200"
             :class="route.path.startsWith('/wiki')
@@ -273,7 +282,7 @@ const toggleTouchMode = () => {
       >
         <div class="space-y-5">
           <!-- Nav Links in Mobile Menu -->
-          <div class="flex gap-2 pb-1 border-b dark:border-gray-700">
+          <div class="grid grid-cols-2 gap-2 pb-1 border-b dark:border-gray-700 min-[520px]:grid-cols-4">
             <router-link
               to="/"
               @click="mobileMenuOpen = false"
@@ -293,6 +302,16 @@ const toggleTouchMode = () => {
                 : 'bg-gray-100 dark:bg-gray-700 text-gray-700 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-600'"
             >
               🔗 Links
+            </router-link>
+            <router-link
+              to="/waubble"
+              @click="mobileMenuOpen = false"
+              class="flex-1 text-center px-3 py-2 rounded-md text-sm font-medium transition-colors duration-200"
+              :class="route.path === '/waubble'
+                ? 'bg-gradient-to-r from-[#e27143] to-[#b34a22] text-white shadow'
+                : 'bg-gray-100 dark:bg-gray-700 text-gray-700 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-600'"
+            >
+              🐶 {{ t('waubble.nav') }}
             </router-link>
             <router-link
               to="/wiki"
@@ -414,8 +433,28 @@ const toggleTouchMode = () => {
             to="/privacy" 
             class="text-gray-600 hover:text-[#e384c7] dark:text-gray-300 dark:hover:text-[#e384c7] transition-colors duration-200"
           >
-            {{ t('footer.privacy', 'Privacy Policy') }}
+            {{ t('footer.privacy') }}
           </router-link>
+          <router-link
+            to="/impressum"
+            class="text-gray-600 hover:text-[#e384c7] dark:text-gray-300 dark:hover:text-[#e384c7] transition-colors duration-200"
+          >
+            {{ t('footer.impressum') }}
+          </router-link>
+          <router-link
+            to="/waubble"
+            class="text-gray-600 hover:text-[#e384c7] dark:text-gray-300 dark:hover:text-[#e384c7] transition-colors duration-200"
+          >
+            {{ t('waubble.nav') }}
+          </router-link>
+          <a
+            href="https://plate-pal-dfecc.web.app/delete-account"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="text-gray-600 hover:text-[#e384c7] dark:text-gray-300 dark:hover:text-[#e384c7] transition-colors duration-200"
+          >
+            {{ t('footer.deleteAccount') }}
+          </a>
         </div>
         <p class="text-gray-600 dark:text-gray-300">{{ t('footer.copyright', { year: new Date().getFullYear() }) }}</p>
       </div>

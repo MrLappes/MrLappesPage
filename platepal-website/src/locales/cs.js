@@ -198,30 +198,56 @@ export default {
             "backend": "Hlavně Python s FastAPI",
             "discordbots": "Normální trash-bot kódér (JS a Python)"
         },
+        "apps": {
+            "title": "Aplikace v uzavřené betě"
+        },
         "project": {
-            "title": "PlatePal",
-            "description": "Sdílej, co jíš a pozvi ostatní ke společnému jídlu. Chatuj s nimi, pozvi své přátele a vytvoř skupiny, do kterých mohou jen tví přátelé.",
+            "title": "PlatePal: Sdílení jídel",
+            "description": "Uvařil/a jsi příliš mnoho, jdeš na jídlo nebo si bereš jídlo s sebou? Vytvoř plate a pozvi ostatní. Chatuj s hosty, zvěte přátele, zakládej skupiny, dostávej připomenutí a ohodnoť jídlo. Volitelná AI navrhne ingredience a 14 hlavních alergenů EU.",
             "tags": {
                 "flutter": "Flutter",
-                "social": "Social App",
-                "coming": "Přichází?",
+                "android": "Android",
+                "beta": "Uzavřená beta"
             },
-            "soon": "(možná) Brzy dostupné!"
+            "joinBeta": "Připojit se k betě",
+            "privacyButton": "Zásady ochrany soukromí",
+            "qrLabel": "Naskenujte pro otevření interního testu"
         },
         "trackerProject": {
             "title": "PlatePal Tracker",
-            "description": "Open-source aplikace pro sledování kalorií, která vám pomůže monitorovat příjem potravy a stravovací návyky. Vyfoťte své jídlo a získejte okamžitou analýzu výživových hodnot pomocí AI.",
+            "description": "Soukromý výživový deník, který ukládá data přímo v zařízení. Zaznamenávej jídla, skenuj čárové kódy nebo hledej v Open Food Facts, sleduj kalorie a makra podle svých cílů i vývoj hmotnosti a kalorií. Bez účtu, reklam a sledování. Volitelný AI chat s vlastním klíčem kompatibilním s OpenAI. Podporuje Health Connect.",
             "tags": {
-                "openSource": "Open Source",
-                "calorie": "Sledování kalorií",
-                "react": "React Native",
+                "flutter": "Flutter",
+                "openSource": "Open Source · GPL-2.0",
+                "android": "Android",
+                "beta": "Uzavřená beta"
             },
-            "privacyButton": "Zásady ochrany osobních údajů"
+            "joinBeta": "Připojit se k betě",
+            "github": "GitHub",
+            "privacyButton": "Zásady ochrany soukromí",
+            "qrLabel": "Naskenujte pro otevření interního testu"
         }
     },
     "footer": {
-        "privacy": "Zásady ochrany osobních údajů",
+        "privacy": "Soukromí",
+        "impressum": "Impressum",
+        "deleteAccount": "Smazat účet",
         "copyright": "© {year} PlatePal. Všechna práva vyhrazena."
+    },
+    "impressum": {
+        "title": "Impressum",
+        "provider": "Údaje podle § 5 DDG",
+        "country": "Německo",
+        "email": "E-mail",
+        "responsible": "Odpovědný za obsah podle § 18 odst. 2 MStV",
+        "sameAddress": "adresa viz výše",
+        "disputeTitle": "Řešení spotřebitelských sporů",
+        "dispute": "Nejsme ochotni ani povinni účastnit se řízení o řešení sporů před spotřebitelským rozhodčím orgánem."
+    },
+    "notFound": {
+        "title": "Stránka nenalezena",
+        "text": "Tato stránka neexistuje (nebo již neexistuje).",
+        "home": "Zpět na úvod"
     },
     "privacy": {
         "title": "Ochrana osobních údajů",
@@ -248,10 +274,6 @@ export default {
                 "title": "Cookies a místní úložiště",
                 "content": "Tento web nepoužívá žádné analytické ani sledovací služby a návštěvníkům nenastavuje žádné cookies. Písma a ikony se načítají z našeho vlastního serveru. Vaše nastavení (jazyk, tmavý režim, efekty částic) se ukládají pouze ve vašem prohlížeči (local storage) a nejsou nám odesílána. Technicky nezbytné cookie nastavuje pouze přihlášení administrátora do receptové wiki."
             },
-            "tools": {
-                "title": "Nástroje",
-                "content": "Pokud použijete převodník MP3, zadaný odkaz se odešle na náš vlastní server (magenta.jetzt), aby mohl být soubor vytvořen (čl. 6 odst. 1 písm. b GDPR)."
-            },
             "email": {
                 "title": "Kontakt e-mailem",
                 "content": "Pokud nám napíšete, zpracováváme vaši zprávu a e-mailovou adresu, abychom mohli odpovědět na váš dotaz (čl. 6 odst. 1 písm. b, resp. f GDPR). Poté je smažeme, pokud nám zákon neukládá jejich uchování."
@@ -263,7 +285,7 @@ export default {
             "complaint": "Můžete také podat stížnost u dozorového úřadu pro ochranu osobních údajů, např. u {authority}.",
             "authority": "Bavorského zemského úřadu pro dozor nad ochranou osobních údajů (BayLDA)"
         },
-        "effective": "Platné od: 1. října 2026"
+        "effective": "Platné od: 19. prosince 2026"
     },
     "animations": {
         "particleCount": "{current}/{max} Partiklů",
@@ -282,5 +304,65 @@ export default {
             "games": "Hry",
             "3d": "3D tisk"
         }
+    },
+    "waubble": {
+        "nav": "Waubble",
+        "eyebrow": "Bezplatný VST3 nástroj · Windows x64",
+        "subtitle": "Proměň psí zavrčení ve wobble bass syntezátor.",
+        "description": "Waubble je bezplatný 64bit VST3 nástroj pro Windows, který z nahraného psího zavrčení dělá vrstvený wobble bass. Psí hlas je skutečná wavetable oscilátorová vlna — fázově deformovaná, wave-foldovaná a poháněná wobble efektem synchronizovaným s tempem, se čistým sinusovým sub basem pod tím. Malý animovaný pes přitom vystupuje, zatímco zpívá.",
+        "download": "Stáhnout Waubble 3.7.0",
+        "previewButton": "Prohlédnout plugin",
+        "freeBadge": "Zdarma",
+        "dogCaption": "Luna — můj husky",
+        "previewTitle": "Podívej se",
+        "previewSubtitle": "Přesný editor verze 3.7.0 — kompaktní ovládání a rozšířená wobble laboratoř.",
+        "compact": "Kompaktní",
+        "extended": "Rozšířené",
+        "altCompact": "Screenshot kompaktního editoru Waubble 3.7.0",
+        "altExtended": "Screenshot rozšířeného editoru Waubble 3.7.0",
+        "audioTitle": "Poslechni si",
+        "audioSubtitle": "Dvoutaktová demo smyčka z výchozího patche 3.7.0 — 140 BPM, C2, Growl 06.",
+        "audioFootnote": "Wobble bass · mono · C2 · 140 BPM",
+        "downloadTitle": "Ke stažení zdarma",
+        "downloadText": "Stáhni si nejnovější build 3.7.0. Žádný instalátor, účet ani sledování — jen soubor VST3.",
+        "specVersion": "Verze",
+        "specFormat": "Formát",
+        "specPlatform": "Platforma",
+        "specSize": "Velikost",
+        "checksumLabel": "SHA-256",
+        "copyChecksum": "Kopírovat",
+        "copied": "Zkopírováno!",
+        "downloadNote": "Zdarma. Stahování je omezené, aby server zůstal v pořádku — pokud narazíš na limit, chvíli počkej a zkus to znovu.",
+        "featuresTitle": "Co je uvnitř",
+        "features": {
+            "dog": {
+                "title": "Psí wavetable",
+                "text": "Devět vyčištěných nahrávek zavrčení se změní na single-cycle wavetable. Vybraný hlas je skutečný oscilátor s živou deformací vlny."
+            },
+            "layers": {
+                "title": "Rack se třemi vrstvami",
+                "text": "SUB, BODY a TOP si každá vybere DOG, SINE, TRI, SAW nebo SQR s vlastním pitchi od -24 do +24 půltónů a úrovní."
+            },
+            "wobble": {
+                "title": "Wobble synchronizovaný s tempem",
+                "text": "RATE se zaskočí od 1/32 do 4/1. Yoi LFO deformuje fázi, skládá vlnu, pumpuje a projíždí rezonanční filtr kolem zavrčení."
+            },
+            "controls": {
+                "title": "Jen twist knoby",
+                "text": "Tahem svisle otáčíš, Shift pro jemné ovládání, dvojklik pro reset. Sedm knobů v kompaktním, osmnáct v rozšířené laboratoři."
+            }
+        },
+        "installTitle": "Instalace",
+        "installSteps": {
+            "step1": "Zkopíruj Waubble.vst3 do své uživatelské složky VST3: C:\\Users\\You\\AppData\\Local\\Programs\\Common\\VST3\\",
+            "step2": "Nebo do systémové složky: C:\\Program Files\\Common\\VST3\\",
+            "step3": "Restartuj DAW, v případě potřeby přečti pluginy a přidej Waubble ze seznamu VST3 nástrojů."
+        },
+        "installNote": "Vyžaduje 64bitový Windows VST3 host (např. FL Studio). Není potřeba instalátor — font Cexsons je vložený v pluginu.",
+        "footerNote": "Waubble vznikl pro moji vlastní hudbu. Ke stažení zdarma — stahování je omezené, aby server zůstal v pořádku.",
+        "trademark": "VST je ochranná známka společnosti Steinberg Media Technologies GmbH, registrovaná v Evropě a dalších zemích.",
+        "inspiredBy": "Inspirováno Nyasynth a Delay Lama.",
+        "lunaNote": "V hlavní roli Luna, můj husky.",
+        "mobileNote": "64bitový Windows VST3 pro desktopové DAW (např. FL Studio) — na telefonech nefunguje."
     }
 }
