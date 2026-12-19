@@ -14,6 +14,36 @@ const routes = [
     component: () => import('../views/PrivacyPolicy.vue') // Lazy-loaded
   },
   {
+    path: '/impressum',
+    name: 'Impressum',
+    component: () => import('../views/TrackerLegal.vue'),
+    props: { doc: 'impressum' }
+  },
+  {
+    path: '/tracker/privacy',
+    name: 'TrackerPrivacy',
+    component: () => import('../views/TrackerLegal.vue'),
+    props: { doc: 'privacy' }
+  },
+  {
+    path: '/tracker/terms',
+    name: 'TrackerTerms',
+    component: () => import('../views/TrackerLegal.vue'),
+    props: { doc: 'terms' }
+  },
+  {
+    path: '/tracker/ai',
+    name: 'TrackerAi',
+    component: () => import('../views/TrackerLegal.vue'),
+    props: { doc: 'ai-notice' }
+  },
+  {
+    path: '/tracker/delete-account',
+    name: 'TrackerDeleteAccount',
+    component: () => import('../views/TrackerLegal.vue'),
+    props: { doc: 'delete-account' }
+  },
+  {
     path: '/convert-to-mp3',
     name: 'ConvertToMP3',
     component: () => import('../views/ConvertToMP3.vue') // Lazy-loaded
