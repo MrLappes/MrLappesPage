@@ -1,5 +1,6 @@
 <script setup>
-import { ref, onMounted, watch } from 'vue';
+import { ref, computed, onMounted, watch } from 'vue';
+import { legalStrings } from './composables/useLegalLang.js';
 import { useI18n } from 'vue-i18n';
 import { useRoute } from 'vue-router';
 import AnimatedBackground from './components/AnimatedBackground.vue';
@@ -20,6 +21,16 @@ const languages = [
 ];
 
 const langDropdownOpen = ref(false);
+
+const trackerLegalLinks = computed(() => {
+  const l = legalStrings[locale.value === 'de' ? 'de' : 'en'];
+  return [
+    { to: '/tracker/privacy', label: l.privacy },
+    { to: '/tracker/terms', label: l.terms },
+    { to: '/tracker/ai', label: l.ai },
+    { to: '/tracker/delete-account', label: l.deleteAccount }
+  ];
+});
 
 const touchMode = ref(localStorage.getItem('touchMode') === 'true' || false);
 
@@ -416,7 +427,22 @@ const toggleTouchMode = () => {
           >
             {{ t('footer.privacy', 'Privacy Policy') }}
           </router-link>
+          <router-link
+            to="/impressum"
+            class="text-gray-600 hover:text-[#e384c7] dark:text-gray-300 dark:hover:text-[#e384c7] transition-colors duration-200"
+          >
+            {{ locale === 'de' ? 'Impressum' : 'Legal notice' }}
+          </router-link>
         </div>
+        <nav
+          class="flex flex-wrap justify-center items-center gap-x-3 gap-y-1 mb-3 text-sm text-gray-600 dark:text-gray-300"
+          aria-label="PlatePal Tracker"
+        >
+          <span class="font-medium">PlatePal Tracker:</span>
+          <router-link v-for="item in trackerLegalLinks" :key="item.to" :to="item.to" class="underline underline-offset-2 hover:text-[#9e6593] dark:hover:text-[#e384c7]">
+            {{ item.label }}
+          </router-link>
+        </nav>
         <p class="text-gray-600 dark:text-gray-300">{{ t('footer.copyright', { year: new Date().getFullYear() }) }}</p>
       </div>
     </footer>
