@@ -287,7 +287,7 @@ PlatePal and PlatePal Tracker (the nutrition diary app by the same developer) ca
 
 ### 10.2 Sending plates to the Tracker inbox
 - **When:** only after linking, and only when you tap send in PlatePal yourself.
-- **What:** PlatePal sends the plate's name, description and ingredient names, together with the HMAC reference, to tracker.plate-pal.de. No photo, no nutrition data, no personal data.
+- **What:** PlatePal sends the plate's name, description and ingredient names, the plate's date and your role (host or guest), together with the HMAC reference, to tracker.plate-pal.de. For an anonymised plate only the name and date. No photo, no location, no nutrition data, no other personal data.
 - **Retention:** at most 30 days, or until you import or delete the plate in the Tracker or disconnect.
 - **Recipient:** the PlatePal Tracker backend, the same controller as here.
 

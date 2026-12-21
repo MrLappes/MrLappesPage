@@ -287,7 +287,7 @@ PlatePal und PlatePal Tracker (die Ernährungstagebuch-App desselben Entwicklers
 
 ### 10.2 Plates an den Posteingang des Trackers senden
 - **Wann:** Nur nach der Verbindung und nur, wenn du in PlatePal selbst auf „Senden“ tippst.
-- **Was:** PlatePal sendet den Namen, die Beschreibung und die Namen der Zutaten des Plates, zusammen mit der HMAC-Referenz, an tracker.plate-pal.de. Kein Foto, keine Nährwerte, keine personenbezogenen Daten.
+- **Was:** PlatePal sendet den Namen, die Beschreibung und die Namen der Zutaten des Plates, das Datum des Plates und deine Rolle (Gastgeber oder Gast), zusammen mit der HMAC-Referenz, an tracker.plate-pal.de. Bei einem anonymisierten Plate nur Name und Datum. Kein Foto, kein Ort, keine Nährwerte, keine weiteren personenbezogenen Daten.
 - **Speicherdauer:** höchstens 30 Tage, oder bis du das Plate im Tracker importierst oder löschst oder die Verbindung trennst.
 - **Empfänger:** das Backend von PlatePal Tracker, derselbe Verantwortliche wie hier.
 
