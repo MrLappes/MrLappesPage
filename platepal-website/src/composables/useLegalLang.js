@@ -47,7 +47,7 @@ export const legalStrings = {
       success:
         'Falls ein Konto zu dieser Adresse existiert, haben wir einen Bestätigungslink gesendet. Er ist 24 Stunden gültig und kann einmal verwendet werden.',
       error:
-        'Die Anfrage konnte nicht gesendet werden. Bitte versuchen Sie es später erneut oder schreiben Sie an mike.busam@plate-pal.de.'
+        'Die Anfrage konnte nicht gesendet werden. Bitte versuchen Sie es später erneut oder schreiben Sie an info@plate-pal.de.'
     }
   },
   en: {
@@ -73,7 +73,7 @@ export const legalStrings = {
       success:
         "If an account exists for this address, we've sent a confirmation link. It is valid for 24 hours and can be used once.",
       error:
-        'The request could not be sent. Please try again later or write to mike.busam@plate-pal.de.'
+        'The request could not be sent. Please try again later or write to info@plate-pal.de.'
     }
   }
 };

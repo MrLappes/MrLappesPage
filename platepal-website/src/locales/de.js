@@ -203,15 +203,19 @@ export default {
         },
         "project": {
             "title": "PlatePal: Gemeinsam essen",
-            "description": "Zu viel gekocht, essen gehen oder etwas zum Mitnehmen? Erstelle eine Plate und lass andere mitessen. Chatte mit deinen Gästen, lade Freunde ein, gründe Gruppen, lass dich erinnern und bewerte das Essen danach. Optional schlägt eine KI Zutaten und die 14 Hauptallergene der EU vor.",
+            "description": "Teile selbstgekochte Teller und finde einen Tisch in deiner Nähe. Chatte mit deinen Gästen, lade Freunde ein und bewerte das Essen danach. Kostenlos, ohne Werbung, ohne Tracking.",
             "tags": {
                 "flutter": "Flutter",
                 "android": "Android",
-                "beta": "Geschlossene Beta"
+                "free": "Kostenlos · ohne Werbung"
             },
-            "joinBeta": "Beta beitreten",
+            "openBrowser": "Im Browser öffnen",
+            "soon": "bald",
+            "googlePlay": "Google Play",
             "privacyButton": "Datenschutz",
-            "qrLabel": "Scannen, um den internen Test zu öffnen"
+            "termsButton": "Nutzungsbedingungen",
+            "aiButton": "KI-Hinweis",
+            "deleteButton": "Konto löschen"
         },
         "trackerProject": {
             "title": "PlatePal Tracker",

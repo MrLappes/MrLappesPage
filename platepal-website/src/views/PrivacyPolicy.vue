@@ -4,8 +4,8 @@ import { useI18n } from 'vue-i18n';
 
 const { t } = useI18n();
 
-const CONTACT_EMAIL = 'mike.busam@plate-pal.de';
-const APP_POLICIES_BASE = 'https://plate-pal-dfecc.web.app';
+const CONTACT_EMAIL = 'info@plate-pal.de';
+const APP_POLICIES_BASE = 'https://plate-pal.de/app';
 const appLinks = [
   { key: 'privacy.apps.platepal', url: `${APP_POLICIES_BASE}/privacy` },
   { key: 'privacy.apps.tracker', url: 'https://plate-pal.de/tracker/privacy' },

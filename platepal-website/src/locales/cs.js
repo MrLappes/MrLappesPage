@@ -203,15 +203,19 @@ export default {
         },
         "project": {
             "title": "PlatePal: Sdílení jídel",
-            "description": "Uvařil/a jsi příliš mnoho, jdeš na jídlo nebo si bereš jídlo s sebou? Vytvoř plate a pozvi ostatní. Chatuj s hosty, zvěte přátele, zakládej skupiny, dostávej připomenutí a ohodnoť jídlo. Volitelná AI navrhne ingredience a 14 hlavních alergenů EU.",
+            "description": "Sdílej domácí jídla a najdi stůl ve svém okolí. Chatuj s hosty, zvi přátele a po jídle ho ohodnoť. Zdarma, bez reklam, bez sledování.",
             "tags": {
                 "flutter": "Flutter",
                 "android": "Android",
-                "beta": "Uzavřená beta"
+                "free": "Zdarma · bez reklam"
             },
-            "joinBeta": "Připojit se k betě",
+            "openBrowser": "Otevřít v prohlížeči",
+            "soon": "brzy",
+            "googlePlay": "Google Play",
             "privacyButton": "Zásady ochrany soukromí",
-            "qrLabel": "Naskenujte pro otevření interního testu"
+            "termsButton": "Podmínky použití",
+            "aiButton": "Upozornění k AI",
+            "deleteButton": "Smazat účet"
         },
         "trackerProject": {
             "title": "PlatePal Tracker",

@@ -203,15 +203,19 @@ export default {
         },
         "project": {
             "title": "PlatePal: Share Meals",
-            "description": "Cooking too much, eating out or grabbing takeaway? Create a plate and let others join you. Chat with guests, invite friends, start groups, get reminders and rate the meal afterwards. Optional AI suggests ingredients and the 14 major EU allergens.",
+            "description": "Share home-cooked plates and find a table near you. Chat with your guests, invite friends and rate the meal afterwards. Free, no ads, no tracking.",
             "tags": {
                 "flutter": "Flutter",
                 "android": "Android",
-                "beta": "Closed beta"
+                "free": "Free · no ads"
             },
-            "joinBeta": "Join the beta",
+            "openBrowser": "Open in browser",
+            "soon": "soon",
+            "googlePlay": "Google Play",
             "privacyButton": "Privacy policy",
-            "qrLabel": "Scan to open the internal test"
+            "termsButton": "Terms of use",
+            "aiButton": "AI notice",
+            "deleteButton": "Delete account"
         },
         "trackerProject": {
             "title": "PlatePal Tracker",
