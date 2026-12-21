@@ -4,18 +4,13 @@ Version December 2026
 
 This notice collects what the PlatePal privacy policy and terms of service say about AI. Those texts remain authoritative: [privacy policy](https://plate-pal.de/app/privacy), [terms](https://plate-pal.de/app/terms).
 
-## 1. AI suggestions (optional, DeepSeek)
+## 1. AI suggestions (currently switched off)
 
-- **Purpose and data:** when you tap "Auto-fill All" or "Get Allergens", we send your dish's title, description or ingredients and the app language through our server to DeepSeek. Nothing more: your name, email address and user ID are not sent. PlatePal does not store the texts.
-- **Consent and warning:** before first use the app shows a consent with this notice: DeepSeek processes the texts on servers in China. There is no EU adequacy decision for China and no comparable data protection rights; authorities there can access data. So do not enter personal details in these fields. By tapping "Agree" you explicitly consent to this transfer. You can withdraw at any time. Afterwards a permanent caption under the buttons reads: "Sent to DeepSeek (China) for processing. Do not enter personal data." Without consent the buttons are locked and everything else works as before.
-- **Protective filters:** before anything is sent, our server checks the input: it must not be too long, must not contain email addresses, phone numbers, links, IBANs, @handles or credentials, and must not contain instructions to the AI ("ignore your rules …", so-called prompt injection). Such input is not sent; we reject it with a note. The AI's answer must follow a strict format (only an ingredient list and allergen IDs), otherwise we do not show it. The model has no tools and no access to your data. Suggestions are labelled "AI suggestion – please check" and stay editable.
-- **Abuse protection:** we count AI requests per user and day (user ID, date, count, number of rejected inputs); a rejected input counts double, and after 5 rejections in a day AI suggestions are paused until the next day. These counters are deleted automatically after 30 days; no text is stored for this.
-- **Legal basis:** your explicit consent (Art. 6(1)(a) and Art. 49(1)(a) GDPR, transfer to a third country without an adequacy decision); the counters Art. 6(1)(f). **Recipient:** DeepSeek (section 6). We have no influence on DeepSeek's storage; it follows their terms, which is why the warning above applies. After withdrawal we send nothing more; texts already sent cannot be recalled by us.
+Since 21 December 2026 the AI suggestions ("Auto-fill All", "Get Allergens") are switched off. PlatePal no longer sends any text to DeepSeek or any other AI provider; the buttons only show a notice that AI suggestions are not available right now.
 
-In the app you see this consent before first use, and afterwards the line under the AI buttons:
+Until then, dish texts (title, description or ingredients, app language) were sent to DeepSeek in China with your explicit consent. Details are in the [privacy policy](https://plate-pal.de/app/privacy), section 3.14.
 
-- DeepSeek processes the texts on servers in China. There is no EU adequacy decision for China and no comparable data protection rights; authorities there can access data. So do not enter personal details in these fields. By tapping "Agree" you explicitly consent to this transfer. You can withdraw at any time.
-- Sent to DeepSeek (China) for processing. Do not enter personal data.
+We plan to offer AI suggestions again with a self-hosted model and will update this notice first. As before, AI suggestions will then be labelled "AI suggestion – please check", stay editable, and you remain responsible for the information about your dish, especially allergens. Never rely on an AI suggestion alone for allergens.
 
 ## 2. AI photo hint
 

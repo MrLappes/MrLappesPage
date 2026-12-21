@@ -4,18 +4,13 @@ Version Dezember 2026
 
 Dieser Hinweis stellt zusammen, was die Datenschutzerklärung und die Nutzungsbedingungen von PlatePal zu KI sagen. Maßgeblich bleiben diese Texte: [Datenschutzerklärung](https://plate-pal.de/app/privacy), [Nutzungsbedingungen](https://plate-pal.de/app/terms).
 
-## 1. KI-Vorschläge (optional, DeepSeek)
+## 1. KI-Vorschläge (derzeit abgeschaltet)
 
-- **Zweck und Daten:** Wenn du „Alles automatisch ausfüllen“ oder „Allergene abrufen“ antippst, senden wir den Titel, die Beschreibung bzw. die Zutaten deines Gerichts und die App-Sprache über unseren Server an DeepSeek. Mehr nicht: Name, E-Mail-Adresse oder Nutzerkennung werden nicht übermittelt. PlatePal speichert die Texte nicht.
-- **Einwilligung und Warnung:** Vor dem ersten Einsatz zeigt die App eine Einwilligung mit diesem Hinweis: DeepSeek verarbeitet die Texte auf Servern in China. Für China gibt es keinen Angemessenheitsbeschluss der EU und keine vergleichbaren Datenschutzrechte; Behörden können dort auf Daten zugreifen. Gib deshalb keine persönlichen Angaben in diese Felder ein. Mit „Einwilligen“ stimmst du dieser Übermittlung ausdrücklich zu. Du kannst das jederzeit widerrufen. Danach steht unter den Knöpfen dauerhaft: „Wird zur Verarbeitung an DeepSeek (China) gesendet. Keine persönlichen Daten eingeben.“ Ohne Einwilligung sind die Knöpfe gesperrt und alles andere funktioniert unverändert.
-- **Schutzfilter:** Bevor etwas gesendet wird, prüft unser Server die Eingabe: Sie darf nicht zu lang sein, keine E-Mail-Adressen, Telefonnummern, Links, IBAN, @-Namen oder Zugangsdaten enthalten und keine Anweisungen an die KI („ignoriere deine Regeln …“, sog. Prompt-Injection). Solche Eingaben senden wir nicht, sondern lehnen sie mit einem Hinweis ab. Die Antwort der KI muss ein striktes Format einhalten (nur Zutatenliste und Allergen-Kennungen), sonst zeigen wir sie nicht an. Das Modell hat keine Werkzeuge und keinen Zugriff auf deine Daten. Vorschläge sind als „KI-Vorschlag – bitte prüfen“ gekennzeichnet und bleiben von dir änderbar.
-- **Missbrauchsschutz:** Wir zählen pro Nutzer und Tag die KI-Anfragen (Nutzerkennung, Datum, Anzahl, Zahl abgelehnter Eingaben); abgelehnte Eingaben zählen doppelt, nach 5 Beanstandungen an einem Tag sind KI-Vorschläge bis zum nächsten Tag pausiert. Diese Zähler werden nach 30 Tagen automatisch gelöscht; Texte werden dafür nicht gespeichert.
-- **Rechtsgrundlage:** Deine ausdrückliche Einwilligung (Art. 6 Abs. 1 lit. a und Art. 49 Abs. 1 lit. a DSGVO, Übermittlung in ein Drittland ohne Angemessenheitsbeschluss); die Zähler Art. 6 Abs. 1 lit. f. **Empfänger:** DeepSeek (Abschnitt 6). Auf DeepSeeks Speicherung haben wir keinen Einfluss; sie richtet sich nach deren Bedingungen, deshalb gilt die Warnung oben. Nach einem Widerruf senden wir nichts mehr; bereits gesendete Texte können wir dort nicht zurückholen.
+Seit dem 21. Dezember 2026 sind die KI-Vorschläge („Alles automatisch ausfüllen“, „Allergene abrufen“) abgeschaltet. PlatePal sendet keine Texte mehr an DeepSeek oder einen anderen KI-Anbieter; die Knöpfe zeigen nur den Hinweis, dass KI-Vorschläge gerade nicht verfügbar sind.
 
-In der App siehst du vor dem ersten Einsatz diese Einwilligung und danach dauerhaft die Zeile unter den KI-Knöpfen:
+Bis dahin wurden die Gerichtstexte (Titel, Beschreibung bzw. Zutaten, App-Sprache) mit deiner ausdrücklichen Einwilligung an DeepSeek in China gesendet. Einzelheiten dazu stehen in der [Datenschutzerklärung](https://plate-pal.de/app/privacy), Abschnitt 3.14.
 
-- DeepSeek verarbeitet die Texte auf Servern in China. Für China gibt es keinen Angemessenheitsbeschluss der EU und keine vergleichbaren Datenschutzrechte; Behörden können dort auf Daten zugreifen. Gib deshalb keine persönlichen Angaben in diese Felder ein. Mit „Einwilligen“ stimmst du dieser Übermittlung ausdrücklich zu. Du kannst das jederzeit widerrufen.
-- Wird zur Verarbeitung an DeepSeek (China) gesendet. Keine persönlichen Daten eingeben.
+Wir planen, die KI-Vorschläge mit einem selbst betriebenen Modell wieder anzubieten. Vorher aktualisieren wir diesen Hinweis. Wie bisher gilt dann: KI-Vorschläge sind als „KI-Vorschlag – bitte prüfen“ gekennzeichnet, bleiben von dir änderbar, und du bist für die Angaben zu deinem Gericht, besonders zu Allergenen, selbst verantwortlich. Verlass dich bei Allergenen nie allein auf einen KI-Vorschlag.
 
 ## 2. KI-Foto-Hinweis
 

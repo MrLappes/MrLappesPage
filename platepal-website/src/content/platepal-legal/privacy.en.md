@@ -113,13 +113,12 @@ For each feature we state the purpose, data, legal basis, recipients and retenti
 - **Never automatic:** the hint does not suspend an account, does not change a trust level, does not block an upload and never hides you from hosts. There is therefore no automated decision with legal or similarly significant effect (Art. 22 GDPR). If you think the hint is wrong, choose "Request a review" on your profile (objection): a person on the team looks at the photo and can remove or confirm the hint.
 - **Legal basis:** Art. 6(1)(f) GDPR (fraud and abuse protection). **Retention:** as long as the photo is your profile photo; review requests 90 days after the decision.
 
-### 3.14 AI suggestions (optional)
+### 3.14 AI suggestions (currently switched off)
 
-- **Purpose and data:** when you tap "Auto-fill All" or "Get Allergens", we send your dish's title, description or ingredients and the app language through our server to DeepSeek. Nothing more: your name, email address and user ID are not sent. PlatePal does not store the texts.
-- **Consent and warning:** before first use the app shows a consent with this notice: DeepSeek processes the texts on servers in China. There is no EU adequacy decision for China and no comparable data protection rights; authorities there can access data. So do not enter personal details in these fields. By tapping "Agree" you explicitly consent to this transfer. You can withdraw at any time. Afterwards a permanent caption under the buttons reads: "Sent to DeepSeek (China) for processing. Do not enter personal data." Without consent the buttons are locked and everything else works as before.
-- **Protective filters:** before anything is sent, our server checks the input: it must not be too long, must not contain email addresses, phone numbers, links, IBANs, @handles or credentials, and must not contain instructions to the AI ("ignore your rules …", so-called prompt injection). Such input is not sent; we reject it with a note. The AI's answer must follow a strict format (only an ingredient list and allergen IDs), otherwise we do not show it. The model has no tools and no access to your data. Suggestions are labelled "AI suggestion – please check" and stay editable.
-- **Abuse protection:** we count AI requests per user and day (user ID, date, count, number of rejected inputs); a rejected input counts double, and after 5 rejections in a day AI suggestions are paused until the next day. These counters are deleted automatically after 30 days; no text is stored for this.
-- **Legal basis:** your explicit consent (Art. 6(1)(a) and Art. 49(1)(a) GDPR, transfer to a third country without an adequacy decision); the counters Art. 6(1)(f). **Recipient:** DeepSeek (section 6). We have no influence on DeepSeek's storage; it follows their terms, which is why the warning above applies. After withdrawal we send nothing more; texts already sent cannot be recalled by us.
+- **Status:** since 21 December 2026 the AI suggestions ("Auto-fill All", "Get Allergens") are switched off. We no longer send any text to DeepSeek or any other AI provider. If you tap the buttons, the app only shows a notice that AI suggestions are not available right now.
+- **Until 21 December 2026:** with your explicit consent (Art. 6(1)(a) and Art. 49(1)(a) GDPR) we sent your dish's title, description or ingredients and the app language through our server to DeepSeek (Hangzhou DeepSeek Artificial Intelligence Co., Ltd., People's Republic of China); no name, email address or user ID was sent, and PlatePal did not store the texts. We have no influence on storage at DeepSeek and cannot retrieve texts already sent.
+- **In future:** we plan to offer AI suggestions again with a self-hosted model. Before we switch them back on, we will update this policy and, where needed, ask for your consent again.
+- **Abuse counters:** the existing per-user daily counters (user ID, date, count, number of rejected inputs; Art. 6(1)(f) GDPR) are deleted automatically after 30 days.
 
 ### 3.15 Managing consents
 
@@ -153,7 +152,7 @@ For each feature we state the purpose, data, legal basis, recipients and retenti
 - Handling your feedback and support requests (Art. 6(1)(b) and (f) GDPR; our legitimate interest is an app we improve based on your feedback).
 - Allergies and diet filters in your account, sharing allergies with a host, the vegan statement: only with your explicit consent (Art. 9(2)(a) and Art. 6(1)(a) GDPR; the vegan statement is treated that way as a precaution, see 3.4). Withdrawal at any time, with immediate deletion of the stored data.
 - Vegan leaf, Instagram name on the profile and Instagram confirmation (Art. 6(1)(a) GDPR).
-- AI suggestions: explicit consent, also for the transfer to China (Art. 6(1)(a) and Art. 49(1)(a) GDPR).
+- AI suggestions (until 21 December 2026, currently switched off): explicit consent, also for the transfer to China (Art. 6(1)(a) and Art. 49(1)(a) GDPR).
 - Push notifications and crash reports only with your consent (Art. 6(1)(a) GDPR and Section 25(1) TDDDG). You can withdraw it at any time in the settings.
 - Location, camera and photos only with your consent via the operating system's permissions (Art. 6(1)(a) GDPR). You can withdraw consent at any time in your system settings.
 - Storing your acceptance of the Terms of Use and proof of your consents, for a limited time also after account deletion (Art. 6(1)(b) and (f), Art. 7(1), Art. 17(3)(e) GDPR).
@@ -162,7 +161,7 @@ For each feature we state the purpose, data, legal basis, recipients and retenti
 ## 6. Service providers and transfers
 
 - **Google Firebase** (Google Ireland Ltd. / Google LLC): Authentication, Cloud Firestore, Realtime Database, Cloud Storage, Cloud Functions, Cloud Messaging and Crashlytics. Databases, files and functions are hosted in region europe-west1 (Belgium), including the functions for trust levels, requests, deletion runs and the photo check. Authentication, push notifications and crash reports may be processed worldwide; Google relies on the EU-US Data Privacy Framework and standard contractual clauses for transfers to the US. Google acts as our processor (including for Crashlytics).
-- **DeepSeek** (Hangzhou DeepSeek Artificial Intelligence Co., Ltd.): processes the text for AI suggestions on servers in the People's Republic of China. There is no EU adequacy decision for China. The transfer happens only with your explicit consent (Art. 49(1)(a) GDPR) and contains only the dish texts and the language (3.14). Do not enter personal data in these fields.
+- **DeepSeek** (Hangzhou DeepSeek Artificial Intelligence Co., Ltd., People's Republic of China): until 21 December 2026 the recipient of dish texts for AI suggestions, only with your explicit consent (Art. 49(1)(a) GDPR, no adequacy decision for China). Since then we send nothing to DeepSeek (3.14).
 - **OpenStreetMap** (OpenStreetMap Foundation, United Kingdom): the map in the feed loads map tiles from tile.openstreetmap.org. The tile server receives your IP address, the app's identifier and which map areas are loaded, but no data from your account. The UK is covered by an EU adequacy decision.
 - **Google Sign-In** and your operating system's geocoding service (on Android usually Google, on iOS Apple), when you use them.
 - **PlatePal Tracker** only if you activate the connection (section 10).
@@ -240,7 +239,7 @@ We keep your data while your account exists and then delete it as soon as we no 
 |---|---|---|
 | Consent state and history | until account deletion | Art. 7(1) |
 | Consent history after account deletion (purpose, version, yes/no, time; under a hashed ID) | 3 years from the end of the year of deletion | Art. 7(1), 17(3)(e); §§ 195, 199 BGB |
-| AI suggestions (dish text) | **not stored by PlatePal**. At the provider according to its own terms (DeepSeek, China), which is why the feature needs explicit consent | Art. 6(1)(a), 49(1)(a) |
+| AI suggestions (dish text) | **not stored by PlatePal**; the feature has been switched off since 21 Dec 2026. Texts sent before then: at DeepSeek according to its terms | Art. 6(1)(a), Art. 49(1)(a) |
 | AI usage and abuse counters (user ID, day, counts) | 30 days | Art. 6(1)(f) |
 | Server logs (IDs, counts, error codes; no message text, addresses or email addresses) | 30 days | Art. 6(1)(f) |
 | Crash reports (only with consent, not linked to the account) | 90 days (set by Google) | § 25(1) TDDDG, Art. 6(1)(a) |
