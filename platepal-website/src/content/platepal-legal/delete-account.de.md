@@ -17,7 +17,7 @@ Die Web-App unter https://use.plate-pal.de ist noch in Vorbereitung. Sobald sie 
 
 ## Ohne App
 
-Schreib von der E-Mail-Adresse deines Kontos an mike.busam@plate-pal.de mit dem Betreff „PlatePal Konto löschen“. Wir löschen dein Konto innerhalb von 30 Tagen und bestätigen dir die Löschung.
+Schreib von der E-Mail-Adresse deines Kontos an info@plate-pal.de mit dem Betreff „PlatePal Konto löschen“. Wir löschen dein Konto innerhalb von 30 Tagen und bestätigen dir die Löschung.
 
 ## Was gelöscht wird
 

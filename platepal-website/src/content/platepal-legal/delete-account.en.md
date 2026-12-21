@@ -17,7 +17,7 @@ The web app at https://use.plate-pal.de is still being prepared. Once it is avai
 
 ## Without the app
 
-Email mike.busam@plate-pal.de from your account's email address with the subject "Delete my PlatePal account". We delete the account within 30 days and confirm the deletion.
+Email info@plate-pal.de from your account's email address with the subject "Delete my PlatePal account". We delete the account within 30 days and confirm the deletion.
 
 ## What is deleted
 

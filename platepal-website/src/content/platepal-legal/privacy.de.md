@@ -5,7 +5,7 @@ Version App 1.3 · Stand: 20. Dezember 2026
 ## 1. Verantwortlicher
 
 Mike Busam (Entwicklername bei Google Play: MrLappes)
-E-Mail: mike.busam@plate-pal.de
+E-Mail: info@plate-pal.de
 
 ## 2. Überblick
 
@@ -261,7 +261,7 @@ Nur: der gehashte Einwilligungsverlauf (3 Jahre), ein Minimalvermerk zu bestäti
 
 ## 8. Deine Rechte
 
-Du hast das Recht auf Auskunft (Art. 15 DSGVO), Berichtigung, Löschung, Einschränkung der Verarbeitung, Datenübertragbarkeit (Art. 20 DSGVO) und Widerspruch sowie das Recht, Einwilligungen jederzeit zu widerrufen. Eine Funktion für Auskunft oder Datenexport gibt es in der App nicht; Anfragen richtest du per E-Mail an mike.busam@plate-pal.de. Wir beantworten sie innerhalb eines Monats. Deine Profildaten kannst du außerdem jederzeit in der App einsehen, ändern und löschen. Du kannst dich außerdem bei einer Datenschutz-Aufsichtsbehörde beschweren, zum Beispiel beim Landesbeauftragten für den Datenschutz und die Informationsfreiheit Baden-Württemberg.
+Du hast das Recht auf Auskunft (Art. 15 DSGVO), Berichtigung, Löschung, Einschränkung der Verarbeitung, Datenübertragbarkeit (Art. 20 DSGVO) und Widerspruch sowie das Recht, Einwilligungen jederzeit zu widerrufen. Eine Funktion für Auskunft oder Datenexport gibt es in der App nicht; Anfragen richtest du per E-Mail an info@plate-pal.de. Wir beantworten sie innerhalb eines Monats. Deine Profildaten kannst du außerdem jederzeit in der App einsehen, ändern und löschen. Du kannst dich außerdem bei einer Datenschutz-Aufsichtsbehörde beschweren, zum Beispiel beim Landesbeauftragten für den Datenschutz und die Informationsfreiheit Baden-Württemberg.
 
 ## 9. Kinder
 

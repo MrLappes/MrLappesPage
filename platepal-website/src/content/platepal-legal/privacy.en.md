@@ -5,7 +5,7 @@ Version app 1.3 · Effective: 20 December 2026
 ## 1. Controller
 
 Mike Busam (Google Play developer name: MrLappes)
-Email: mike.busam@plate-pal.de
+Email: info@plate-pal.de
 
 ## 2. Overview
 
@@ -261,7 +261,7 @@ Only: the hashed consent history (3 years), a minimal note about upheld reports 
 
 ## 8. Your rights
 
-You have the right to access (Art. 15 GDPR), rectification, erasure, restriction of processing, data portability (Art. 20 GDPR) and objection, and you can withdraw consent at any time. There is no access or export function in the app; send requests by email to mike.busam@plate-pal.de. We answer them within one month. You can also view, change and delete your profile data in the app at any time. You can also lodge a complaint with a data protection authority, for example the State Commissioner for Data Protection and Freedom of Information of Baden-Württemberg.
+You have the right to access (Art. 15 GDPR), rectification, erasure, restriction of processing, data portability (Art. 20 GDPR) and objection, and you can withdraw consent at any time. There is no access or export function in the app; send requests by email to info@plate-pal.de. We answer them within one month. You can also view, change and delete your profile data in the app at any time. You can also lodge a complaint with a data protection authority, for example the State Commissioner for Data Protection and Freedom of Information of Baden-Württemberg.
 
 ## 9. Children
 
