@@ -299,8 +299,7 @@ PlatePal und PlatePal Tracker (die Ernährungstagebuch-App desselben Entwicklers
 Das Teilen per Deep-Link zwischen PlatePal und PlatePal Tracker bleibt auf deinem Gerät. Daran ist kein Server beteiligt.
 
 ## 11. Web-App
-<!-- web: confirm before launch -->
-PlatePal gibt es auch im Browser unter https://use.plate-pal.de (Start in Vorbereitung). Die Web-App nutzt dasselbe Konto und dasselbe Firebase-Backend wie die App. Für sie gilt diese Datenschutzerklärung mit folgenden Ergänzungen.
+PlatePal gibt es auch im Browser unter https://use.plate-pal.de. Die Web-App nutzt dasselbe Konto und dasselbe Firebase-Backend wie die App. Für sie gilt diese Datenschutzerklärung mit folgenden Ergänzungen.
 
 ### 11.1 Was im Browser gespeichert wird
 Wir setzen keine Cookies und kein Tracking ein. Im Speicher deines Browsers legen wir nur ab, was für den Dienst technisch notwendig ist (§ 25 Abs. 2 Nr. 2 TDDDG); eine Einwilligung ist dafür nicht nötig:

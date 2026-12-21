@@ -299,8 +299,7 @@ PlatePal and PlatePal Tracker (the nutrition diary app by the same developer) ca
 Sharing by deep link between PlatePal and PlatePal Tracker stays on your device. No server is involved.
 
 ## 11. Web app
-<!-- web: confirm before launch -->
-PlatePal is also available in the browser at https://use.plate-pal.de (launch in preparation). The web app uses the same account and the same Firebase backend as the app. This privacy policy applies to it, with the following additions.
+PlatePal is also available in the browser at https://use.plate-pal.de. The web app uses the same account and the same Firebase backend as the app. This privacy policy applies to it, with the following additions.
 
 ### 11.1 What is stored in your browser
 We use no cookies and no tracking. In your browser's storage we keep only what is technically necessary for the service (§ 25(2) no. 2 TDDDG); no consent is needed for this:

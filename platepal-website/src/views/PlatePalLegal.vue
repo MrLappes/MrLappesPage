@@ -41,9 +41,8 @@ const tocOpen = ref(false);
 
 // Maintainer notes in the texts are HTML comments; they never reach the page.
 const stripComments = (text) => text.replace(/<!--[\s\S]*?-->\s*\n?/g, '');
-// Paragraphs about the web app that is not live yet are highlighted.
-const markPending = (html) =>
-  html.replace(/<p>((?:(?!<\/p>)[\s\S])*use\.plate-pal\.de(?:(?!<\/p>)[\s\S])*)<\/p>/g, '<p class="pp-pending">$1</p>');
+// The web app is live: nothing is marked as pending any more.
+const markPending = (html) => html;
 
 const rendered = computed(() => {
   const source = sources[`../content/platepal-legal/${props.doc}.${legalLang.value}.md`] || '';

@@ -7,13 +7,12 @@ Es gibt dafür kein Formular. Du kannst dein Konto auf drei Wegen löschen: in d
 ## In der App
 
 1. Öffne PlatePal und melde dich an.
-2. Öffne **Menü → Einstellungen**.
+2. Öffne **Profil → Einstellungen** (Zahnrad oben rechts).
 3. Tippe auf **Konto löschen** und bestätige mit deinem Passwort bzw. deinem Google-Konto.
 
 ## Im Browser (Web-App)
 
-<!-- web: confirm before launch -->
-Die Web-App unter https://use.plate-pal.de ist noch in Vorbereitung. Sobald sie verfügbar ist, gilt derselbe Weg: Melde dich an und öffne **Menü → Einstellungen → Konto löschen**.
+Öffne https://use.plate-pal.de, melde dich an und öffne **Profil → Einstellungen → Konto löschen**. Es gilt derselbe Ablauf wie in der App.
 
 ## Ohne App
 
