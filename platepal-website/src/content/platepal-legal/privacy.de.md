@@ -294,13 +294,33 @@ PlatePal und PlatePal Tracker (die Ernährungstagebuch-App desselben Entwicklers
 ### 10.3 Teilen per Deep-Link zwischen beiden Apps
 Das Teilen per Deep-Link zwischen PlatePal und PlatePal Tracker bleibt auf deinem Gerät. Daran ist kein Server beteiligt.
 
-## 11. Web-App (in Vorbereitung)
+## 11. Web-App
 <!-- web: confirm before launch -->
-**Platzhalter:** Die Web-Version unter https://use.plate-pal.de ist noch nicht verfügbar. Dieser Abschnitt wird vor dem Start geprüft und ergänzt. Bis dahin gilt:
+PlatePal gibt es auch im Browser unter https://use.plate-pal.de (Start in Vorbereitung). Die Web-App nutzt dasselbe Konto und dasselbe Firebase-Backend wie die App. Für sie gilt diese Datenschutzerklärung mit folgenden Ergänzungen.
 
-- Die Web-App nutzt dasselbe Firebase-Backend wie die App.
-- Es gibt kein Tracking, keine Analyse und keine Schriften von CDNs.
-- Gespeichert wird nur, was technisch notwendig ist: die Anmeldesitzung und deine Einstellungen.
+### 11.1 Was im Browser gespeichert wird
+Wir setzen keine Cookies und kein Tracking ein. Im Speicher deines Browsers legen wir nur ab, was für den Dienst technisch notwendig ist (§ 25 Abs. 2 Nr. 2 TDDDG); eine Einwilligung ist dafür nicht nötig:
+
+| Eintrag | Zweck | Wann |
+|---|---|---|
+| IndexedDB `firebaseLocalStorageDb` | deine Anmeldesitzung (Firebase Authentication) | nach der Anmeldung, bis zur Abmeldung |
+| IndexedDB `firebase-heartbeat-database` | technische Kennung der Firebase-Bibliothek (SDK-Version, Datum), die mit Anfragen an Firebase übermittelt wird | ab dem ersten Aufruf |
+| localStorage `firebase:host:…` | Adresse des Datenbankservers (Firebase Realtime Database) | ab dem ersten Aufruf |
+| localStorage `flutter.…` | deine Einstellungen in der App, z. B. Design, Sprache, Einwilligungen | nach der Anmeldung |
+
+Du kannst diese Einträge jederzeit über die Einstellungen deines Browsers löschen; danach musst du dich neu anmelden.
+
+### 11.2 Keine Inhalte von Dritten beim Laden
+Die Web-App lädt Programmcode, Schriften und die Firebase-Bibliothek von unserer eigenen Adresse, nicht von fremden Servern oder CDNs. Verbindungen gehen nur zu den Firebase-Diensten von Google (siehe Abschnitt zu Google Firebase) und, wenn du die Karte öffnest, zu den Kartenservern von OpenStreetMap.
+
+### 11.3 Anmeldung mit Google
+Wenn du dich mit Google anmeldest, öffnet sich ein Anmeldefenster von Google. Dabei lädt dein Browser Inhalte von Google (u. a. apis.google.com und accounts.google.com); Google erhält dabei deine IP-Adresse und Browserdaten. Das geschieht nur, wenn du diese Anmeldung wählst (Art. 6 Abs. 1 lit. b DSGVO).
+
+### 11.4 Adresssuche und Standort
+Wenn du in der Web-App eine Adresse eingibst oder „Aktuellen Standort verwenden“ wählst, senden wir die Adresse bzw. die Koordinaten an unseren Server (Firebase Cloud Functions, Region europe-west1). Er leitet sie an den Geocoding-Dienst Nominatim der OpenStreetMap Foundation (Vereinigtes Königreich; Angemessenheitsbeschluss der EU-Kommission) weiter, um Koordinaten oder Ortsnamen zu ermitteln. OpenStreetMap erhält dabei keine Kontodaten, sondern nur die Adresse oder Koordinaten, die IP-Adresse unseres Servers und eine allgemeine App-Kennung. Wir speichern und protokollieren die Adresse oder Koordinaten dabei nicht; zum Schutz vor Missbrauch zählen wir nur die Anfragen je Konto und Tag. Rechtsgrundlage ist die Erbringung der von dir gewünschten Funktion (Art. 6 Abs. 1 lit. b DSGVO). Den Standort fragt dein Browser nur ab, wenn du die Schaltfläche antippst und es erlaubst.
+
+### 11.5 Was im Browser fehlt
+Push-Benachrichtigungen, Erinnerungen und Absturzberichte gibt es in der Web-App nicht. Dafür werden dort keine Daten verarbeitet.
 
 ## 12. Änderungen
 

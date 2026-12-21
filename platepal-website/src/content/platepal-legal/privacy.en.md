@@ -294,13 +294,33 @@ PlatePal and PlatePal Tracker (the nutrition diary app by the same developer) ca
 ### 10.3 Deep-link sharing between the two apps
 Sharing by deep link between PlatePal and PlatePal Tracker stays on your device. No server is involved.
 
-## 11. Web app (coming soon)
+## 11. Web app
 <!-- web: confirm before launch -->
-**Placeholder:** the web version at https://use.plate-pal.de is not available yet. This section will be reviewed and completed before launch. Until then:
+PlatePal is also available in the browser at https://use.plate-pal.de (launch in preparation). The web app uses the same account and the same Firebase backend as the app. This privacy policy applies to it, with the following additions.
 
-- The web app uses the same Firebase backend as the app.
-- There is no tracking, no analytics and no fonts from CDNs.
-- Only what is technically necessary is stored: the login session and your settings.
+### 11.1 What is stored in your browser
+We use no cookies and no tracking. In your browser's storage we keep only what is technically necessary for the service (§ 25(2) no. 2 TDDDG); no consent is needed for this:
+
+| Entry | Purpose | When |
+|---|---|---|
+| IndexedDB `firebaseLocalStorageDb` | your login session (Firebase Authentication) | after you sign in, until you sign out |
+| IndexedDB `firebase-heartbeat-database` | a technical marker of the Firebase library (SDK version, date) sent with requests to Firebase | from the first visit |
+| localStorage `firebase:host:…` | the address of the database server (Firebase Realtime Database) | from the first visit |
+| localStorage `flutter.…` | your app settings, e.g. theme, language, consents | after you sign in |
+
+You can delete these entries at any time in your browser settings; you will then have to sign in again.
+
+### 11.2 No third-party content when loading
+The web app loads its code, fonts and the Firebase library from our own address, not from third-party servers or CDNs. Connections go only to Google's Firebase services (see the section on Google Firebase) and, when you open the map, to the OpenStreetMap tile servers.
+
+### 11.3 Sign-in with Google
+If you sign in with Google, a Google sign-in window opens. Your browser then loads content from Google (including apis.google.com and accounts.google.com), and Google receives your IP address and browser data. This only happens if you choose this sign-in (Art. 6(1)(b) GDPR).
+
+### 11.4 Address search and location
+When you type an address in the web app or choose "Use current location", we send the address or coordinates to our server (Firebase Cloud Functions, region europe-west1). It forwards them to the Nominatim geocoding service of the OpenStreetMap Foundation (United Kingdom; EU adequacy decision) to find the coordinates or place name. OpenStreetMap receives no account data, only the address or coordinates, our server's IP address and a generic app identifier. We do not store or log the address or coordinates; to prevent abuse we only count requests per account and day. The legal basis is providing the function you asked for (Art. 6(1)(b) GDPR). Your browser only asks for your location when you tap the button and allow it.
+
+### 11.5 What the browser version lacks
+Push notifications, reminders and crash reports are not available in the web app. No data is processed for them there.
 
 ## 12. Changes
 
