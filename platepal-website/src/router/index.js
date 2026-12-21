@@ -6,6 +6,8 @@ import { auth, initAuth } from '../wiki/auth.js';
 // background, so the app shell drops the page container and the particle
 // playground for them.
 const trackerLegal = { fullBleed: true, plainBackground: true };
+// The PlatePal app legal pages have their own look and switch off the shell the same way.
+const appLegal = { fullBleed: true, plainBackground: true };
 
 const routes = [
   {
@@ -53,6 +55,38 @@ const routes = [
     props: { doc: 'delete-account' },
     meta: trackerLegal
   },
+  {
+    path: '/app/privacy',
+    name: 'AppPrivacy',
+    component: () => import('../views/PlatePalLegal.vue'),
+    props: { doc: 'privacy' },
+    meta: appLegal
+  },
+  {
+    path: '/app/terms',
+    name: 'AppTerms',
+    component: () => import('../views/PlatePalLegal.vue'),
+    props: { doc: 'terms' },
+    meta: appLegal
+  },
+  {
+    path: '/app/ai',
+    name: 'AppAi',
+    component: () => import('../views/PlatePalLegal.vue'),
+    props: { doc: 'ai-notice' },
+    meta: appLegal
+  },
+  {
+    path: '/app/delete-account',
+    name: 'AppDeleteAccount',
+    component: () => import('../views/PlatePalLegal.vue'),
+    props: { doc: 'delete-account' },
+    meta: appLegal
+  },
+  { path: '/platepal/privacy', redirect: '/app/privacy' },
+  { path: '/platepal/terms', redirect: '/app/terms' },
+  { path: '/platepal/ai', redirect: '/app/ai' },
+  { path: '/platepal/delete-account', redirect: '/app/delete-account' },
   {
     path: '/linktree',
     name: 'LinkTree',
