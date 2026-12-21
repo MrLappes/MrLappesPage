@@ -198,15 +198,19 @@ export default {
         },
         "project": {
             "title": "PlatePal：食事をシェア",
-            "description": "料理を作りすぎたとき、外食するとき、テイクアウトするときに。Plateを作って一緒に食べる人を招待できます。ゲストとチャットし、友達を招待してグループを作成。リマインダーを受け取り、食事のあとに評価できます。任意のAIが食材とEUの主要14アレルゲンを提案します。",
+            "description": "手作りの料理をシェアして、近くの食卓を見つけましょう。ゲストとチャットし、友達を招待し、食事のあとに評価できます。無料、広告なし、トラッキングなし。",
             "tags": {
                 "flutter": "Flutter",
                 "android": "Android",
-                "beta": "クローズドベータ"
+                "free": "無料・広告なし"
             },
-            "joinBeta": "ベータに参加",
+            "openBrowser": "ブラウザで開く",
+            "soon": "近日公開",
+            "googlePlay": "Google Play",
             "privacyButton": "プライバシーポリシー",
-            "qrLabel": "スキャンして内部テストを開く"
+            "termsButton": "利用規約",
+            "aiButton": "AIに関するお知らせ",
+            "deleteButton": "アカウント削除"
         },
         "trackerProject": {
             "title": "PlatePal Tracker",

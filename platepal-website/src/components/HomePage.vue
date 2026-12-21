@@ -6,7 +6,8 @@ import QrCode from './QrCode.vue';
 
 const { t, locale } = useI18n();
 
-const platePalBetaUrl = 'https://play.google.com/apps/internaltest/4701150811875562276';
+const platePalWebUrl = 'https://use.plate-pal.de';
+const platePalPlayUrl = 'https://play.google.com/store/apps/details?id=com.lappalis.plate_pal';
 const trackerBetaUrl = 'https://play.google.com/apps/internaltest/4700881650618782450';
 
 const props = defineProps({
@@ -285,7 +286,7 @@ onMounted(() => {
           <div class="p-6">
             <div class="mb-3 flex flex-wrap items-center gap-2">
               <h3 class="mr-auto text-2xl font-bold text-gray-900 dark:text-white">{{ t('home.project.title') }}</h3>
-              <span class="rounded bg-rose-100 px-2 py-1 text-xs font-semibold text-rose-800">{{ t('home.project.tags.beta') }}</span>
+              <span class="rounded bg-rose-100 px-2 py-1 text-xs font-semibold text-rose-800">{{ t('home.project.tags.free') }}</span>
             </div>
             <p class="mb-4 text-gray-600 dark:text-gray-300">{{ t('home.project.description') }}</p>
             <div class="mb-5 flex flex-wrap gap-2">
@@ -293,18 +294,19 @@ onMounted(() => {
               <span class="rounded bg-gray-100 px-2 py-1 text-sm text-gray-700 dark:bg-gray-700 dark:text-gray-200">{{ t('home.project.tags.android') }}</span>
             </div>
             <div class="flex flex-wrap gap-3">
-              <a :href="platePalBetaUrl" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 rounded-md bg-[#b7194b] px-4 py-2 font-semibold text-white hover:bg-[#98163f]">
-                <i class="fas fa-vial" aria-hidden="true"></i>{{ t('home.project.joinBeta') }}
+              <a :href="platePalPlayUrl" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 rounded-md bg-[#b7194b] px-4 py-2 font-semibold text-white hover:bg-[#98163f]">
+                <i class="fab fa-google-play" aria-hidden="true"></i>{{ t('home.project.googlePlay') }}
               </a>
-              <a href="https://plate-pal-dfecc.web.app/privacy" target="_blank" rel="noopener noreferrer" class="rounded-md border border-gray-300 px-4 py-2 font-medium text-gray-800 hover:bg-gray-50 dark:border-gray-600 dark:text-gray-100 dark:hover:bg-gray-700">
-                {{ t('home.project.privacyButton') }}
+              <a :href="platePalWebUrl" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 rounded-md bg-gray-900 px-4 py-2 font-medium text-white hover:bg-gray-700">
+                <i class="fas fa-globe" aria-hidden="true"></i>{{ t('home.project.openBrowser') }}
+                <span class="rounded bg-rose-100 px-1.5 py-0.5 text-xs font-semibold text-rose-800">{{ t('home.project.soon') }}</span>
               </a>
             </div>
-            <div class="mt-5 flex items-center gap-4 border-t border-gray-200 pt-5 dark:border-gray-700">
-              <a :href="platePalBetaUrl" target="_blank" rel="noopener noreferrer" class="rounded bg-white p-1">
-                <QrCode :value="platePalBetaUrl" :label="t('home.project.qrLabel')" />
-              </a>
-              <p class="text-sm text-gray-600 dark:text-gray-300">{{ t('home.project.qrLabel') }}</p>
+            <div class="mt-4 flex flex-wrap gap-2">
+              <router-link to="/app/privacy" class="rounded-md border border-gray-300 px-3 py-1.5 text-sm font-medium text-gray-800 hover:bg-gray-50 dark:border-gray-600 dark:text-gray-100 dark:hover:bg-gray-700">{{ t('home.project.privacyButton') }}</router-link>
+              <router-link to="/app/terms" class="rounded-md border border-gray-300 px-3 py-1.5 text-sm font-medium text-gray-800 hover:bg-gray-50 dark:border-gray-600 dark:text-gray-100 dark:hover:bg-gray-700">{{ t('home.project.termsButton') }}</router-link>
+              <router-link to="/app/ai" class="rounded-md border border-gray-300 px-3 py-1.5 text-sm font-medium text-gray-800 hover:bg-gray-50 dark:border-gray-600 dark:text-gray-100 dark:hover:bg-gray-700">{{ t('home.project.aiButton') }}</router-link>
+              <router-link to="/app/delete-account" class="rounded-md border border-gray-300 px-3 py-1.5 text-sm font-medium text-gray-800 hover:bg-gray-50 dark:border-gray-600 dark:text-gray-100 dark:hover:bg-gray-700">{{ t('home.project.deleteButton') }}</router-link>
             </div>
           </div>
         </article>
