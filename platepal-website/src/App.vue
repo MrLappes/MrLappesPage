@@ -32,6 +32,16 @@ const trackerLegalLinks = computed(() => {
   ];
 });
 
+const platePalLegalLinks = computed(() => {
+  const l = legalStrings[locale.value === 'de' ? 'de' : 'en'];
+  return [
+    { to: '/app/privacy', label: l.privacy },
+    { to: '/app/terms', label: l.terms },
+    { to: '/app/ai', label: l.ai },
+    { to: '/app/delete-account', label: l.deleteAccount }
+  ];
+});
+
 const touchMode = ref(localStorage.getItem('touchMode') === 'true' || false);
 
 const isTouchDevice = ref(false);
@@ -459,15 +469,16 @@ const toggleTouchMode = () => {
           >
             {{ t('waubble.nav') }}
           </router-link>
-          <a
-            href="https://plate-pal-dfecc.web.app/delete-account"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="text-gray-600 hover:text-[#e384c7] dark:text-gray-300 dark:hover:text-[#e384c7] transition-colors duration-200"
-          >
-            {{ t('footer.deleteAccount') }}
-          </a>
         </div>
+        <nav
+          class="flex flex-wrap justify-center items-center gap-x-3 gap-y-1 mb-3 text-sm text-gray-600 dark:text-gray-300"
+          aria-label="PlatePal"
+        >
+          <span class="font-medium">PlatePal:</span>
+          <router-link v-for="item in platePalLegalLinks" :key="item.to" :to="item.to" class="underline underline-offset-2 hover:text-[#9e6593] dark:hover:text-[#e384c7]">
+            {{ item.label }}
+          </router-link>
+        </nav>
         <nav
           class="flex flex-wrap justify-center items-center gap-x-3 gap-y-1 mb-3 text-sm text-gray-600 dark:text-gray-300"
           aria-label="PlatePal Tracker"

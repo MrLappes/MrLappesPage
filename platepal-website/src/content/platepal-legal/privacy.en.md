@@ -281,7 +281,7 @@ PlatePal and PlatePal Tracker (the nutrition diary app by the same developer) ca
 
 ### 10.1 Technical flow of the connection and stored data
 - **Flow:** the connection uses a PKCE flow and is started only by you, on the same phone. A PlatePal Firebase function mints a short-lived link token signed with Ed25519.
-- **Tracker server:** the PlatePal Tracker backend (Hostinger VPS, EU) stores only an HMAC of your PlatePal user ID and the date of the connection.
+- **Tracker server:** the PlatePal Tracker backend (server in Germany, data centre in Frankfurt am Main) stores only an HMAC of your PlatePal user ID and the date of the connection.
 - **PlatePal side:** Firestore holds only the time of the connection (`linkedAt`) under `TrackerLinks/{uid}`.
 - **Disconnecting:** disconnecting deletes both entries.
 

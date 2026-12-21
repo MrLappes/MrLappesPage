@@ -6,7 +6,7 @@ import QrCode from './QrCode.vue';
 
 const { t, locale } = useI18n();
 
-const platePalWebUrl = 'https://use.plate-pal.de';
+// The web app will live at https://use.plate-pal.de; the button stays inactive until the domain is live.
 const platePalPlayUrl = 'https://play.google.com/store/apps/details?id=com.lappalis.plate_pal';
 const trackerBetaUrl = 'https://play.google.com/apps/internaltest/4700881650618782450';
 
@@ -297,10 +297,10 @@ onMounted(() => {
               <a :href="platePalPlayUrl" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 rounded-md bg-[#b7194b] px-4 py-2 font-semibold text-white hover:bg-[#98163f]">
                 <i class="fab fa-google-play" aria-hidden="true"></i>{{ t('home.project.googlePlay') }}
               </a>
-              <a :href="platePalWebUrl" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 rounded-md bg-gray-900 px-4 py-2 font-medium text-white hover:bg-gray-700">
+              <span role="link" aria-disabled="true" :title="t('home.project.soon')" class="inline-flex cursor-not-allowed items-center gap-2 rounded-md bg-gray-400 px-4 py-2 font-medium text-white dark:bg-gray-600">
                 <i class="fas fa-globe" aria-hidden="true"></i>{{ t('home.project.openBrowser') }}
                 <span class="rounded bg-rose-100 px-1.5 py-0.5 text-xs font-semibold text-rose-800">{{ t('home.project.soon') }}</span>
-              </a>
+              </span>
             </div>
             <div class="mt-4 flex flex-wrap gap-2">
               <router-link to="/app/privacy" class="rounded-md border border-gray-300 px-3 py-1.5 text-sm font-medium text-gray-800 hover:bg-gray-50 dark:border-gray-600 dark:text-gray-100 dark:hover:bg-gray-700">{{ t('home.project.privacyButton') }}</router-link>

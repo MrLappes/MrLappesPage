@@ -281,7 +281,7 @@ PlatePal und PlatePal Tracker (die Ernährungstagebuch-App desselben Entwicklers
 
 ### 10.1 Technischer Ablauf der Verbindung und gespeicherte Daten
 - **Ablauf:** Die Verbindung folgt einem PKCE-Verfahren und wird nur von dir auf demselben Telefon angestoßen. Eine Firebase-Funktion von PlatePal erzeugt ein kurzlebiges, mit Ed25519 signiertes Link-Token.
-- **Tracker-Server:** Das Backend von PlatePal Tracker (Hostinger-VPS, EU) speichert nur eine HMAC deiner PlatePal-Nutzerkennung und das Datum der Verbindung.
+- **Tracker-Server:** Das Backend von PlatePal Tracker (Server in Deutschland, Rechenzentrum Frankfurt am Main) speichert nur eine HMAC deiner PlatePal-Nutzerkennung und das Datum der Verbindung.
 - **PlatePal-Seite:** In Firestore liegt unter `TrackerLinks/{uid}` nur der Zeitpunkt der Verbindung (`linkedAt`).
 - **Trennen:** Beim Trennen werden beide Einträge gelöscht.
 
