@@ -1,8 +1,8 @@
 # Nutzungsbedingungen – PlatePal
 
-Version Dezember 2026
+Version 21. Dezember 2026
 
-Willkommen bei PlatePal. Durch den Zugriff auf oder die Nutzung unseres Dienstes erklären Sie sich mit diesen Bedingungen einverstanden. Bitte lesen Sie sie sorgfältig durch.
+Willkommen bei PlatePal. Durch den Zugriff auf oder die Nutzung unseres Dienstes erklären Sie sich mit diesen Bedingungen einverstanden. Bitte lesen Sie sie sorgfältig durch. Diese Bedingungen gelten auch für die Web-Version unter use.plate-pal.de und für die optionale Verknüpfung mit PlatePal Tracker. Anbieter: siehe Impressum unter plate-pal.de/impressum.
 
 ## 1. Dienstbeschreibung
 
@@ -62,7 +62,7 @@ Diese Bedingungen unterliegen deutschem Recht. Für Verbraucher gelten die geset
 
 ## 15. KI-generierte Inhalte
 
-PlatePal bietet eine KI-gestützte Funktion, die Allergene und Zutatenlisten für deine Mahlzeiten vorschlagen kann. Du erkennst an und stimmst zu, dass: (a) diese Funktion ohne Gewähr bereitgestellt wird und jederzeit ohne Vorankündigung geändert oder eingestellt werden kann; (b) PlatePal keine Garantien für die Richtigkeit, Vollständigkeit oder Zuverlässigkeit von KI-generierten Inhalten übernimmt; (c) du allein dafür verantwortlich bist, alle KI-generierten Informationen vor der Veröffentlichung zu überprüfen und zu verifizieren; (d) du die volle Verantwortung für die Richtigkeit aller Informationen über deine Mahlzeiten trägst, einschließlich Allergenen, unabhängig davon, ob du die KI-Funktion genutzt hast; (e) PlatePal nicht für Schäden, allergische Reaktionen oder andere negative Folgen haftet, die aus ungenauen KI-generierten Inhalten resultieren.
+PlatePal bietet eine KI-gestützte Funktion, die Allergene und Zutatenlisten für deine Mahlzeiten vorschlagen kann. Für KI-Vorschläge wird der Text deines Gerichts (Titel und Beschreibung oder die Zutatenliste) nur nach deiner Einwilligung an unseren KI-Server gesendet und nur für den Vorschlag verarbeitet; wir speichern ihn nicht und nutzen ihn nicht zum Training. Du erkennst an und stimmst zu, dass: (a) diese Funktion ohne Gewähr bereitgestellt wird und jederzeit ohne Vorankündigung geändert oder eingestellt werden kann; (b) PlatePal keine Garantien für die Richtigkeit, Vollständigkeit oder Zuverlässigkeit von KI-generierten Inhalten übernimmt; (c) du allein dafür verantwortlich bist, alle KI-generierten Informationen vor der Veröffentlichung zu überprüfen und zu verifizieren; (d) du die volle Verantwortung für die Richtigkeit aller Informationen über deine Mahlzeiten trägst, einschließlich Allergenen, unabhängig davon, ob du die KI-Funktion genutzt hast; (e) PlatePal nicht für Schäden, allergische Reaktionen oder andere negative Folgen haftet, die aus ungenauen KI-generierten Inhalten resultieren.
 
 ## 16. Community-Richtlinien
 
@@ -72,4 +72,4 @@ So setzen wir das durch: Nutzer, Teller, Gruppen und KI-Vorschläge können in d
 
 Beschwerden: Wenn Sie mit einer Entscheidung nicht einverstanden sind, schreiben Sie uns innerhalb von sechs Monaten über Einstellungen > Feedback senden oder an die Kontaktadresse im Impressum. Wir prüfen Ihre Beschwerde erneut und teilen Ihnen das Ergebnis mit. Diese Adresse ist zugleich unsere zentrale Kontaktstelle für Behörden und Nutzer.
 
-Diese Bedingungen wurden zuletzt im Dezember 2026 aktualisiert.
+Diese Bedingungen wurden zuletzt am 21. Dezember 2026 aktualisiert.

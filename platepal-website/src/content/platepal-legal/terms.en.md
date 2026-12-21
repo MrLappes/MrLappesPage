@@ -1,8 +1,8 @@
 # Terms of Service – PlatePal
 
-Version December 2026
+Version 21 December 2026
 
-Welcome to PlatePal. By accessing or using our service, you agree to be bound by these Terms. Please read them carefully.
+Welcome to PlatePal. By accessing or using our service, you agree to be bound by these Terms. Please read them carefully. These Terms also apply to the web version at use.plate-pal.de and to the optional PlatePal Tracker link. Provider: see the legal notice (Impressum) at plate-pal.de/impressum.
 
 ## 1. Service Description
 
@@ -62,7 +62,7 @@ These Terms are governed by German law. For consumers, the statutory places of j
 
 ## 15. AI-Generated Content
 
-PlatePal provides an AI-powered feature that may suggest allergenes and ingredient lists for your meals. You acknowledge and agree that: (a) this feature is provided as-is and may be modified or discontinued at any time without notice; (b) PlatePal makes no guarantees about the accuracy, completeness, or reliability of AI-generated content; (c) you are solely responsible for reviewing and verifying all AI-generated information before publishing; (d) you bear full responsibility for the accuracy of all information about your meals, including allergens, regardless of whether you used the AI feature; (e) PlatePal is not liable for any harm, allergic reactions, or other negative consequences resulting from inaccurate AI-generated content.
+PlatePal provides an AI-powered feature that may suggest allergenes and ingredient lists for your meals. For AI suggestions, the text of your dish (title and description, or the ingredient list) is sent to our AI server only with your consent and processed only to make the suggestion; we do not store it or use it for training. You acknowledge and agree that: (a) this feature is provided as-is and may be modified or discontinued at any time without notice; (b) PlatePal makes no guarantees about the accuracy, completeness, or reliability of AI-generated content; (c) you are solely responsible for reviewing and verifying all AI-generated information before publishing; (d) you bear full responsibility for the accuracy of all information about your meals, including allergens, regardless of whether you used the AI feature; (e) PlatePal is not liable for any harm, allergic reactions, or other negative consequences resulting from inaccurate AI-generated content.
 
 ## 16. Community Guidelines
 
@@ -72,4 +72,4 @@ How we enforce this: you can report users, plates, groups and AI suggestions in 
 
 Complaints: if you disagree with a decision, write to us through Settings > Send feedback, or to the contact address in the legal notice (Impressum), within six months. We review your complaint again and tell you the result. That address is also our point of contact for authorities and users.
 
-These Terms were last updated in December 2026.
+These Terms were last updated on 21 December 2026.
