@@ -21,6 +21,30 @@ const routes = [
     component: () => import('../views/Impressum.vue')
   },
   {
+    path: '/tracker/privacy',
+    name: 'TrackerPrivacy',
+    component: () => import('../views/TrackerLegal.vue'),
+    props: { doc: 'privacy' }
+  },
+  {
+    path: '/tracker/terms',
+    name: 'TrackerTerms',
+    component: () => import('../views/TrackerLegal.vue'),
+    props: { doc: 'terms' }
+  },
+  {
+    path: '/tracker/ai',
+    name: 'TrackerAi',
+    component: () => import('../views/TrackerLegal.vue'),
+    props: { doc: 'ai-notice' }
+  },
+  {
+    path: '/tracker/delete-account',
+    name: 'TrackerDeleteAccount',
+    component: () => import('../views/TrackerLegal.vue'),
+    props: { doc: 'delete-account' }
+  },
+  {
     path: '/linktree',
     name: 'LinkTree',
     component: () => import('../views/LinkTree.vue') // Lazy-loaded

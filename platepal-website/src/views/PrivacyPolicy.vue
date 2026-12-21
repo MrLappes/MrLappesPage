@@ -8,7 +8,7 @@ const CONTACT_EMAIL = 'mike.busam@plate-pal.de';
 const APP_POLICIES_BASE = 'https://plate-pal-dfecc.web.app';
 const appLinks = [
   { key: 'privacy.apps.platepal', url: `${APP_POLICIES_BASE}/privacy` },
-  { key: 'privacy.apps.tracker', url: `${APP_POLICIES_BASE}/tracker/privacy` },
+  { key: 'privacy.apps.tracker', url: 'https://plate-pal.de/tracker/privacy' },
   { key: 'privacy.apps.deleteAccount', url: `${APP_POLICIES_BASE}/delete-account` }
 ];
 const websiteSections = ['hosting', 'storage', 'email'];

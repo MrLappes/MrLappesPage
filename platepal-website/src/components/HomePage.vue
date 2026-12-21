@@ -329,7 +329,7 @@ onMounted(() => {
               <a href="https://github.com/MrLappes/platepal-tracker-flutter" target="_blank" rel="noopener noreferrer" class="rounded-md bg-gray-900 px-4 py-2 font-medium text-white hover:bg-gray-700">
                 <i class="fab fa-github mr-2" aria-hidden="true"></i>{{ t('home.trackerProject.github') }}
               </a>
-              <a href="https://plate-pal-dfecc.web.app/tracker/privacy" target="_blank" rel="noopener noreferrer" class="rounded-md border border-gray-300 px-4 py-2 font-medium text-gray-800 hover:bg-gray-50 dark:border-gray-600 dark:text-gray-100 dark:hover:bg-gray-700">
+              <a href="https://plate-pal.de/tracker/privacy" target="_blank" rel="noopener noreferrer" class="rounded-md border border-gray-300 px-4 py-2 font-medium text-gray-800 hover:bg-gray-50 dark:border-gray-600 dark:text-gray-100 dark:hover:bg-gray-700">
                 {{ t('home.trackerProject.privacyButton') }}
               </a>
             </div>
