@@ -2,6 +2,11 @@ import { createRouter, createWebHistory } from 'vue-router';
 import HomePage from '../components/HomePage.vue';
 import { auth, initAuth } from '../wiki/auth.js';
 
+// The PlatePal Tracker legal pages bring their own full-width layout and
+// background, so the app shell drops the page container and the particle
+// playground for them.
+const trackerLegal = { fullBleed: true, plainBackground: true };
+
 const routes = [
   {
     path: '/',
@@ -24,25 +29,29 @@ const routes = [
     path: '/tracker/privacy',
     name: 'TrackerPrivacy',
     component: () => import('../views/TrackerLegal.vue'),
-    props: { doc: 'privacy' }
+    props: { doc: 'privacy' },
+    meta: trackerLegal
   },
   {
     path: '/tracker/terms',
     name: 'TrackerTerms',
     component: () => import('../views/TrackerLegal.vue'),
-    props: { doc: 'terms' }
+    props: { doc: 'terms' },
+    meta: trackerLegal
   },
   {
     path: '/tracker/ai',
     name: 'TrackerAi',
     component: () => import('../views/TrackerLegal.vue'),
-    props: { doc: 'ai-notice' }
+    props: { doc: 'ai-notice' },
+    meta: trackerLegal
   },
   {
     path: '/tracker/delete-account',
     name: 'TrackerDeleteAccount',
     component: () => import('../views/TrackerLegal.vue'),
-    props: { doc: 'delete-account' }
+    props: { doc: 'delete-account' },
+    meta: trackerLegal
   },
   {
     path: '/linktree',

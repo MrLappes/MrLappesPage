@@ -1,12 +1,17 @@
 <script setup>
-import { computed } from 'vue';
+import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue';
 import { useRouter } from 'vue-router';
 import { renderMarkdown } from '../utils/markdown.js';
 import { useLegalLang, legalStrings } from '../composables/useLegalLang.js';
 import DeleteAccountForm from '../components/legal/DeleteAccountForm.vue';
+import '../assets/tracker-legal.css';
+import tilliSearch from '../assets/tracker/tilli-search.svg';
+import tilliWave from '../assets/tracker/tilli-wave.svg';
+import tilliThink from '../assets/tracker/tilli-think.svg';
+import tilliCalm from '../assets/tracker/tilli-calm.svg';
 
 const props = defineProps({
-  // privacy | terms | ai-notice | delete-account | impressum
+  // privacy | terms | ai-notice | delete-account
   doc: { type: String, required: true }
 });
 
@@ -16,22 +21,82 @@ const sources = import.meta.glob('../content/tracker-legal/*.md', {
   eager: true
 });
 
+const mascots = {
+  privacy: tilliSearch,
+  terms: tilliWave,
+  'ai-notice': tilliThink,
+  'delete-account': tilliCalm
+};
+
+const DELETE_FORM_PATH = '/tracker/delete-account';
+const TITLE_SEPARATOR = ' – ';
+const NARROW_QUERY = '(max-width: 640px)';
+
 const router = useRouter();
 const { legalLang, setLegalLang } = useLegalLang();
 const strings = computed(() => legalStrings[legalLang.value]);
 
+const root = ref(null);
+const narrow = ref(typeof window !== 'undefined' && window.matchMedia(NARROW_QUERY).matches);
+const activeId = ref('');
+const tocOpen = ref(false);
+
 const rendered = computed(() => {
   const source = sources[`../content/tracker-legal/${props.doc}.${legalLang.value}.md`] || '';
-  return renderMarkdown(source, { tableLabel: strings.value.table });
+  return renderMarkdown(source, { tableLabel: strings.value.table, stackTables: narrow.value });
 });
 
-const showToc = computed(() => ['privacy', 'terms'].includes(props.doc) && rendered.value.toc.length > 3);
+// "Privacy Policy – PlatePal Tracker" is shown as the product line above the
+// document name; both stay inside the one page heading.
+const heading = computed(() => {
+  const title = rendered.value.title;
+  const cut = title.indexOf(TITLE_SEPARATOR);
+  if (cut < 0) return { name: title, product: strings.value.tracker };
+  return { name: title.slice(0, cut), product: title.slice(cut + TITLE_SEPARATOR.length) };
+});
+
+const sections = computed(() =>
+  rendered.value.sections.map((section) => {
+    const numbered = /^(\d+)\.\s+(.*)$/.exec(section.text);
+    return numbered
+      ? { ...section, num: numbered[1], label: numbered[2] }
+      : { ...section, num: '', label: section.text };
+  })
+);
+
+const isDelete = computed(() => props.doc === 'delete-account');
+const showToc = computed(() => !isDelete.value && sections.value.length > 3);
+const activeSection = computed(() => sections.value.find((s) => s.id === activeId.value));
+
+// The deletion page presents its "Method n: …" sections as cards; the web
+// form sits inside the method that describes it.
+const deletion = computed(() => {
+  const before = [];
+  const methods = [];
+  const after = [];
+  for (const section of sections.value) {
+    const match = /^(Methode|Method)\s+(\d+)\s*:\s*(.+)$/.exec(section.text);
+    if (match) {
+      methods.push({
+        ...section,
+        step: `${match[1]} ${match[2]}`,
+        label: match[3],
+        hasForm: section.html.includes(`href="${DELETE_FORM_PATH}"`)
+      });
+    } else if (methods.length) {
+      after.push(section);
+    } else {
+      before.push(section);
+    }
+  }
+  return { before, methods, after, formPlaced: methods.some((m) => m.hasForm) };
+});
 
 const navItems = computed(() => [
   { to: '/tracker/privacy', doc: 'privacy', label: strings.value.privacy },
   { to: '/tracker/terms', doc: 'terms', label: strings.value.terms },
   { to: '/tracker/ai', doc: 'ai-notice', label: strings.value.ai },
-  { to: '/tracker/delete-account', doc: 'delete-account', label: strings.value.deleteAccount }
+  { to: DELETE_FORM_PATH, doc: 'delete-account', label: strings.value.deleteAccount }
 ]);
 
 function onContentClick(event) {
@@ -40,211 +105,216 @@ function onContentClick(event) {
   event.preventDefault();
   router.push(link.getAttribute('href'));
 }
+
+function reducedMotion() {
+  return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+}
+
+function goToSection(id, { smooth = true } = {}) {
+  const target = document.getElementById(id);
+  if (!target) return;
+  tocOpen.value = false;
+  target.scrollIntoView({ behavior: smooth && !reducedMotion() ? 'smooth' : 'instant', block: 'start' });
+  target.focus({ preventScroll: true });
+  activeId.value = id;
+  history.replaceState(history.state, '', `#${id}`);
+}
+
+// Scroll-spy: the current section is the last heading above the reading line.
+let frame = 0;
+function updateActive() {
+  frame = 0;
+  if (!root.value) return;
+  const headings = root.value.querySelectorAll('.tl-section > h2');
+  const line = headerHeight() + 96;
+  let current = '';
+  for (const h of headings) {
+    if (h.getBoundingClientRect().top <= line) current = h.id;
+    else break;
+  }
+  activeId.value = current;
+}
+function onScroll() {
+  if (!frame) frame = requestAnimationFrame(updateActive);
+}
+
+// The site header is sticky; sticky parts of this page sit right below it.
+function headerHeight() {
+  const header = document.querySelector('header');
+  return header ? header.offsetHeight : 0;
+}
+function syncHeaderHeight() {
+  if (root.value) root.value.style.setProperty('--tl-header-h', `${headerHeight()}px`);
+  onScroll();
+}
+
+let media;
+const onMedia = (event) => {
+  narrow.value = event.matches;
+};
+
+onMounted(() => {
+  media = window.matchMedia(NARROW_QUERY);
+  media.addEventListener('change', onMedia);
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', syncHeaderHeight, { passive: true });
+  syncHeaderHeight();
+  const hash = decodeURIComponent(window.location.hash.slice(1));
+  if (hash) nextTick(() => goToSection(hash, { smooth: false }));
+});
+
+onBeforeUnmount(() => {
+  if (media) media.removeEventListener('change', onMedia);
+  window.removeEventListener('scroll', onScroll);
+  window.removeEventListener('resize', syncHeaderHeight);
+  if (frame) cancelAnimationFrame(frame);
+});
+
+watch([() => props.doc, legalLang], () => {
+  tocOpen.value = false;
+  nextTick(updateActive);
+});
 </script>
 
 <template>
-  <div class="max-w-4xl mx-auto px-0 sm:px-4 py-8">
-    <article
-      class="legal bg-white dark:bg-gray-800 rounded-lg shadow-lg p-5 md:p-8 backdrop-blur-sm bg-opacity-90 dark:bg-opacity-90"
-      :lang="legalLang"
-    >
-      <div class="legal-toolbar">
-        <nav v-if="doc !== 'impressum'" :aria-label="strings.tracker" class="legal-nav">
-          <router-link v-for="item in navItems" :key="item.doc" :to="item.to" :aria-current="item.doc === doc ? 'page' : undefined">
-            {{ item.label }}
-          </router-link>
-        </nav>
-        <div class="lang-toggle" role="group" :aria-label="strings.toggleLabel">
-          <button type="button" :aria-pressed="legalLang === 'de'" @click="setLegalLang('de')">DE</button>
-          <button type="button" :aria-pressed="legalLang === 'en'" @click="setLegalLang('en')">EN</button>
+  <div ref="root" class="tl" :lang="legalLang">
+    <header class="tl-hero">
+      <div class="tl-wrap tl-hero-main">
+        <div class="tl-hero-text">
+          <h1 class="tl-title">
+            <span class="tl-product">{{ heading.product }}</span>
+            <span class="tl-name">{{ heading.name }}</span>
+          </h1>
+          <!-- Version lines come from our own bundled markdown; the renderer HTML-escapes input first. -->
+          <div v-if="rendered.meta.length" class="tl-stamp" @click="onContentClick">
+            <p v-for="(line, n) in rendered.meta" :key="n" :class="n === 0 ? 'tl-version' : 'tl-note'" v-html="line"></p>
+          </div>
+          <div v-else class="tl-stamp">
+            <p class="tl-note">{{ strings.translationNote }}</p>
+          </div>
+        </div>
+        <div class="tl-tilli" aria-hidden="true">
+          <img :key="doc" :src="mascots[doc]" alt="" width="240" height="240" />
         </div>
       </div>
 
-      <nav v-if="showToc" class="toc" :aria-label="strings.toc">
-        <h2 class="toc-title">{{ strings.toc }}</h2>
+      <div class="tl-wrap tl-controls">
+        <nav class="tl-tabs" :aria-label="strings.docs">
+          <router-link
+            v-for="item in navItems"
+            :key="item.doc"
+            :to="item.to"
+            class="tl-tab"
+            :aria-current="item.doc === doc ? 'page' : undefined"
+          >
+            {{ item.label }}
+          </router-link>
+        </nav>
+        <div class="tl-lang" role="group" :aria-label="strings.toggleLabel">
+          <button type="button" lang="de" :aria-pressed="legalLang === 'de'" @click="setLegalLang('de')">
+            Deutsch
+          </button>
+          <button type="button" lang="en" :aria-pressed="legalLang === 'en'" @click="setLegalLang('en')">
+            English
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Phones: the table of contents is a bar below the site header. -->
+    <div v-if="showToc" class="tl-jump">
+      <button
+        type="button"
+        class="tl-jump-toggle"
+        :aria-expanded="tocOpen"
+        aria-controls="tl-jump-list"
+        @click="tocOpen = !tocOpen"
+      >
+        <span class="tl-jump-label">{{ strings.toc }}</span>
+        <span v-if="activeSection" class="tl-jump-current">
+          <span v-if="activeSection.num" class="tl-toc-num">{{ activeSection.num }}</span>
+          {{ activeSection.label }}
+        </span>
+        <svg class="tl-jump-chevron" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true">
+          <path d="M1.5 4 6 8.5 10.5 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" />
+        </svg>
+      </button>
+      <nav v-show="tocOpen" id="tl-jump-list" class="tl-jump-list" :aria-label="strings.toc">
         <ol>
-          <li v-for="entry in rendered.toc" :key="entry.id">
-            <a :href="`#${entry.id}`">{{ entry.text }}</a>
+          <li v-for="s in sections" :key="s.id">
+            <a :href="`#${s.id}`" :aria-current="s.id === activeId ? 'location' : undefined" @click.prevent="goToSection(s.id)">
+              <span v-if="s.num" class="tl-toc-num">{{ s.num }}</span>
+              <span>{{ s.label }}</span>
+            </a>
           </li>
         </ol>
       </nav>
+    </div>
 
-      <DeleteAccountForm v-if="doc === 'delete-account'" />
+    <div class="tl-wrap tl-body" :class="{ 'has-toc': showToc }">
+      <aside v-if="showToc" class="tl-side">
+        <nav class="tl-toc" :aria-label="strings.toc">
+          <p class="tl-toc-title">{{ strings.toc }}</p>
+          <ol>
+            <li v-for="s in sections" :key="s.id">
+              <a :href="`#${s.id}`" :aria-current="s.id === activeId ? 'location' : undefined" @click.prevent="goToSection(s.id)">
+                <span v-if="s.num" class="tl-toc-num">{{ s.num }}</span>
+                <span>{{ s.label }}</span>
+              </a>
+            </li>
+          </ol>
+        </nav>
+      </aside>
 
       <!-- Content is our own bundled markdown; the renderer HTML-escapes input first. -->
-      <div class="legal-prose" @click="onContentClick" v-html="rendered.html"></div>
-    </article>
+      <article class="tl-article" :class="`tl-doc-${doc}`" @click="onContentClick">
+        <div v-if="rendered.intro" class="tl-prose tl-intro" v-html="rendered.intro"></div>
+
+        <template v-if="isDelete">
+          <DeleteAccountForm v-if="!deletion.formPlaced" class="tl-form-standalone" />
+
+          <section v-for="s in deletion.before" :key="s.id" class="tl-section" :aria-labelledby="s.id">
+            <h2 :id="s.id" tabindex="-1">{{ s.label }}</h2>
+            <div class="tl-prose" v-html="s.html"></div>
+          </section>
+
+          <div
+            v-if="deletion.methods.length"
+            class="tl-methods"
+            :style="{ '--tl-method-rows': Math.max(1, deletion.methods.length - 1) }"
+          >
+            <section
+              v-for="m in deletion.methods"
+              :key="m.id"
+              class="tl-method"
+              :class="{ 'has-form': m.hasForm }"
+              :aria-labelledby="m.id"
+            >
+              <h2 :id="m.id" tabindex="-1">
+                <span class="tl-method-step">{{ m.step }}</span>
+                <span class="tl-method-name">{{ m.label }}</span>
+              </h2>
+              <div class="tl-prose" v-html="m.html"></div>
+              <DeleteAccountForm v-if="m.hasForm" />
+            </section>
+          </div>
+
+          <section v-for="s in deletion.after" :key="s.id" class="tl-section" :aria-labelledby="s.id">
+            <h2 :id="s.id" tabindex="-1">{{ s.label }}</h2>
+            <div class="tl-prose" v-html="s.html"></div>
+          </section>
+        </template>
+
+        <template v-else>
+          <section v-for="s in sections" :key="s.id" class="tl-section" :aria-labelledby="s.id">
+            <h2 :id="s.id" tabindex="-1">
+              <span v-if="s.num" class="tl-num">{{ s.num }}</span>
+              <span>{{ s.label }}</span>
+            </h2>
+            <div class="tl-prose" v-html="s.html"></div>
+          </section>
+        </template>
+      </article>
+    </div>
   </div>
 </template>
-
-<style scoped>
-.legal {
-  color: #1f2937;
-  line-height: 1.7;
-  overflow-wrap: anywhere;
-}
-:global(.dark) .legal {
-  color: #e5e7eb;
-}
-.legal-toolbar {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.75rem;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 1.5rem;
-  padding-bottom: 1rem;
-  border-bottom: 1px solid rgba(107, 114, 128, 0.35);
-}
-.legal-nav {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.25rem 1rem;
-  font-size: 0.9rem;
-}
-.legal-nav a[aria-current='page'] {
-  font-weight: 700;
-  text-decoration: none;
-}
-.lang-toggle {
-  display: inline-flex;
-  border: 1px solid #6b7280;
-  border-radius: 0.5rem;
-  overflow: hidden;
-}
-.lang-toggle button {
-  padding: 0.3rem 0.8rem;
-  font-weight: 600;
-  background: transparent;
-  color: inherit;
-}
-.lang-toggle button[aria-pressed='true'] {
-  background: #7c4a72;
-  color: #fff;
-}
-.lang-toggle button:focus-visible {
-  outline: 3px solid #9e6593;
-  outline-offset: -3px;
-}
-.toc {
-  margin-bottom: 2rem;
-  padding: 1rem 1.25rem;
-  border-radius: 0.75rem;
-  background: rgba(158, 101, 147, 0.08);
-}
-.toc-title {
-  margin: 0 0 0.5rem;
-  font-size: 1.1rem;
-  font-weight: 600;
-}
-.toc ol {
-  margin: 0;
-  padding-left: 1.25rem;
-  columns: 1;
-}
-@media (min-width: 768px) {
-  .toc ol {
-    columns: 2;
-    column-gap: 2rem;
-  }
-}
-.toc li {
-  break-inside: avoid;
-  margin: 0.15rem 0;
-}
-
-/* Typography for the rendered markdown */
-.legal a,
-.legal-prose :deep(a) {
-  color: #7c4a72;
-  text-decoration: underline;
-  text-underline-offset: 2px;
-}
-:global(.dark) .legal a,
-:global(.dark) .legal-prose :deep(a) {
-  color: #f0a8d8;
-}
-.legal a:focus-visible,
-.legal-prose :deep(a:focus-visible),
-.legal-prose :deep(.table-scroll:focus-visible) {
-  outline: 3px solid #9e6593;
-  outline-offset: 2px;
-  border-radius: 2px;
-}
-.legal-prose :deep(h1) {
-  margin: 0 0 1.25rem;
-  font-size: 2rem;
-  line-height: 1.25;
-  font-weight: 700;
-  background: linear-gradient(to right, #e384c7, #9e6593);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-}
-.legal-prose :deep(h2) {
-  margin: 2.25rem 0 0.75rem;
-  font-size: 1.45rem;
-  line-height: 1.3;
-  font-weight: 600;
-  scroll-margin-top: 5rem;
-}
-.legal-prose :deep(h3) {
-  margin: 1.5rem 0 0.5rem;
-  font-size: 1.15rem;
-  font-weight: 600;
-  scroll-margin-top: 5rem;
-}
-.legal-prose :deep(p) {
-  margin: 0 0 1rem;
-}
-.legal-prose :deep(ul),
-.legal-prose :deep(ol) {
-  margin: 0 0 1rem;
-  padding-left: 1.5rem;
-}
-.legal-prose :deep(ul) {
-  list-style: disc;
-}
-.legal-prose :deep(ol) {
-  list-style: decimal;
-}
-.legal-prose :deep(li) {
-  margin: 0.3rem 0;
-}
-.legal-prose :deep(code) {
-  padding: 0.1rem 0.35rem;
-  border-radius: 0.25rem;
-  background: rgba(107, 114, 128, 0.2);
-  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-  font-size: 0.9em;
-}
-.legal-prose :deep(.table-scroll) {
-  margin: 0 0 1.5rem;
-  overflow-x: auto;
-  border: 1px solid rgba(107, 114, 128, 0.4);
-  border-radius: 0.5rem;
-}
-.legal-prose :deep(table) {
-  width: 100%;
-  min-width: 40rem;
-  border-collapse: collapse;
-  font-size: 0.9rem;
-  line-height: 1.5;
-  overflow-wrap: normal;
-}
-.legal-prose :deep(th),
-.legal-prose :deep(td) {
-  padding: 0.55rem 0.7rem;
-  border-bottom: 1px solid rgba(107, 114, 128, 0.3);
-  text-align: left;
-  vertical-align: top;
-}
-.legal-prose :deep(th) {
-  background: rgba(158, 101, 147, 0.15);
-  font-weight: 600;
-  white-space: nowrap;
-}
-.legal-prose :deep(tr:last-child td) {
-  border-bottom: 0;
-}
-</style>

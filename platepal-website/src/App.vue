@@ -135,6 +135,7 @@ const toggleTouchMode = () => {
   <div class="min-h-screen transition-colors duration-300 bg-gray-50 dark:bg-gray-900">
     <!-- Animated background -->
     <AnimatedBackground 
+      v-if="!route.meta.plainBackground"
       :darkMode="darkMode" 
       :showParticles="showParticles"
       :maxParticles="maxParticles"
@@ -429,7 +430,7 @@ const toggleTouchMode = () => {
       
     </header>
     
-    <main class="container mx-auto px-4 py-8 relative z-10">
+    <main class="relative z-10" :class="route.meta.fullBleed ? '' : 'container mx-auto px-4 py-8'">
       <router-view v-slot="{ Component }">
         <transition name="page" mode="out-in">
           <component :is="Component" :darkMode="darkMode" />

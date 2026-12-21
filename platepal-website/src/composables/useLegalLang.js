@@ -27,6 +27,7 @@ export const legalStrings = {
   de: {
     toggleLabel: 'Sprache der Rechtstexte',
     toc: 'Inhaltsverzeichnis',
+    docs: 'Rechtstexte',
     table: 'Tabelle, horizontal scrollbar',
     tracker: 'PlatePal Tracker',
     privacy: 'Datenschutz',
@@ -52,6 +53,7 @@ export const legalStrings = {
   en: {
     toggleLabel: 'Language of the legal texts',
     toc: 'Table of contents',
+    docs: 'Legal documents',
     table: 'Table, scrolls horizontally',
     tracker: 'PlatePal Tracker',
     privacy: 'Privacy',

@@ -2,6 +2,10 @@
 // Supports headings, paragraphs (single newlines become line breaks), bold,
 // inline code, links, bare URLs and e-mail addresses, ordered/unordered lists
 // and tables. All input is HTML-escaped before any markdown rule is applied.
+//
+// Besides the full HTML, renderMarkdown returns the document in parts so a
+// page can lay it out: the title, the version lines that follow it, the intro
+// before the first section and one entry per second-level heading.
 
 const SITE_ORIGIN = 'https://plate-pal.de';
 
@@ -88,10 +92,52 @@ function splitRow(line) {
 
 const isTableSep = (line) => /^\|?\s*:?-{3,}:?\s*(\|\s*:?-{3,}:?\s*)*\|?\s*$/.test(line);
 
-export function renderMarkdown(source, { tableLabel = 'Table' } = {}) {
+// Cells carry their column heading (data-label) and a role (index, title or
+// field) so a stylesheet can show a wide table as one record per row. The
+// explicit ARIA roles keep the table semantics when CSS changes the display.
+function renderTable(head, rows, { tableLabel, stackTables }) {
+  const labels = head.map((c) => escapeHtml(stripInline(c)));
+  const hasIndex = head.length > 2 && /^(#|nr\.?|no\.?)$/i.test(labels[0]);
+  const titleCol = hasIndex ? 1 : 0;
+  const cellClass = (n) =>
+    hasIndex && n === 0 ? 'cell-index' : n === titleCol ? 'cell-title' : 'cell-field';
+  const classes = ['legal-table', `cols-${head.length}`];
+  if (hasIndex) classes.push('has-index');
+  if (stackTables || head.length >= RECORDS_MIN_COLS) classes.push('is-records');
+  const th = head
+    .map((c) => `<th scope="col" role="columnheader">${renderInline(c)}</th>`)
+    .join('');
+  const body = rows
+    .map((r) => {
+      const cells = r
+        .map(
+          (c, n) =>
+            `<td role="cell" class="${cellClass(n)}" data-label="${labels[n] || ''}">${renderInline(c)}</td>`
+        )
+        .join('');
+      return `<tr role="row">${cells}</tr>`;
+    })
+    .join('');
+  return (
+    `<div class="table-scroll" role="region" tabindex="0" aria-label="${escapeHtml(tableLabel)}">` +
+    `<table role="table" class="${classes.join(' ')}"><thead role="rowgroup"><tr role="row">${th}</tr></thead>` +
+    `<tbody role="rowgroup">${body}</tbody></table></div>`
+  );
+}
+
+// Tables with at least this many columns do not fit a reading column and are
+// always marked as records.
+const RECORDS_MIN_COLS = 5;
+
+export function renderMarkdown(source, { tableLabel = 'Table', stackTables = false } = {}) {
   const lines = source.replace(/\r\n?/g, '\n').split('\n');
   const out = [];
   const toc = [];
+  const marks = [];
+  let titleHtml = '';
+  let titleAt = -1;
+  let meta = [];
+  let metaAt = -1;
   const usedIds = new Map();
   let title = '';
   let i = 0;
@@ -116,10 +162,15 @@ export function renderMarkdown(source, { tableLabel = 'Table' } = {}) {
       const plain = stripInline(heading[2]);
       if (level === 1 && !title) {
         title = plain;
-        out.push(`<h1>${renderInline(heading[2])}</h1>`);
+        titleHtml = renderInline(heading[2]);
+        titleAt = out.length;
+        out.push(`<h1>${titleHtml}</h1>`);
       } else {
         const id = uniqueId(plain);
-        if (level === 2) toc.push({ id, text: plain });
+        if (level === 2) {
+          toc.push({ id, text: plain });
+          marks.push(out.length);
+        }
         out.push(`<h${level} id="${id}">${renderInline(heading[2])}</h${level}>`);
       }
       i++;
@@ -134,14 +185,7 @@ export function renderMarkdown(source, { tableLabel = 'Table' } = {}) {
         rows.push(splitRow(lines[i]));
         i++;
       }
-      const th = head.map((c) => `<th scope="col">${renderInline(c)}</th>`).join('');
-      const body = rows
-        .map((r) => `<tr>${r.map((c) => `<td>${renderInline(c)}</td>`).join('')}</tr>`)
-        .join('');
-      out.push(
-        `<div class="table-scroll" role="region" tabindex="0" aria-label="${escapeHtml(tableLabel)}">` +
-          `<table><thead><tr>${th}</tr></thead><tbody>${body}</tbody></table></div>`
-      );
+      out.push(renderTable(head, rows, { tableLabel, stackTables }));
       continue;
     }
 
@@ -177,8 +221,21 @@ export function renderMarkdown(source, { tableLabel = 'Table' } = {}) {
       para.push(lines[i].trim());
       i++;
     }
+    // The version lines directly below the title ("Version … / German version: …").
+    if (titleAt === out.length - 1 && /^Version\b/.test(para[0])) {
+      meta = para.map(renderInline);
+      metaAt = out.length;
+    }
     out.push(`<p>${para.map(renderInline).join('<br>')}</p>`);
   }
 
-  return { html: out.join('\n'), toc, title };
+  const bodyStart = Math.max(titleAt, metaAt) + 1;
+  const firstMark = marks.length ? marks[0] : out.length;
+  const intro = out.slice(Math.min(bodyStart, firstMark), firstMark).join('\n');
+  const sections = toc.map((entry, n) => ({
+    ...entry,
+    html: out.slice(marks[n] + 1, n + 1 < marks.length ? marks[n + 1] : out.length).join('\n')
+  }));
+
+  return { html: out.join('\n'), toc, title, titleHtml, meta, intro, sections };
 }

@@ -44,10 +44,10 @@ async function submit() {
 </script>
 
 <template>
-  <section class="delete-form" aria-labelledby="delete-form-title">
-    <h2 id="delete-form-title">{{ s.title }}</h2>
-    <p>{{ s.intro }}</p>
-    <form novalidate @submit.prevent="submit">
+  <div class="tl-form">
+    <h3 id="delete-form-title">{{ s.title }}</h3>
+    <p class="tl-form-intro">{{ s.intro }}</p>
+    <form novalidate aria-labelledby="delete-form-title" @submit.prevent="submit">
       <label for="delete-email">{{ s.email }}</label>
       <input
         id="delete-email"
@@ -65,97 +65,10 @@ async function submit() {
         {{ sending ? s.sending : s.submit }}
       </button>
     </form>
-    <p v-if="status === 'invalid'" id="delete-email-error" class="msg msg-error" role="alert">
+    <p v-if="status === 'invalid'" id="delete-email-error" class="tl-msg is-error" role="alert">
       {{ s.invalid }}
     </p>
-    <p v-else-if="status === 'error'" class="msg msg-error" role="alert">{{ s.error }}</p>
-    <p v-else-if="status === 'success'" class="msg msg-success" role="status">{{ s.success }}</p>
-  </section>
+    <p v-else-if="status === 'error'" class="tl-msg is-error" role="alert">{{ s.error }}</p>
+    <p v-else-if="status === 'success'" class="tl-msg is-success" role="status">{{ s.success }}</p>
+  </div>
 </template>
-
-<style scoped>
-.delete-form {
-  margin: 0 0 2rem;
-  padding: 1.25rem;
-  border: 1px solid rgba(227, 132, 199, 0.5);
-  border-radius: 0.75rem;
-  background: rgba(227, 132, 199, 0.08);
-}
-.delete-form h2 {
-  margin: 0 0 0.5rem;
-  font-size: 1.25rem;
-  font-weight: 600;
-}
-.delete-form p {
-  margin: 0 0 1rem;
-}
-form {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.75rem;
-  align-items: flex-end;
-}
-label {
-  flex: 1 0 100%;
-  font-weight: 500;
-}
-input {
-  flex: 1 1 16rem;
-  min-width: 0;
-  padding: 0.6rem 0.75rem;
-  border: 1px solid #6b7280;
-  border-radius: 0.5rem;
-  background: #fff;
-  color: #111827;
-}
-input:focus-visible,
-button:focus-visible {
-  outline: 3px solid #9e6593;
-  outline-offset: 2px;
-}
-button {
-  padding: 0.6rem 1.1rem;
-  border: 0;
-  border-radius: 0.5rem;
-  background: #7c4a72;
-  color: #fff;
-  font-weight: 600;
-  cursor: pointer;
-}
-button:hover:not(:disabled) {
-  background: #6a3d61;
-}
-button:disabled {
-  opacity: 0.65;
-  cursor: progress;
-}
-.msg {
-  margin: 1rem 0 0;
-  padding: 0.75rem 1rem;
-  border-radius: 0.5rem;
-}
-.msg-success {
-  background: #dcfce7;
-  color: #14532d;
-}
-.msg-error {
-  background: #fee2e2;
-  color: #7f1d1d;
-}
-:global(.dark) .delete-form {
-  background: rgba(227, 132, 199, 0.1);
-}
-:global(.dark) input {
-  background: #111827;
-  color: #f3f4f6;
-  border-color: #9ca3af;
-}
-:global(.dark) .msg-success {
-  background: #14532d;
-  color: #dcfce7;
-}
-:global(.dark) .msg-error {
-  background: #7f1d1d;
-  color: #fee2e2;
-}
-</style>
