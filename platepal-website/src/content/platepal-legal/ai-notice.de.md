@@ -4,13 +4,13 @@ Version Dezember 2026
 
 Dieser Hinweis stellt zusammen, was die Datenschutzerklärung und die Nutzungsbedingungen von PlatePal zu KI sagen. Maßgeblich bleiben diese Texte: [Datenschutzerklärung](https://plate-pal.de/app/privacy), [Nutzungsbedingungen](https://plate-pal.de/app/terms).
 
-## 1. KI-Vorschläge (derzeit abgeschaltet)
+## 1. KI-Vorschläge (optional, eigener Server)
 
-Seit dem 21. Dezember 2026 sind die KI-Vorschläge („Alles automatisch ausfüllen“, „Allergene abrufen“) abgeschaltet. PlatePal sendet keine Texte mehr an DeepSeek oder einen anderen KI-Anbieter; die Knöpfe zeigen nur den Hinweis, dass KI-Vorschläge gerade nicht verfügbar sind.
+Wenn du „Alles automatisch ausfüllen“ oder „Allergene abrufen“ antippst, schlägt ein KI-Modell Zutaten und Allergene vor. Das Modell (Gemma 4 E4B) betreiben wir selbst auf unserem eigenen Rechner in Deutschland. Gesendet werden nur der Text deines Gerichts (Titel und Beschreibung oder die Zutatenliste) und die App-Sprache, und nur nach deiner Einwilligung. Kein KI-Anbieter erhält deine Texte, wir speichern sie nicht und nutzen sie nicht zum Training.
 
-Bis dahin wurden die Gerichtstexte (Titel, Beschreibung bzw. Zutaten, App-Sprache) mit deiner ausdrücklichen Einwilligung an DeepSeek in China gesendet. Einzelheiten dazu stehen in der [Datenschutzerklärung](https://plate-pal.de/app/privacy), Abschnitt 3.14.
+Vorschläge sind als „KI-Vorschlag – bitte prüfen“ gekennzeichnet und bleiben von dir änderbar. Du bist für die Angaben zu deinem Gericht selbst verantwortlich, besonders für Allergene. Verlass dich bei Allergenen nie allein auf einen KI-Vorschlag.
 
-Wir planen, die KI-Vorschläge mit einem selbst betriebenen Modell wieder anzubieten. Vorher aktualisieren wir diesen Hinweis. Wie bisher gilt dann: KI-Vorschläge sind als „KI-Vorschlag – bitte prüfen“ gekennzeichnet, bleiben von dir änderbar, und du bist für die Angaben zu deinem Gericht, besonders zu Allergenen, selbst verantwortlich. Verlass dich bei Allergenen nie allein auf einen KI-Vorschlag.
+Bis zum 21. Dezember 2026 liefen die Vorschläge über DeepSeek in China. Einwilligungen von damals gelten nicht mehr; die App fragt neu. Einzelheiten: [Datenschutzerklärung](https://plate-pal.de/app/privacy), Abschnitt 3.14.
 
 ## 2. KI-Foto-Hinweis
 

@@ -113,12 +113,16 @@ For each feature we state the purpose, data, legal basis, recipients and retenti
 - **Never automatic:** the hint does not suspend an account, does not change a trust level, does not block an upload and never hides you from hosts. There is therefore no automated decision with legal or similarly significant effect (Art. 22 GDPR). If you think the hint is wrong, choose "Request a review" on your profile (objection): a person on the team looks at the photo and can remove or confirm the hint.
 - **Legal basis:** Art. 6(1)(f) GDPR (fraud and abuse protection). **Retention:** as long as the photo is your profile photo; review requests 90 days after the decision.
 
-### 3.14 AI suggestions (currently switched off)
+### 3.14 AI suggestions (optional, our own server)
 
-- **Status:** since 21 December 2026 the AI suggestions ("Auto-fill All", "Get Allergens") are switched off. We no longer send any text to DeepSeek or any other AI provider. If you tap the buttons, the app only shows a notice that AI suggestions are not available right now.
-- **Until 21 December 2026:** with your explicit consent (Art. 6(1)(a) and Art. 49(1)(a) GDPR) we sent your dish's title, description or ingredients and the app language through our server to DeepSeek (Hangzhou DeepSeek Artificial Intelligence Co., Ltd., People's Republic of China); no name, email address or user ID was sent, and PlatePal did not store the texts. We have no influence on storage at DeepSeek and cannot retrieve texts already sent.
-- **In future:** we plan to offer AI suggestions again with a self-hosted model. Before we switch them back on, we will update this policy and, where needed, ask for your consent again.
-- **Abuse counters:** the existing per-user daily counters (user ID, date, count, number of rejected inputs; Art. 6(1)(f) GDPR) are deleted automatically after 30 days.
+- **Purpose and data:** when you tap "Auto-fill All" or "Get Allergens", we send your dish's title and description, or its ingredient list, and the app language to our own AI model. Your name, email address and user ID are not sent to the model.
+- **Where:** the model (Gemma 4 E4B, an openly available model that we run ourselves) runs on our own computer in Germany. The request travels encrypted from our Firebase functions (region europe-west1) through our server at Hostinger in Frankfurt am Main (processor) to that computer. No AI provider receives your texts; Google, which published the model, receives nothing either.
+- **Storage:** we do not store the texts or the answers and do not use them for training. Our AI server only logs the time, status and duration of a request, no content.
+- **Consent:** before first use the app shows a consent (version 2). Consents given for DeepSeek until 21 December 2026 no longer count; the app asks again. Without consent the buttons are locked and everything else works as before. You can withdraw at any time.
+- **Safety filter:** before anything is sent, our server checks the input: it must not be too long and must not contain email addresses, phone numbers, links, IBANs, @-handles, credentials or instructions to the AI. We do not send such input. The answer must follow a strict format, otherwise we do not show it. Suggestions are labelled "AI suggestion – please check" and stay editable.
+- **Abuse protection:** we count AI requests per user and day (user ID, date, count, number of rejected inputs); after 5 rejections in one day AI suggestions pause until the next day. The counters are deleted after 30 days.
+- **Legal basis:** your consent (Art. 6(1)(a) GDPR); the counters Art. 6(1)(f) GDPR.
+- **Until 21 December 2026** the texts were sent, with your explicit consent (Art. 49(1)(a) GDPR), to DeepSeek (Hangzhou DeepSeek Artificial Intelligence Co., Ltd., People's Republic of China). We have no influence on storage there and cannot retrieve texts already sent.
 
 ### 3.15 Managing consents
 
@@ -152,7 +156,7 @@ For each feature we state the purpose, data, legal basis, recipients and retenti
 - Handling your feedback and support requests (Art. 6(1)(b) and (f) GDPR; our legitimate interest is an app we improve based on your feedback).
 - Allergies and diet filters in your account, sharing allergies with a host, the vegan statement: only with your explicit consent (Art. 9(2)(a) and Art. 6(1)(a) GDPR; the vegan statement is treated that way as a precaution, see 3.4). Withdrawal at any time, with immediate deletion of the stored data.
 - Vegan leaf, Instagram name on the profile and Instagram confirmation (Art. 6(1)(a) GDPR).
-- AI suggestions (until 21 December 2026, currently switched off): explicit consent, also for the transfer to China (Art. 6(1)(a) and Art. 49(1)(a) GDPR).
+- AI suggestions: consent (Art. 6(1)(a) GDPR), version 2 for our own model; until 21 December 2026 also for the transfer to DeepSeek in China (Art. 49(1)(a) GDPR).
 - Push notifications and crash reports only with your consent (Art. 6(1)(a) GDPR and Section 25(1) TDDDG). You can withdraw it at any time in the settings.
 - Location, camera and photos only with your consent via the operating system's permissions (Art. 6(1)(a) GDPR). You can withdraw consent at any time in your system settings.
 - Storing your acceptance of the Terms of Use and proof of your consents, for a limited time also after account deletion (Art. 6(1)(b) and (f), Art. 7(1), Art. 17(3)(e) GDPR).
@@ -162,6 +166,7 @@ For each feature we state the purpose, data, legal basis, recipients and retenti
 
 - **Google Firebase** (Google Ireland Ltd. / Google LLC): Authentication, Cloud Firestore, Realtime Database, Cloud Storage, Cloud Functions, Cloud Messaging and Crashlytics. Databases, files and functions are hosted in region europe-west1 (Belgium), including the functions for trust levels, requests, deletion runs and the photo check. Authentication, push notifications and crash reports may be processed worldwide; Google relies on the EU-US Data Privacy Framework and standard contractual clauses for transfers to the US. Google acts as our processor (including for Crashlytics).
 - **DeepSeek** (Hangzhou DeepSeek Artificial Intelligence Co., Ltd., People's Republic of China): until 21 December 2026 the recipient of dish texts for AI suggestions, only with your explicit consent (Art. 49(1)(a) GDPR, no adequacy decision for China). Since then we send nothing to DeepSeek (3.14).
+- **Hostinger** (Hostinger International Ltd., Cyprus; data centre Frankfurt am Main): runs our server, through which AI requests travel encrypted to our own AI computer in Germany, and the PlatePal Tracker server (section 10). Processor under Art. 28 GDPR; the content of AI requests is not stored there.
 - **OpenStreetMap** (OpenStreetMap Foundation, United Kingdom): the map in the feed loads map tiles from tile.openstreetmap.org. The tile server receives your IP address, the app's identifier and which map areas are loaded, but no data from your account. The UK is covered by an EU adequacy decision.
 - **Google Sign-In** and your operating system's geocoding service (on Android usually Google, on iOS Apple), when you use them.
 - **PlatePal Tracker** only if you activate the connection (section 10).
@@ -239,7 +244,7 @@ We keep your data while your account exists and then delete it as soon as we no 
 |---|---|---|
 | Consent state and history | until account deletion | Art. 7(1) |
 | Consent history after account deletion (purpose, version, yes/no, time; under a hashed ID) | 3 years from the end of the year of deletion | Art. 7(1), 17(3)(e); §§ 195, 199 BGB |
-| AI suggestions (dish text) | **not stored by PlatePal**; the feature has been switched off since 21 Dec 2026. Texts sent before then: at DeepSeek according to its terms | Art. 6(1)(a), Art. 49(1)(a) |
+| AI suggestions (dish text and answers) | **not stored**; processed only for the request on our own server. Texts sent to DeepSeek until 21 Dec 2026: there according to its terms | Art. 6(1)(a) |
 | AI usage and abuse counters (user ID, day, counts) | 30 days | Art. 6(1)(f) |
 | Server logs (IDs, counts, error codes; no message text, addresses or email addresses) | 30 days | Art. 6(1)(f) |
 | Crash reports (only with consent, not linked to the account) | 90 days (set by Google) | § 25(1) TDDDG, Art. 6(1)(a) |

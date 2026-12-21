@@ -113,12 +113,16 @@ Zu jeder Funktion nennen wir Zweck, Daten, Rechtsgrundlage, Empfänger und Speic
 - **Nie automatisch:** Der Hinweis sperrt kein Konto, ändert keine Vertrauensstufe, blockiert keinen Upload und verbirgt dich nie vor Gastgebern. Es gibt daher keine automatisierte Entscheidung mit rechtlicher oder ähnlich erheblicher Wirkung (Art. 22 DSGVO). Hältst du den Hinweis für falsch, wähle auf deinem Profil „Prüfung anfragen“ (Widerspruch): Ein Mensch aus dem Team sieht sich das Foto an und kann den Hinweis entfernen oder bestätigen.
 - **Rechtsgrundlage:** Art. 6 Abs. 1 lit. f DSGVO (Betrugs- und Missbrauchsschutz). **Speicherdauer:** solange das Foto dein Profilfoto ist; Prüfanfragen 90 Tage nach der Entscheidung.
 
-### 3.14 KI-Vorschläge (derzeit abgeschaltet)
+### 3.14 KI-Vorschläge (optional, eigener Server)
 
-- **Stand:** Seit dem 21. Dezember 2026 sind die KI-Vorschläge („Alles automatisch ausfüllen“, „Allergene abrufen“) abgeschaltet. Wir senden keine Texte mehr an DeepSeek oder einen anderen KI-Anbieter. Tippst du die Knöpfe an, zeigt die App nur den Hinweis, dass KI-Vorschläge gerade nicht verfügbar sind.
-- **Bis zum 21. Dezember 2026:** Mit deiner ausdrücklichen Einwilligung (Art. 6 Abs. 1 lit. a und Art. 49 Abs. 1 lit. a DSGVO) haben wir den Titel, die Beschreibung bzw. die Zutaten deines Gerichts und die App-Sprache über unseren Server an DeepSeek (Hangzhou DeepSeek Artificial Intelligence Co., Ltd., Volksrepublik China) gesendet; Name, E-Mail-Adresse oder Nutzerkennung wurden nicht übermittelt, PlatePal hat die Texte nicht gespeichert. Auf die Speicherung bei DeepSeek haben wir keinen Einfluss; bereits gesendete Texte können wir dort nicht zurückholen.
-- **Künftig:** Wir planen, die KI-Vorschläge mit einem selbst betriebenen Modell wieder anzubieten. Bevor wir sie wieder einschalten, aktualisieren wir diese Erklärung und fragen, wo nötig, erneut nach deiner Einwilligung.
-- **Missbrauchszähler:** Die bisherigen Zähler je Nutzer und Tag (Nutzerkennung, Datum, Anzahl, Zahl abgelehnter Eingaben; Art. 6 Abs. 1 lit. f DSGVO) werden nach 30 Tagen automatisch gelöscht.
+- **Zweck und Daten:** Wenn du „Alles automatisch ausfüllen“ oder „Allergene abrufen“ antippst, senden wir den Titel und die Beschreibung bzw. die Zutatenliste deines Gerichts und die App-Sprache an unser eigenes KI-Modell. Name, E-Mail-Adresse und Nutzerkennung gehen nicht an das Modell.
+- **Wo:** Das Modell (Gemma 4 E4B, ein frei verfügbares Modell, das wir selbst betreiben) läuft auf unserem eigenen Rechner in Deutschland. Die Anfrage geht verschlüsselt von unseren Firebase-Funktionen (Region europe-west1) über unseren Server bei Hostinger in Frankfurt am Main (Auftragsverarbeiter) dorthin. Kein KI-Anbieter erhält deine Texte; auch Google, von dem das Modell stammt, erhält nichts.
+- **Speicherung:** Wir speichern die Texte und die Antworten nicht und nutzen sie nicht zum Training. Unser KI-Server protokolliert nur Zeitpunkt, Status und Dauer einer Anfrage, keine Inhalte.
+- **Einwilligung:** Vor dem ersten Einsatz zeigt die App eine Einwilligung (Version 2). Einwilligungen, die bis zum 21. Dezember 2026 für DeepSeek erteilt wurden, gelten nicht mehr; die App fragt neu. Ohne Einwilligung sind die Knöpfe gesperrt, alles andere funktioniert unverändert. Du kannst jederzeit widerrufen.
+- **Schutzfilter:** Bevor etwas gesendet wird, prüft unser Server die Eingabe: Sie darf nicht zu lang sein und keine E-Mail-Adressen, Telefonnummern, Links, IBAN, @-Namen, Zugangsdaten oder Anweisungen an die KI enthalten. Solche Eingaben senden wir nicht. Die Antwort muss ein striktes Format einhalten, sonst zeigen wir sie nicht an. Vorschläge sind als „KI-Vorschlag – bitte prüfen“ gekennzeichnet und bleiben von dir änderbar.
+- **Missbrauchsschutz:** Wir zählen pro Nutzer und Tag die KI-Anfragen (Nutzerkennung, Datum, Anzahl, Zahl abgelehnter Eingaben); nach 5 Beanstandungen an einem Tag sind KI-Vorschläge bis zum nächsten Tag pausiert. Die Zähler werden nach 30 Tagen gelöscht.
+- **Rechtsgrundlage:** deine Einwilligung (Art. 6 Abs. 1 lit. a DSGVO); die Zähler Art. 6 Abs. 1 lit. f DSGVO.
+- **Bis zum 21. Dezember 2026** wurden die Texte mit deiner ausdrücklichen Einwilligung (Art. 49 Abs. 1 lit. a DSGVO) an DeepSeek (Hangzhou DeepSeek Artificial Intelligence Co., Ltd., Volksrepublik China) gesendet. Auf die Speicherung dort haben wir keinen Einfluss; bereits gesendete Texte können wir nicht zurückholen.
 
 ### 3.15 Einwilligungen verwalten
 
@@ -152,7 +156,7 @@ Zu jeder Funktion nennen wir Zweck, Daten, Rechtsgrundlage, Empfänger und Speic
 - Bearbeitung deines Feedbacks und Support-Anfragen (Art. 6 Abs. 1 lit. b und f DSGVO; unser berechtigtes Interesse ist eine App, die wir anhand deiner Rückmeldungen verbessern).
 - Allergien und Ernährungsfilter im Konto, Teilen von Allergien mit einem Gastgeber, vegane Angabe: nur mit deiner ausdrücklichen Einwilligung (Art. 9 Abs. 2 lit. a und Art. 6 Abs. 1 lit. a DSGVO; bei der veganen Angabe vorsorglich so behandelt, siehe 3.4). Widerruf jederzeit, mit sofortiger Löschung der gespeicherten Daten.
 - Veganes Blatt, Instagram-Name auf dem Profil und Instagram-Bestätigung (Art. 6 Abs. 1 lit. a DSGVO).
-- KI-Vorschläge (bis 21. Dezember 2026, derzeit abgeschaltet): ausdrückliche Einwilligung, auch für die Übermittlung nach China (Art. 6 Abs. 1 lit. a und Art. 49 Abs. 1 lit. a DSGVO).
+- KI-Vorschläge: Einwilligung (Art. 6 Abs. 1 lit. a DSGVO), Version 2 für unser eigenes Modell; bis 21. Dezember 2026 auch für die Übermittlung an DeepSeek nach China (Art. 49 Abs. 1 lit. a DSGVO).
 - Push-Benachrichtigungen und Absturzberichte nur mit deiner Einwilligung (Art. 6 Abs. 1 lit. a DSGVO und § 25 Abs. 1 TDDDG). Du kannst sie jederzeit in den Einstellungen widerrufen.
 - Standort, Kamera und Fotos nur nach deiner Einwilligung über die Berechtigungen des Betriebssystems (Art. 6 Abs. 1 lit. a DSGVO). Du kannst sie jederzeit in den Systemeinstellungen widerrufen.
 - Speicherung deiner Zustimmung zu den Nutzungsbedingungen und Nachweis deiner Einwilligungen, auch nach Kontolöschung für begrenzte Zeit (Art. 6 Abs. 1 lit. b und f, Art. 7 Abs. 1, Art. 17 Abs. 3 lit. e DSGVO).
@@ -162,6 +166,7 @@ Zu jeder Funktion nennen wir Zweck, Daten, Rechtsgrundlage, Empfänger und Speic
 
 - **Google Firebase** (Google Ireland Ltd. / Google LLC): Authentication, Cloud Firestore, Realtime Database, Cloud Storage, Cloud Functions, Cloud Messaging und Crashlytics. Datenbanken, Dateien und Funktionen liegen in der Region europe-west1 (Belgien), auch die Funktionen für Vertrauensstufen, Anfragen, Löschläufe und die Foto-Prüfung. Authentifizierung, Push-Benachrichtigungen und Absturzberichte können weltweit verarbeitet werden; Google stützt Übermittlungen in die USA auf das EU-US Data Privacy Framework und Standardvertragsklauseln. Google handelt dabei als unser Auftragsverarbeiter (auch für Crashlytics).
 - **DeepSeek** (Hangzhou DeepSeek Artificial Intelligence Co., Ltd., Volksrepublik China): bis zum 21. Dezember 2026 Empfänger der Gerichtstexte für KI-Vorschläge, nur mit deiner ausdrücklichen Einwilligung (Art. 49 Abs. 1 lit. a DSGVO, kein Angemessenheitsbeschluss für China). Seitdem senden wir nichts mehr an DeepSeek (3.14).
+- **Hostinger** (Hostinger International Ltd., Zypern; Rechenzentrum Frankfurt am Main): betreibt unseren Server, über den die KI-Anfragen verschlüsselt zu unserem eigenen KI-Rechner in Deutschland laufen, und den Server von PlatePal Tracker (Abschnitt 10). Auftragsverarbeiter nach Art. 28 DSGVO; Inhalte der KI-Anfragen werden dort nicht gespeichert.
 - **OpenStreetMap** (OpenStreetMap Foundation, Vereinigtes Königreich): Die Karte im Feed lädt Kartenkacheln von tile.openstreetmap.org. Dabei erhält der Kachelserver deine IP-Adresse, die Kennung der App und welche Kartenausschnitte geladen werden, aber keine Daten aus deinem Konto. Für das Vereinigte Königreich gibt es einen Angemessenheitsbeschluss der EU.
 - **Google Sign-In** und der Geocoding-Dienst deines Betriebssystems (auf Android in der Regel Google, auf iOS Apple), wenn du sie nutzt.
 - **PlatePal Tracker** nur, wenn du die Verbindung aktivierst (Abschnitt 10).
@@ -239,7 +244,7 @@ Wir speichern deine Daten, solange dein Konto besteht, und löschen sie dann so 
 |---|---|---|
 | Einwilligungsstand und -verlauf | bis zur Kontolöschung | Art. 7 Abs. 1 |
 | Einwilligungsverlauf nach Kontolöschung (Zweck, Version, ja/nein, Zeit; unter gehashter Kennung) | 3 Jahre ab Ende des Löschjahres | Art. 7 Abs. 1, Art. 17 Abs. 3 lit. e; §§ 195, 199 BGB |
-| KI-Vorschläge (Gerichtstexte) | **von PlatePal nicht gespeichert**; die Funktion ist seit 21.12.2026 abgeschaltet. Bis dahin gesendete Texte: bei DeepSeek nach dessen Bedingungen | Art. 6 Abs. 1 lit. a, Art. 49 Abs. 1 lit. a |
+| KI-Vorschläge (Gerichtstexte und Antworten) | **nicht gespeichert**; Verarbeitung nur für die Anfrage auf unserem eigenen Server. Bis 21.12.2026 an DeepSeek gesendete Texte: dort nach dessen Bedingungen | Art. 6 Abs. 1 lit. a |
 | KI-Nutzungs- und Missbrauchszähler (Nutzerkennung, Tag, Zahlen) | 30 Tage | Art. 6 Abs. 1 lit. f |
 | Server-Protokolle (Kennungen, Zähler, Fehlercodes; keine Nachrichtentexte, Adressen oder E-Mail-Adressen) | 30 Tage | Art. 6 Abs. 1 lit. f |
 | Absturzberichte (nur mit Einwilligung, nicht mit dem Konto verknüpft) | 90 Tage (von Google festgelegt) | § 25 Abs. 1 TDDDG, Art. 6 Abs. 1 lit. a |

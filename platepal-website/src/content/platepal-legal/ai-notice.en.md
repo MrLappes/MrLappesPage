@@ -4,13 +4,13 @@ Version December 2026
 
 This notice collects what the PlatePal privacy policy and terms of service say about AI. Those texts remain authoritative: [privacy policy](https://plate-pal.de/app/privacy), [terms](https://plate-pal.de/app/terms).
 
-## 1. AI suggestions (currently switched off)
+## 1. AI suggestions (optional, our own server)
 
-Since 21 December 2026 the AI suggestions ("Auto-fill All", "Get Allergens") are switched off. PlatePal no longer sends any text to DeepSeek or any other AI provider; the buttons only show a notice that AI suggestions are not available right now.
+When you tap "Auto-fill All" or "Get Allergens", an AI model suggests ingredients and allergens. We run the model (Gemma 4 E4B) ourselves on our own computer in Germany. Only your dish text (title and description, or the ingredient list) and the app language are sent, and only after your consent. No AI provider receives your texts; we do not store them or use them for training.
 
-Until then, dish texts (title, description or ingredients, app language) were sent to DeepSeek in China with your explicit consent. Details are in the [privacy policy](https://plate-pal.de/app/privacy), section 3.14.
+Suggestions are labelled "AI suggestion – please check" and stay editable. You remain responsible for the information about your dish, especially allergens. Never rely on an AI suggestion alone for allergens.
 
-We plan to offer AI suggestions again with a self-hosted model and will update this notice first. As before, AI suggestions will then be labelled "AI suggestion – please check", stay editable, and you remain responsible for the information about your dish, especially allergens. Never rely on an AI suggestion alone for allergens.
+Until 21 December 2026 the suggestions ran through DeepSeek in China. Consents from that time no longer count; the app asks again. Details: [privacy policy](https://plate-pal.de/app/privacy), section 3.14.
 
 ## 2. AI photo hint
 
