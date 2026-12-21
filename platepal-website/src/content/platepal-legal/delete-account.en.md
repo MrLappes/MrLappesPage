@@ -7,13 +7,12 @@ There is no form. You can delete your account in three ways: in the app, in the 
 ## In the app
 
 1. Open PlatePal and sign in.
-2. Open **Menu → Settings**.
+2. Open **Profile → Settings** (gear icon at the top right).
 3. Tap **Delete Account** and confirm with your password or Google account.
 
 ## In the browser (web app)
 
-<!-- web: confirm before launch -->
-The web app at https://use.plate-pal.de is still being prepared. Once it is available the same path applies: sign in and open **Menu → Settings → Delete Account**.
+Open https://use.plate-pal.de, sign in and open **Profile → Settings → Delete Account**. The same steps as in the app apply.
 
 ## Without the app
 
