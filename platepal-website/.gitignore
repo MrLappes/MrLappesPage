@@ -22,3 +22,10 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Cexsons (Aqeela Studio, 1001Fonts FFC licence) may be used on the site but
+# not republished, so the font files stay out of this public repository.
+# Copy them into public/fonts/ before building.
+public/fonts/Cexsons.*
+.font-src/
+dist-release

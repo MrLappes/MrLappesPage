@@ -1,9 +1,13 @@
 <script setup>
 import { ref, computed, onMounted } from 'vue';
 import { useI18n } from 'vue-i18n';
+import QrCode from './QrCode.vue';
 
 
 const { t, locale } = useI18n();
+
+const platePalBetaUrl = 'https://play.google.com/apps/internaltest/4701150811875562276';
+const trackerBetaUrl = 'https://play.google.com/apps/internaltest/4700881650618782450';
 
 const props = defineProps({
   darkMode: Boolean
@@ -155,7 +159,7 @@ onMounted(() => {
           :class="animated ? 'translate-x-0 opacity-100' : 'translate-x-10 opacity-0'"
         >
           <div class="relative w-64 h-64 rounded-full overflow-hidden border-4 border-[#e384c7] shadow-xl transform hover:rotate-6 transition-transform duration-500">
-            <video src="../assets/loop.mp4" class="w-full h-full object-cover" autoplay loop muted alt="Mike Busam" />
+            <video src="../assets/loop.mp4" class="w-full h-full object-cover" autoplay loop muted playsinline preload="auto" aria-label="Mike Busam" width="256" height="256"></video>
           </div>
           <!-- Media Attribution Disclaimer -->
           <div class="absolute -bottom-20 left-1/2 transform -translate-x-1/2 w-64 text-center">
@@ -273,92 +277,107 @@ onMounted(() => {
       </div>
     </section>
 
-    <!-- Project Preview Section -->
-    <section class="py-10 mb-16">
-      <div 
-        class="bg-gradient-to-br from-[#e384c7]/95 to-[#9e6593]/95 backdrop-blur-sm rounded-2xl shadow-xl p-8 text-white transition-all duration-500 hover:shadow-2xl transform hover:scale-[1.01]"
-        :class="animated ? 'translate-y-0 opacity-100' : 'translate-y-10 opacity-0'"
-      >
-        <div class="flex flex-col md:flex-row items-center gap-8">
-          <div class="w-full md:w-1/2">
-            <h2 class="text-3xl font-bold mb-4">{{ t('home.project.title') }}</h2>
-            <p class="text-lg mb-6">
-              {{ t('home.project.description') }}
-            </p>
+    <section class="mb-16 scroll-mt-20" id="apps">
+      <h2 class="mb-8 text-3xl font-bold text-gray-900 dark:text-white">{{ t('home.apps.title') }}</h2>
+      <div class="grid grid-cols-1 gap-6 lg:grid-cols-2">
+        <article class="overflow-hidden rounded-lg bg-white shadow-lg dark:bg-gray-800">
+          <img src="../assets/logo_color_no.svg" :alt="t('home.project.title')" class="h-48 w-full bg-[#f8f3f7] object-contain p-8" />
+          <div class="p-6">
+            <div class="mb-3 flex flex-wrap items-center gap-2">
+              <h3 class="mr-auto text-2xl font-bold text-gray-900 dark:text-white">{{ t('home.project.title') }}</h3>
+              <span class="rounded bg-rose-100 px-2 py-1 text-xs font-semibold text-rose-800">{{ t('home.project.tags.beta') }}</span>
+            </div>
+            <p class="mb-4 text-gray-600 dark:text-gray-300">{{ t('home.project.description') }}</p>
+            <div class="mb-5 flex flex-wrap gap-2">
+              <span class="rounded bg-gray-100 px-2 py-1 text-sm text-gray-700 dark:bg-gray-700 dark:text-gray-200">{{ t('home.project.tags.flutter') }}</span>
+              <span class="rounded bg-gray-100 px-2 py-1 text-sm text-gray-700 dark:bg-gray-700 dark:text-gray-200">{{ t('home.project.tags.android') }}</span>
+            </div>
             <div class="flex flex-wrap gap-3">
-              <span class="inline-block bg-white bg-opacity-20 px-4 py-2 rounded-full text-sm font-medium text-[#e384c7]">{{ t('home.project.tags.flutter') }}</span>
-              <span class="inline-block bg-white bg-opacity-20 px-4 py-2 rounded-full text-sm font-medium text-[#e384c7]">{{ t('home.project.tags.social') }}</span>
-              <span class="inline-block bg-white bg-opacity-20 px-4 py-2 rounded-full text-sm font-medium text-[#e384c7]">{{ t('home.project.tags.coming') }}</span>
+              <a :href="platePalBetaUrl" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 rounded-md bg-[#b7194b] px-4 py-2 font-semibold text-white hover:bg-[#98163f]">
+                <i class="fas fa-vial" aria-hidden="true"></i>{{ t('home.project.joinBeta') }}
+              </a>
+              <a href="https://plate-pal-dfecc.web.app/privacy" target="_blank" rel="noopener noreferrer" class="rounded-md border border-gray-300 px-4 py-2 font-medium text-gray-800 hover:bg-gray-50 dark:border-gray-600 dark:text-gray-100 dark:hover:bg-gray-700">
+                {{ t('home.project.privacyButton') }}
+              </a>
+            </div>
+            <div class="mt-5 flex items-center gap-4 border-t border-gray-200 pt-5 dark:border-gray-700">
+              <a :href="platePalBetaUrl" target="_blank" rel="noopener noreferrer" class="rounded bg-white p-1">
+                <QrCode :value="platePalBetaUrl" :label="t('home.project.qrLabel')" />
+              </a>
+              <p class="text-sm text-gray-600 dark:text-gray-300">{{ t('home.project.qrLabel') }}</p>
             </div>
           </div>
-          <div class="w-full md:w-1/2 flex justify-center">
-            <div class="relative w-64 h-64 flex items-center justify-center bg-white bg-opacity-10 rounded-2xl backdrop-blur-sm border border-white border-opacity-20">
-              <img src="../assets/logo_color_no.svg" class="w-48 h-48 object-contain animate-pulse" alt="PlatePal Logo" />
-              <div class="absolute -bottom-4 left-1/2 transform -translate-x-1/2 bg-white px-4 py-1 rounded-full text-sm font-medium text-[#e384c7]">
-                {{ t('home.project.soon') }}
-              </div>
+        </article>
+
+        <article class="overflow-hidden rounded-lg bg-white shadow-lg dark:bg-gray-800">
+          <img src="/icon.png" :alt="t('home.trackerProject.title')" class="h-48 w-full bg-[#f2f5f5] object-contain p-5" />
+          <div class="p-6">
+            <div class="mb-3 flex flex-wrap items-center gap-2">
+              <h3 class="mr-auto text-2xl font-bold text-gray-900 dark:text-white">{{ t('home.trackerProject.title') }}</h3>
+              <span class="rounded bg-rose-100 px-2 py-1 text-xs font-semibold text-rose-800">{{ t('home.trackerProject.tags.beta') }}</span>
+            </div>
+            <p class="mb-4 text-gray-600 dark:text-gray-300">{{ t('home.trackerProject.description') }}</p>
+            <div class="mb-5 flex flex-wrap gap-2">
+              <span class="rounded bg-gray-100 px-2 py-1 text-sm text-gray-700 dark:bg-gray-700 dark:text-gray-200">{{ t('home.trackerProject.tags.openSource') }}</span>
+              <span class="rounded bg-gray-100 px-2 py-1 text-sm text-gray-700 dark:bg-gray-700 dark:text-gray-200">{{ t('home.trackerProject.tags.flutter') }}</span>
+              <span class="rounded bg-gray-100 px-2 py-1 text-sm text-gray-700 dark:bg-gray-700 dark:text-gray-200">{{ t('home.trackerProject.tags.android') }}</span>
+            </div>
+            <div class="flex flex-wrap gap-3">
+              <a :href="trackerBetaUrl" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 rounded-md bg-[#b7194b] px-4 py-2 font-semibold text-white hover:bg-[#98163f]">
+                <i class="fas fa-vial" aria-hidden="true"></i>{{ t('home.trackerProject.joinBeta') }}
+              </a>
+              <a href="https://github.com/MrLappes/platepal-tracker-flutter" target="_blank" rel="noopener noreferrer" class="rounded-md bg-gray-900 px-4 py-2 font-medium text-white hover:bg-gray-700">
+                <i class="fab fa-github mr-2" aria-hidden="true"></i>{{ t('home.trackerProject.github') }}
+              </a>
+              <a href="https://plate-pal.de/tracker/privacy" target="_blank" rel="noopener noreferrer" class="rounded-md border border-gray-300 px-4 py-2 font-medium text-gray-800 hover:bg-gray-50 dark:border-gray-600 dark:text-gray-100 dark:hover:bg-gray-700">
+                {{ t('home.trackerProject.privacyButton') }}
+              </a>
+            </div>
+            <div class="mt-5 flex items-center gap-4 border-t border-gray-200 pt-5 dark:border-gray-700">
+              <a :href="trackerBetaUrl" target="_blank" rel="noopener noreferrer" class="rounded bg-white p-1">
+                <QrCode :value="trackerBetaUrl" :label="t('home.trackerProject.qrLabel')" />
+              </a>
+              <p class="text-sm text-gray-600 dark:text-gray-300">{{ t('home.trackerProject.qrLabel') }}</p>
             </div>
           </div>
-        </div>
+        </article>
       </div>
     </section>
 
-    <!-- PlatePal Tracker App Section -->
-    <div class="mb-16 animate-fade-in">
-      <div class="bg-white dark:bg-gray-800 rounded-xl shadow-lg overflow-hidden transition-all duration-300 transform hover:scale-[1.02] hover:shadow-xl">
-        <div class="p-6 md:p-8">
-          <div class="flex flex-col md:flex-row items-center">
-            <div class="mb-6 md:mb-0 md:mr-8 flex justify-center">
-              <img src="/icon.png" alt="PlatePal Tracker icon" class="w-24 h-24 md:w-32 md:h-32 rounded-2xl shadow-md transition-transform duration-300 transform hover:rotate-12" />
-            </div>
-            <div class="flex-1">
-              <h2 class="text-2xl md:text-3xl font-bold mb-2 bg-clip-text text-transparent bg-gradient-to-r from-[#e384c7] to-[#9e6593]">
-                {{ t('home.trackerProject.title') }}
-              </h2>
-              <p class="text-gray-600 dark:text-gray-300 mb-4">
-                {{ t('home.trackerProject.description') }}
-              </p>
-              <div class="flex flex-wrap gap-2 mb-4">
-                <span class="px-3 py-1 rounded-full text-sm font-medium bg-[#e384c7] bg-opacity-15 text-white">
-                  {{ t('home.trackerProject.tags.openSource') }}
-                </span>
-                <span class="px-3 py-1 rounded-full text-sm font-medium bg-[#e384c7] bg-opacity-15 text-white">
-                  {{ t('home.trackerProject.tags.calorie') }}
-                </span>
-                <span class="px-3 py-1 rounded-full text-sm font-medium bg-[#e384c7] bg-opacity-15 text-white">
-                  {{ t('home.trackerProject.tags.react') }}
-                </span>
-              </div>
-              <div class="flex space-x-3">
-                <a 
-                  href="https://github.com/MrLappes/platepal-tracker" 
-                  target="_blank" 
-                  rel="noopener noreferrer"
-                  class="px-4 py-2 rounded-md bg-gray-800 dark:bg-gray-700 text-white hover:bg-gray-700 dark:hover:bg-gray-600 transition-colors duration-200 flex items-center space-x-2"
-                >
-                  <svg class="h-5 w-5" viewBox="0 0 24 24" fill="currentColor">
-                    <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.477 2 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.87 1.52 2.34 1.07 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33.85 0 1.71.11 2.5.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2z"></path>
-                  </svg>
-                  <span>GitHub</span>
-                </a>
-                <a 
-                  href="/privacy" 
-                  class="px-4 py-2 rounded-md bg-[#e384c7] text-white hover:bg-[#d16db3] transition-colors duration-200"
-                >
-                  {{ t('home.trackerProject.privacyButton') }}
-                </a>
-              </div>
-            </div>
+    <!-- Waubble VST3 promo -->
+    <section class="mb-16 scroll-mt-20">
+      <div
+        class="overflow-hidden rounded-2xl border border-white/60 p-6 shadow-xl md:p-8"
+        style="background: radial-gradient(circle at 12% 10%, rgba(255,249,233,.85), transparent 38%), linear-gradient(135deg, #f6bd8a 0%, #fbd6ab 52%, #fde8c9 100%); color: #3d2118;"
+      >
+        <div class="flex flex-col items-center gap-5 text-center md:flex-row md:text-left">
+          <img
+            src="/waubble-assets/waubble-dog.webp"
+            alt="Luna, my husky"
+            class="h-28 w-28 shrink-0 rotate-[-2deg] rounded-2xl border-4 border-[#fff7e3] object-cover shadow-lg transition-transform duration-500 hover:rotate-0 md:h-32 md:w-32"
+          />
+          <div class="min-w-0 flex-1">
+            <p class="font-cexsons text-[10px] tracking-[0.18em] text-[#8a4b2e] sm:text-xs">{{ t('waubble.eyebrow') }}</p>
+            <h2 class="font-cexsons mt-1 text-4xl leading-none tracking-wide text-[#3b1f15] md:text-5xl">Waubble</h2>
+            <p class="font-cexsons mt-2 text-base leading-snug text-[#4d2a1b] sm:text-lg">{{ t('waubble.subtitle') }}</p>
+            <p class="font-cexsons mt-1 text-[11px] tracking-[0.1em] text-[#7a4b35] sm:text-xs">{{ t('waubble.lunaNote') }}</p>
           </div>
+          <router-link
+            to="/waubble"
+            class="font-cexsons inline-flex shrink-0 items-center justify-center gap-2 rounded-full border border-white/40 bg-[#e27143] px-5 py-3 text-sm tracking-[0.08em] text-[#fff8ef] shadow-lg transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#d35e33] hover:shadow-xl sm:px-6 sm:text-base"
+          >
+            {{ t('waubble.previewButton') }}
+            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 12h14m0 0-5-5m5 5-5 5" />
+            </svg>
+          </router-link>
         </div>
       </div>
-    </div>
+    </section>
   </div>
 </template>
 
 <style scoped>
-@import url('https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css');
-
 /* Make text unselectable */
 .no-select {
   -webkit-user-select: none;

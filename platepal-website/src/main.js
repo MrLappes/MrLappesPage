@@ -6,6 +6,7 @@ import en from './locales/en'
 import de from './locales/de'
 import cs from './locales/cs'
 import jp from './locales/jp'
+import '@fortawesome/fontawesome-free/css/all.min.css'
 import './style.css'
 import { initAuth } from './wiki/auth.js'
 

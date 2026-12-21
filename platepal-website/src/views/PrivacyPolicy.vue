@@ -4,6 +4,15 @@ import { useI18n } from 'vue-i18n';
 
 const { t } = useI18n();
 
+const CONTACT_EMAIL = 'mike.busam@plate-pal.de';
+const APP_POLICIES_BASE = 'https://plate-pal-dfecc.web.app';
+const appLinks = [
+  { key: 'privacy.apps.platepal', url: `${APP_POLICIES_BASE}/privacy` },
+  { key: 'privacy.apps.tracker', url: 'https://plate-pal.de/tracker/privacy' },
+  { key: 'privacy.apps.deleteAccount', url: `${APP_POLICIES_BASE}/delete-account` }
+];
+const websiteSections = ['hosting', 'storage', 'email'];
+
 // Animation for content
 onMounted(() => {
   const elements = document.querySelectorAll('.animate-fade-in');
@@ -22,76 +31,73 @@ onMounted(() => {
         <h1 class="text-3xl font-bold mb-6 bg-clip-text text-transparent bg-gradient-to-r from-[#e384c7] to-[#9e6593] animate-fade-in">
           {{ t('privacy.title') }}
         </h1>
-        
-        <p class="text-gray-600 dark:text-gray-300 mb-8 italic animate-fade-in">
-          {{ t('privacy.effective') }}
+
+        <p class="text-gray-600 dark:text-gray-300 mb-8 animate-fade-in">
+          {{ t('privacy.intro') }}
         </p>
 
         <section class="mb-8 animate-fade-in">
           <h2 class="text-2xl font-semibold mb-4 text-gray-800 dark:text-gray-100">
-            {{ t('privacy.intro.title') }}
+            {{ t('privacy.controller.title') }}
           </h2>
-          <p class="text-gray-600 dark:text-gray-300 mb-4">
-            {{ t('privacy.intro.content') }}
-          </p>
+          <address class="not-italic text-gray-600 dark:text-gray-300">
+            Mike Busam<br />
+            Pater-Frey-Ring 75<br />
+            86698 Oberndorf am Lech<br />
+            {{ t('privacy.controller.country') }}<br />
+            {{ t('privacy.controller.email') }}:
+            <a :href="`mailto:${CONTACT_EMAIL}`" class="text-[#e384c7] hover:underline">{{ CONTACT_EMAIL }}</a>
+          </address>
         </section>
 
         <section class="mb-8 animate-fade-in">
           <h2 class="text-2xl font-semibold mb-4 text-gray-800 dark:text-gray-100">
-            {{ t('privacy.data.title') }}
+            {{ t('privacy.apps.title') }}
           </h2>
-          
-          <h3 class="text-xl font-medium mb-2 text-gray-800 dark:text-gray-100">
-            {{ t('privacy.data.camera.title') }}
-          </h3>
-          <p class="text-gray-600 dark:text-gray-300 mb-4">
-            {{ t('privacy.data.camera.content') }}
-          </p>
-
-          <h3 class="text-xl font-medium mb-2 text-gray-800 dark:text-gray-100">
-            {{ t('privacy.data.processing.title') }}
-          </h3>
           <p class="text-gray-600 dark:text-gray-300 mb-2">
-            {{ t('privacy.data.processing.intro') }}
+            {{ t('privacy.apps.intro') }}
           </p>
-          <ul class="list-disc pl-6 mb-4 text-gray-600 dark:text-gray-300">
-            <li class="mb-1">{{ t('privacy.data.processing.account') }}</li>
-            <li class="mb-1">{{ t('privacy.data.processing.custom') }}</li>
+          <ul class="list-disc pl-6 text-gray-600 dark:text-gray-300">
+            <li v-for="link in appLinks" :key="link.key" class="mb-1">
+              <a :href="link.url" target="_blank" rel="noopener noreferrer" class="text-[#e384c7] hover:underline">
+                {{ t(link.key) }}
+              </a>
+            </li>
           </ul>
-          <p class="text-gray-600 dark:text-gray-300 mb-4">
-            {{ t('privacy.data.processing.purpose') }}
-          </p>
-
-          <h3 class="text-xl font-medium mb-2 text-gray-800 dark:text-gray-100">
-            {{ t('privacy.data.local.title') }}
-          </h3>
-          <p class="text-gray-600 dark:text-gray-300 mb-2">
-            {{ t('privacy.data.local.intro') }}
-          </p>
-          <ul class="list-disc pl-6 mb-4 text-gray-600 dark:text-gray-300">
-            <li class="mb-1">{{ t('privacy.data.local.images') }}</li>
-            <li class="mb-1">{{ t('privacy.data.local.nutrition') }}</li>
-            <li class="mb-1">{{ t('privacy.data.local.logs') }}</li>
-            <li class="mb-1">{{ t('privacy.data.local.prefs') }}</li>
-          </ul>
-          <p class="text-gray-600 dark:text-gray-300 mb-4">
-            {{ t('privacy.data.local.storage') }}
-          </p>
         </section>
 
-        <!-- More sections would continue here, following the same pattern -->
-        
         <section class="mb-8 animate-fade-in">
           <h2 class="text-2xl font-semibold mb-4 text-gray-800 dark:text-gray-100">
-            {{ t('privacy.contact.title') }}
+            {{ t('privacy.website.title') }}
           </h2>
-          <p class="text-gray-600 dark:text-gray-300">
-            {{ t('privacy.contact.content') }}
-          </p>
+          <template v-for="section in websiteSections" :key="section">
+            <h3 class="text-xl font-medium mb-2 text-gray-800 dark:text-gray-100">
+              {{ t(`privacy.website.${section}.title`) }}
+            </h3>
+            <p class="text-gray-600 dark:text-gray-300 mb-4">
+              {{ t(`privacy.website.${section}.content`) }}
+            </p>
+          </template>
+        </section>
+
+        <section class="mb-8 animate-fade-in">
+          <h2 class="text-2xl font-semibold mb-4 text-gray-800 dark:text-gray-100">
+            {{ t('privacy.rights.title') }}
+          </h2>
+          <i18n-t keypath="privacy.rights.content" tag="p" class="text-gray-600 dark:text-gray-300 mb-4">
+            <template #email>
+              <a :href="`mailto:${CONTACT_EMAIL}`" class="text-[#e384c7] hover:underline">{{ CONTACT_EMAIL }}</a>
+            </template>
+          </i18n-t>
+          <i18n-t keypath="privacy.rights.complaint" tag="p" class="text-gray-600 dark:text-gray-300">
+            <template #authority>
+              <a href="https://www.lda.bayern.de" target="_blank" rel="noopener noreferrer" class="text-[#e384c7] hover:underline">{{ t('privacy.rights.authority') }}</a>
+            </template>
+          </i18n-t>
         </section>
 
         <p class="text-gray-500 dark:text-gray-400 italic mt-12 animate-fade-in">
-          {{ t('privacy.lastUpdated') }}
+          {{ t('privacy.effective') }}
         </p>
       </div>
     </div>

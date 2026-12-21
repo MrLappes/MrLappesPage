@@ -35,7 +35,7 @@ export const links = [
     title: 'Instagram',
     description: '@mrlappes',
     url: 'https://www.instagram.com/mrlappes/',
-    image: '/instagram.png',
+    image: '/instagram.webp',
     category: 'social',
   },
   {
@@ -43,7 +43,7 @@ export const links = [
     title: 'Itch.io',
     description: 'My indie games.',
     url: 'https://mrlappes.itch.io/',
-    image: '/itch-io.png',
+    image: '/itch-io.webp',
     category: 'games',
   },
 ];
