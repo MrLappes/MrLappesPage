@@ -320,9 +320,15 @@ describe('transparency page', () => {
   })
 
   it('shows a retry state when the API fails', async () => {
-    stubFetch(() => failJson(503, 'platepal_showcase_off'))
+    stubFetch(() => failJson(500, 'platepal_internal'))
     const w = await open('/recipes/transparency')
     expect(t(w, 'retry-state').exists()).toBe(true)
+  })
+
+  it('the showcase-off 503 is the open-soon page while the preview is on', async () => {
+    stubFetch(() => failJson(503, 'platepal_showcase_off'))
+    const w = await open('/recipes/transparency')
+    expect(t(w, 'soon').exists()).toBe(true)
   })
 })
 

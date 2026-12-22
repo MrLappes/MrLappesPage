@@ -53,6 +53,12 @@ export default {
             "appTracker": "PlatePal Tracker",
             "appPlatePal": "PlatePal"
         },
+        "soon": {
+            "title": "Rezepte starten bald",
+            "text": "Die Community-Rezepte sind noch nicht geöffnet. Schau bald wieder vorbei.",
+            "home": "Zurück zur Startseite",
+            "admin": "Admin"
+        },
         "state": {
             "loading": "Lädt",
             "goneTitle": "Dieses Rezept wurde entfernt",
@@ -199,6 +205,7 @@ export default {
         "admin": {
             "metaTitle": "Moderation",
             "title": "Moderation",
+            "viewFeed": "Feed ansehen",
             "logout": "Abmelden",
             "loading": "Lädt …",
             "loadError": "Konnte nicht geladen werden.",

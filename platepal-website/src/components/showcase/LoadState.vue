@@ -2,6 +2,7 @@
 import { onBeforeUnmount, onMounted } from 'vue'
 import { useI18n } from 'vue-i18n'
 import NotFound from '../../views/NotFound.vue'
+import OpenSoon from './OpenSoon.vue'
 
 defineProps({ state: { type: String, required: true } })
 defineEmits(['retry'])
@@ -19,7 +20,8 @@ onBeforeUnmount(() => robots?.remove())
 </script>
 
 <template>
-  <NotFound v-if="state === 'notfound'" data-test="notfound" />
+  <OpenSoon v-if="state === 'soon'" />
+  <NotFound v-else-if="state === 'notfound'" data-test="notfound" />
   <main v-else-if="state === 'gone'" class="sc" data-test="gone">
     <div class="sc-wrap sc-go">
       <h1>{{ t('showcase.state.goneTitle') }}</h1>

@@ -1,11 +1,43 @@
 import { existsSync } from 'node:fs'
-import { describe, expect, it, vi } from 'vitest'
-import { ApiError, adminRequest, getAuthor, getFeed, getPost, getTransparency, sendReport } from './api.js'
+import { afterEach, describe, expect, it, vi } from 'vitest'
+import { API_BASE, ApiError, adminRequest, getAuthor, getFeed, getPost, getTransparency, sendReport, setPublicBearerSource } from './api.js'
 import { grepSources } from '../../test/helpers.js'
 
 function reply(status, body) {
   return vi.fn(async () => ({ ok: status >= 200 && status < 300, status, json: async () => body }))
 }
+
+describe('public reads and the admin session', () => {
+  afterEach(() => setPublicBearerSource(() => ''))
+
+  it('attach the bearer only while a session is active, and keep credentials omitted', async () => {
+    const fetchImpl = reply(200, {})
+    await getFeed({}, fetchImpl)
+    expect(fetchImpl.mock.calls[0][1].headers.Authorization).toBeUndefined()
+    setPublicBearerSource(() => 'ppad_tok')
+    for (const call of [
+      (f) => getFeed({}, f), (f) => getPost('abcdefghijkl', f), (f) => getAuthor('mia', undefined, f), (f) => getTransparency(f),
+    ]) {
+      const f = reply(200, {})
+      await call(f)
+      expect(f.mock.calls[0][1].headers.Authorization).toBe('Bearer ppad_tok')
+      expect(f.mock.calls[0][1].credentials).toBe('omit')
+      expect(f.mock.calls[0][0].startsWith(API_BASE)).toBe(true)
+    }
+  })
+
+  it('never put the bearer on the public report form', async () => {
+    setPublicBearerSource(() => 'ppad_tok')
+    const f = reply(200, {})
+    await sendReport({ post_id: 'abcdefghijkl' }, f)
+    expect(f.mock.calls[0][1].headers.Authorization).toBeUndefined()
+  })
+
+  it('a 404 platepal_not_found keeps its code', async () => {
+    const error = await getFeed({}, reply(404, { error: { code: 'platepal_not_found' } })).catch((e) => e)
+    expect(error).toMatchObject({ status: 404, code: 'platepal_not_found' })
+  })
+})
 
 describe('showcase api', () => {
   it('getFeed builds the query and returns the page', async () => {

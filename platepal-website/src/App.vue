@@ -4,6 +4,8 @@ import { legalStrings } from './composables/useLegalLang.js';
 import { useI18n } from 'vue-i18n';
 import { useRoute } from 'vue-router';
 import AnimatedBackground from './components/AnimatedBackground.vue';
+import { token as adminToken } from './showcase/adminSession.js';
+import { showcaseConfig } from './config/showcase.js';
 
 const { t, locale } = useI18n();
 const route = useRoute();
@@ -41,6 +43,9 @@ const platePalLegalLinks = computed(() => {
     { to: '/app/delete-account', label: l.deleteAccount }
   ];
 });
+
+// While the showcase is in preview only an admin session sees the Recipes links.
+const showRecipesNav = computed(() => !showcaseConfig.showcasePreview || !!adminToken.value);
 
 const touchMode = ref(localStorage.getItem('touchMode') === 'true' || false);
 
@@ -191,6 +196,7 @@ const toggleTouchMode = () => {
             {{ t('waubble.nav') }}
           </router-link>
           <router-link
+            v-if="showRecipesNav"
             to="/recipes"
             class="px-3 py-1.5 rounded-md text-sm font-medium transition-colors duration-200"
             :class="route.path.startsWith('/recipes')
@@ -336,6 +342,7 @@ const toggleTouchMode = () => {
               🐶 {{ t('waubble.nav') }}
             </router-link>
             <router-link
+              v-if="showRecipesNav"
               to="/recipes"
               @click="mobileMenuOpen = false"
               class="flex-1 text-center px-3 py-2 rounded-md text-sm font-medium transition-colors duration-200"

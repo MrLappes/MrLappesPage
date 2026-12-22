@@ -54,6 +54,12 @@ export default {
             "appTracker": "PlatePal Tracker",
             "appPlatePal": "PlatePal"
         },
+        "soon": {
+            "title": "レシピはまもなく公開",
+            "text": "コミュニティのレシピはまだ公開されていません。しばらくしてからもう一度お越しください。",
+            "home": "トップページへ戻る",
+            "admin": "管理者"
+        },
         "state": {
             "loading": "読み込み中",
             "goneTitle": "このレシピは削除されました",
@@ -200,6 +206,7 @@ export default {
         "admin": {
             "metaTitle": "モデレーション",
             "title": "モデレーション",
+            "viewFeed": "フィードを見る",
             "logout": "ログアウト",
             "loading": "読み込み中…",
             "loadError": "読み込めませんでした。",

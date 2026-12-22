@@ -203,6 +203,12 @@ describe('admin session and guard', () => {
 })
 
 describe('moderation queue', () => {
+  it('links to the public feed so the admin can look at it', async () => {
+    const w = await signedIn()
+    expect(t(w, 'view-feed').attributes('href')).toBe('/recipes')
+    expect(t(w, 'view-feed').text()).toBe('View feed')
+  })
+
   it('the lanes come from the server and switch the list', async () => {
     stubApi({
       'GET /admin/queue?lane=review': () => okJson({ lanes: lanes({ review: 4, held: 2 }), posts: [post()] }),

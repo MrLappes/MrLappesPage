@@ -54,6 +54,12 @@ export default {
             "appTracker": "PlatePal Tracker",
             "appPlatePal": "PlatePal"
         },
+        "soon": {
+            "title": "Recepty se brzy otevřou",
+            "text": "Komunitní recepty ještě nejsou otevřené. Zkus to prosím za chvíli znovu.",
+            "home": "Zpět na úvodní stránku",
+            "admin": "Admin"
+        },
         "state": {
             "loading": "Načítání",
             "goneTitle": "Tento recept byl odstraněn",
@@ -200,6 +206,7 @@ export default {
         "admin": {
             "metaTitle": "Moderace",
             "title": "Moderace",
+            "viewFeed": "Zobrazit feed",
             "logout": "Odhlásit",
             "loading": "Načítání…",
             "loadError": "Nepodařilo se načíst.",

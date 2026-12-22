@@ -1,9 +1,11 @@
 import { ref } from 'vue'
-import { ApiError, adminBlob, adminRequest } from './api.js'
+import { ApiError, adminBlob, adminRequest, setPublicBearerSource } from './api.js'
 
 // The admin token lives in this ref and nowhere else: not in localStorage, not in
 // sessionStorage, not in a cookie, and it is never logged. A reload logs out.
 export const token = ref('')
+// Public showcase reads carry it while a session is active (preview).
+setPublicBearerSource(() => token.value)
 
 let onUnauthorized = () => {}
 // The router registers where a lost session goes (avoids an import cycle).

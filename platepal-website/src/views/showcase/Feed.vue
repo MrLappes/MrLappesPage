@@ -2,9 +2,11 @@
 import { computed, onMounted, ref, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { useI18n } from 'vue-i18n'
-import { getFeed } from '../../showcase/api.js'
+import { getFeed, isNotOpenYet } from '../../showcase/api.js'
 import PlatformFilter from '../../components/showcase/PlatformFilter.vue'
 import PostCard from '../../components/showcase/PostCard.vue'
+import OpenSoon from '../../components/showcase/OpenSoon.vue'
+import { showcaseConfig } from '../../config/showcase.js'
 import TesterCallout from '../../components/showcase/TesterCallout.vue'
 import '../../assets/showcase.css'
 
@@ -30,12 +32,14 @@ const posts = ref([])
 const cursor = ref(null)
 const loading = ref(false)
 const failed = ref(false)
+const soon = ref(false) // preview: the feed is not open yet, which is not an error
 let run = 0
 
 async function load(more = false) {
   const id = ++run
   loading.value = true
   failed.value = false
+  soon.value = false
   try {
     const page = await getFeed({
       origin: platform.value === 'all' ? undefined : platform.value,
@@ -45,9 +49,10 @@ async function load(more = false) {
     if (id !== run) return
     posts.value = more ? [...posts.value, ...page.posts] : page.posts
     cursor.value = page.next_cursor ?? null
-  } catch {
+  } catch (error) {
     if (id !== run) return
-    failed.value = true
+    if (showcaseConfig.showcasePreview && isNotOpenYet(error)) soon.value = true
+    else failed.value = true
   } finally {
     if (id === run) loading.value = false
   }
@@ -66,7 +71,8 @@ const showEmpty = computed(() => !loading.value && !failed.value && posts.value.
 </script>
 
 <template>
-  <main class="sc">
+  <OpenSoon v-if="soon" />
+  <main v-else class="sc">
     <div class="sc-wrap">
       <header class="sc-hero tl-hero" data-test="hero">
         <h1>{{ t('showcase.feed.title') }}</h1>

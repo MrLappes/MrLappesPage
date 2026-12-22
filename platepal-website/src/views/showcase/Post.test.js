@@ -1,4 +1,4 @@
-import { afterEach, describe, expect, it, vi } from 'vitest'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { mount, flushPromises } from '@vue/test-utils'
 import { createMemoryHistory, createRouter } from 'vue-router'
 import Post from './Post.vue'
@@ -6,6 +6,8 @@ import Author from './Author.vue'
 import GoLanding from './GoLanding.vue'
 import { makeI18n } from '../../../test/mountHelpers.js'
 import { ApiError } from '../../showcase/api.js'
+import { token } from '../../showcase/adminSession.js'
+import { showcaseConfig } from '../../config/showcase.js'
 import { eatIntentUrl, eatLink, eatQrLink, trackIntentUrl, trackLink } from '../../showcase/links.js'
 import { appLinks, installUrl } from '../../config/appLinks.js'
 import en from '../../locales/en.js'
@@ -76,7 +78,8 @@ async function open(path, ua = DESKTOP) {
 }
 const t = (w, name) => w.find(`[data-test=${name}]`)
 
-afterEach(() => vi.unstubAllGlobals())
+beforeEach(() => { token.value = '' })
+afterEach(() => { vi.unstubAllGlobals(); token.value = '' })
 
 describe('Post page', () => {
   it('shows photo, title, author link, caption as text, ingredients, nutrition and the values note', async () => {
@@ -175,10 +178,44 @@ describe('Post page', () => {
     expect(t(w, 'gone').exists()).toBe(true)
     expect(document.head.querySelector('meta[name=robots]')?.content).toBe('noindex')
     w.unmount()
+    token.value = 'ppad_testtoken'
     stubFetch({ '/showcase/posts/abcdefghijkl': 404 })
     w = await open('/recipes/p/abcdefghijkl')
     expect(t(w, 'notfound').exists()).toBe(true)
     w.unmount()
+  })
+
+  it('without an admin session a 404 or the showcase-off 503 shows the open-soon page', async () => {
+    for (const status of [404, 503]) {
+      vi.stubGlobal('fetch', vi.fn(async () => ({
+        ok: false, status, json: async () => ({ error: { code: status === 404 ? 'platepal_not_found' : 'platepal_showcase_off' } }),
+      })))
+      const w = await open('/recipes/p/abcdefghijkl')
+      expect(t(w, 'soon').exists()).toBe(true)
+      expect(t(w, 'notfound').exists()).toBe(false)
+      expect(document.head.querySelector('meta[name=robots]')?.content).toBe('noindex')
+      expect(t(w, 'soon-admin').attributes('href')).toBe('/recipes/admin/login')
+      w.unmount()
+    }
+  })
+
+  it('with an admin session a 410 stays gone and a 503 stays a retry', async () => {
+    token.value = 'ppad_testtoken'
+    stubFetch({ '/showcase/posts/abcdefghijkl': 503 })
+    const w = await open('/recipes/p/abcdefghijkl')
+    expect(t(w, 'retry-state').exists()).toBe(true)
+    expect(t(w, 'soon').exists()).toBe(false)
+  })
+
+  it('with showcasePreview off a 404 is the not-found page again', async () => {
+    showcaseConfig.showcasePreview = false
+    try {
+      stubFetch({ '/showcase/posts/abcdefghijkl': 404 })
+      const w = await open('/recipes/p/abcdefghijkl')
+      expect(t(w, 'notfound').exists()).toBe(true)
+    } finally {
+      showcaseConfig.showcasePreview = true
+    }
   })
 
   it.each([429, 503])('a %s shows a retry message that loads again', async (status) => {
@@ -228,10 +265,16 @@ describe('Author page', () => {
     expect(t(w, 'avatar').attributes('src')).toContain('tilli-calm')
   })
 
-  it('an author without published posts is the not-found page', async () => {
+  it('an author without published posts is the not-found page for an admin and open-soon for everyone else', async () => {
+    token.value = 'ppad_testtoken'
     stubFetch({ '/showcase/authors/ghost': 404 })
-    const w = await open('/recipes/u/ghost')
+    let w = await open('/recipes/u/ghost')
     expect(t(w, 'notfound').exists()).toBe(true)
+    w.unmount()
+    token.value = ''
+    w = await open('/recipes/u/ghost')
+    expect(t(w, 'soon').exists()).toBe(true)
+    expect(t(w, 'notfound').exists()).toBe(false)
   })
 
   it('a suspended author renders as the response says, with a singular count', async () => {

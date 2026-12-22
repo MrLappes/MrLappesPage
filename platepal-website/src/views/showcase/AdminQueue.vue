@@ -133,6 +133,7 @@ onBeforeUnmount(clearTimers)
     <div class="sc-wrap sc-admin">
       <header class="sc-admin-head">
         <h1>{{ t('showcase.admin.title') }}</h1>
+        <router-link to="/recipes" class="sc-button sc-button-quiet" data-test="view-feed">{{ t('showcase.admin.viewFeed') }}</router-link>
         <button type="button" class="sc-button sc-button-quiet" data-test="logout" @click="leave">{{ t('showcase.admin.logout') }}</button>
       </header>
 

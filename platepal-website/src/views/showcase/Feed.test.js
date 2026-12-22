@@ -2,6 +2,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { mount, flushPromises } from '@vue/test-utils'
 import Feed from './Feed.vue'
 import { makeI18n, makeRouter } from '../../../test/mountHelpers.js'
+import { showcaseConfig } from '../../config/showcase.js'
 
 const post = (over = {}) => ({
   id: 'abcdefghijkl', origin: 'tracker', lang: 'en', title: 'Lentil dal', caption: 'Warm.', servings: 2,
@@ -44,6 +45,39 @@ async function clickFilter(value) {
 
 beforeEach(() => vi.unstubAllGlobals())
 afterEach(() => wrapper?.unmount())
+
+describe('Feed while the preview is on', () => {
+  const answer = (status, code) => vi.stubGlobal('fetch', vi.fn(async () => ({ ok: false, status, json: async () => ({ error: { code } }) })))
+
+  it.each([[404, 'platepal_not_found'], [503, 'platepal_showcase_off']])('a %s %s answer is the calm open-soon page, not an error', async (status, code) => {
+    answer(status, code)
+    await mountFeed('/recipes', null)
+    expect(wrapper.find('[data-test=soon]').text()).toContain('Recipes open soon')
+    expect(wrapper.find('[data-test=error]').exists()).toBe(false)
+    expect(wrapper.find('[data-test=soon] [role=alert]').exists()).toBe(false)
+    expect(wrapper.find('[data-test=soon-admin]').attributes('href')).toBe('/recipes/admin/login')
+    expect(document.head.querySelector('meta[name=robots]')?.content).toBe('noindex')
+  })
+
+  it('other failures stay an error with retry', async () => {
+    answer(500, 'http_500')
+    await mountFeed('/recipes', null)
+    expect(wrapper.find('[data-test=error]').exists()).toBe(true)
+    expect(wrapper.find('[data-test=soon]').exists()).toBe(false)
+  })
+
+  it('with the preview switched off a 404 is an ordinary error', async () => {
+    showcaseConfig.showcasePreview = false
+    try {
+      answer(404, 'platepal_not_found')
+      await mountFeed('/recipes', null)
+      expect(wrapper.find('[data-test=soon]').exists()).toBe(false)
+      expect(wrapper.find('[data-test=error]').exists()).toBe(true)
+    } finally {
+      showcaseConfig.showcasePreview = true
+    }
+  })
+})
 
 describe('Feed', () => {
   it('renders one card per post with title, author, date, per-serving line and origin badge', async () => {

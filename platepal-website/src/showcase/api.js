@@ -21,13 +21,21 @@ function query(params) {
   return text ? `?${text}` : ''
 }
 
-async function request(method, path, { body, token, fetchImpl } = {}) {
+// The admin session lends its token to the public reads while the showcase is in
+// preview. adminSession registers the source (api.js cannot import it: cycle).
+let publicBearer = () => ''
+export function setPublicBearerSource(source) {
+  publicBearer = typeof source === 'function' ? source : () => ''
+}
+
+async function request(method, path, { body, token, fetchImpl, publicRead = false } = {}) {
   if (typeof path !== 'string' || !path.startsWith('/') || path.startsWith('//')) {
     throw new ApiError(0, 'bad_path', 'API paths start with a single slash')
   }
   const headers = {}
   if (body !== undefined) headers['Content-Type'] = 'application/json'
-  if (token) headers.Authorization = `Bearer ${token}`
+  const bearer = token || (publicRead ? publicBearer() : '')
+  if (bearer) headers.Authorization = `Bearer ${bearer}`
   const init = { method, headers, credentials: 'omit' }
   if (body !== undefined) init.body = JSON.stringify(body)
 
@@ -51,19 +59,19 @@ async function request(method, path, { body, token, fetchImpl } = {}) {
 
 export function getFeed({ cursor, lang, origin } = {}, fetchImpl) {
   const q = query([['origin', origin], ['lang', lang], ['cursor', cursor]])
-  return request('GET', `/showcase/posts${q}`, { fetchImpl })
+  return request('GET', `/showcase/posts${q}`, { fetchImpl, publicRead: true })
 }
 
 export function getPost(id, fetchImpl) {
-  return request('GET', `/showcase/posts/${encodeURIComponent(id)}`, { fetchImpl })
+  return request('GET', `/showcase/posts/${encodeURIComponent(id)}`, { fetchImpl, publicRead: true })
 }
 
 export function getAuthor(publicId, cursor, fetchImpl) {
-  return request('GET', `/showcase/authors/${encodeURIComponent(publicId)}${query([['cursor', cursor]])}`, { fetchImpl })
+  return request('GET', `/showcase/authors/${encodeURIComponent(publicId)}${query([['cursor', cursor]])}`, { fetchImpl, publicRead: true })
 }
 
 export function getTransparency(fetchImpl) {
-  return request('GET', '/showcase/transparency', { fetchImpl })
+  return request('GET', '/showcase/transparency', { fetchImpl, publicRead: true })
 }
 
 export function sendReport(body, fetchImpl) {
@@ -95,4 +103,11 @@ export async function adminBlob(path, token, fetchImpl) {
     throw new ApiError(response.status, data?.error?.code || `http_${response.status}`, data?.error?.message)
   }
   return response.blob()
+}
+
+// True when the answer means "the showcase is not open yet" (feature off or preview).
+export function isNotOpenYet(error) {
+  return error instanceof ApiError
+    && ((error.status === 404 && error.code === 'platepal_not_found')
+      || (error.status === 503 && error.code === 'platepal_showcase_off'))
 }
