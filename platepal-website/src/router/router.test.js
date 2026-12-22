@@ -98,3 +98,19 @@ describe('go/test and robots hook', () => {
     expect(document.title).toBe('Base')
   })
 })
+
+describe('post, author and go routes', () => {
+  it.each([
+    ['/recipes/p/abcdefghijkl', 'RecipePost'],
+    ['/recipes/u/mia_k', 'RecipeAuthor'],
+    ['/go/track/abcdefghijkl', 'GoTrack'],
+    ['/go/eat/abcdefghijkl', 'GoEat'],
+  ])('%s resolves to %s', (path, name) => {
+    expect(router.resolve(path).name).toBe(name)
+  })
+
+  it('the author page says noindex, follow and the go pages noindex', () => {
+    expect(router.resolve('/recipes/u/mia_k').meta.robots).toBe('noindex, follow')
+    expect(router.resolve('/go/track/abcdefghijkl').meta.robots).toBe('noindex')
+  })
+})

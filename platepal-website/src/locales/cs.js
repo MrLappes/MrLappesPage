@@ -53,7 +53,59 @@ export default {
             },
             "appTracker": "PlatePal Tracker",
             "appPlatePal": "PlatePal"
+        },
+        "state": {
+            "loading": "Načítání",
+            "goneTitle": "Tento recept byl odstraněn",
+            "goneText": "Už není veřejný.",
+            "backToFeed": "Zpět na všechny recepty",
+            "errorTitle": "Stránku se nepodařilo načíst",
+            "errorText": "Server neodpověděl podle očekávání. Zkontroluj připojení a zkus to za chvíli znovu."
+        },
+        "post": {
+            "metaTitle": "Recept - PlatePal",
+            "ingredients": "Suroviny",
+            "servings": "{n} porcí",
+            "nutrition": "Výživové hodnoty na porci",
+            "nutrients": {
+                "calories": "Energie",
+                "protein": "Bílkoviny",
+                "carbs": "Sacharidy",
+                "fat": "Tuky",
+                "fiber": "Vláknina",
+                "sugar": "Cukry",
+                "sodium": "Sodík"
+            },
+            "valuesNote": "Výživové hodnoty uvedl autor a nebyly ověřeny.",
+            "report": "Nahlásit příspěvek",
+            "share": "Sdílet",
+            "copied": "Odkaz zkopírován",
+            "more": "Další recepty"
+        },
+        "author": {
+            "metaTitle": "Autor - PlatePal",
+            "count": "Recepty: {n}"
+        },
+        "actions": {
+            "track": "Zaznamenat v PlatePal Tracker",
+            "eat": "Jíst společně v PlatePal",
+            "scan": "Naskenuj kód telefonem a otevři recept v aplikaci.",
+            "qrLabel": "QR kód, který otevře tento recept v aplikaci",
+            "getApp": "Ještě nemáš aplikaci? Stáhni ji zde:",
+            "getTracker": "Získat PlatePal Tracker",
+            "getPlatePal": "Získat PlatePal",
+            "openWeb": "Otevřít PlatePal v prohlížeči",
+            "close": "Zavřít"
+        },
+        "go": {
+            "metaTitle": "Otevřít v aplikaci - PlatePal",
+            "lead": "Otevři tento recept v aplikaci {app}.",
+            "open": "Otevřít v aplikaci",
+            "getApp": "Získat {app}",
+            "noApp": "Ještě nemáš {app}?",
+            "view": "Zobrazit recept na webu"
         }
+    
     },
     "header": {
         "particles": "Partikle",

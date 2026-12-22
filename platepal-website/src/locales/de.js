@@ -52,7 +52,59 @@ export default {
             },
             "appTracker": "PlatePal Tracker",
             "appPlatePal": "PlatePal"
+        },
+        "state": {
+            "loading": "Lädt",
+            "goneTitle": "Dieses Rezept wurde entfernt",
+            "goneText": "Es ist nicht mehr öffentlich.",
+            "backToFeed": "Zurück zu allen Rezepten",
+            "errorTitle": "Seite konnte nicht geladen werden",
+            "errorText": "Der Server hat nicht wie erwartet geantwortet. Prüfe deine Verbindung und versuche es gleich noch einmal."
+        },
+        "post": {
+            "metaTitle": "Rezept - PlatePal",
+            "ingredients": "Zutaten",
+            "servings": "{n} Portionen",
+            "nutrition": "Nährwerte pro Portion",
+            "nutrients": {
+                "calories": "Energie",
+                "protein": "Eiweiß",
+                "carbs": "Kohlenhydrate",
+                "fat": "Fett",
+                "fiber": "Ballaststoffe",
+                "sugar": "Zucker",
+                "sodium": "Natrium"
+            },
+            "valuesNote": "Die Nährwerte stammen von der Autorin oder dem Autor und wurden nicht geprüft.",
+            "report": "Beitrag melden",
+            "share": "Teilen",
+            "copied": "Link kopiert",
+            "more": "Weitere Rezepte"
+        },
+        "author": {
+            "metaTitle": "Autor - PlatePal",
+            "count": "{n} Rezepte"
+        },
+        "actions": {
+            "track": "In PlatePal Tracker tracken",
+            "eat": "In PlatePal zusammen essen",
+            "scan": "Scanne den Code mit deinem Handy, um das Rezept in der App zu öffnen.",
+            "qrLabel": "QR-Code, der dieses Rezept in der App öffnet",
+            "getApp": "Noch keine App? Hier bekommst du sie:",
+            "getTracker": "PlatePal Tracker holen",
+            "getPlatePal": "PlatePal holen",
+            "openWeb": "PlatePal im Browser öffnen",
+            "close": "Schließen"
+        },
+        "go": {
+            "metaTitle": "In der App öffnen - PlatePal",
+            "lead": "Öffne dieses Rezept in {app}.",
+            "open": "In der App öffnen",
+            "getApp": "{app} holen",
+            "noApp": "Du hast {app} noch nicht?",
+            "view": "Rezept im Web ansehen"
         }
+    
     },
     "header": {
         "particles": "Partikel",

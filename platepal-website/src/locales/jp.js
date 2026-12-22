@@ -53,7 +53,59 @@ export default {
             },
             "appTracker": "PlatePal Tracker",
             "appPlatePal": "PlatePal"
+        },
+        "state": {
+            "loading": "読み込み中",
+            "goneTitle": "このレシピは削除されました",
+            "goneText": "公開されていません。",
+            "backToFeed": "すべてのレシピに戻る",
+            "errorTitle": "ページを読み込めませんでした",
+            "errorText": "サーバーから想定どおりの応答がありませんでした。接続を確認して、しばらくしてからもう一度お試しください。"
+        },
+        "post": {
+            "metaTitle": "レシピ - PlatePal",
+            "ingredients": "材料",
+            "servings": "{n}人分",
+            "nutrition": "1食あたりの栄養",
+            "nutrients": {
+                "calories": "エネルギー",
+                "protein": "たんぱく質",
+                "carbs": "炭水化物",
+                "fat": "脂質",
+                "fiber": "食物繊維",
+                "sugar": "糖質",
+                "sodium": "ナトリウム"
+            },
+            "valuesNote": "栄養価は投稿者自身の値で、確認されていません。",
+            "report": "この投稿を報告",
+            "share": "共有",
+            "copied": "リンクをコピーしました",
+            "more": "ほかのレシピ"
+        },
+        "author": {
+            "metaTitle": "投稿者 - PlatePal",
+            "count": "レシピ {n} 件"
+        },
+        "actions": {
+            "track": "PlatePal Tracker で記録",
+            "eat": "PlatePal でいっしょに食べる",
+            "scan": "スマートフォンでコードを読み取ると、アプリでこのレシピを開けます。",
+            "qrLabel": "このレシピをアプリで開く QR コード",
+            "getApp": "アプリをお持ちでない方はこちら：",
+            "getTracker": "PlatePal Tracker を入手",
+            "getPlatePal": "PlatePal を入手",
+            "openWeb": "ブラウザで PlatePal を開く",
+            "close": "閉じる"
+        },
+        "go": {
+            "metaTitle": "アプリで開く - PlatePal",
+            "lead": "このレシピを {app} で開きます。",
+            "open": "アプリで開く",
+            "getApp": "{app} を入手",
+            "noApp": "{app} をお持ちでない方",
+            "view": "ウェブでレシピを見る"
         }
+    
     },
     "header": {
         "particles": "パーティクル",

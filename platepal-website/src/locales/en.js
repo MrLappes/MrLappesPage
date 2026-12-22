@@ -52,7 +52,59 @@ export default {
             },
             "appTracker": "PlatePal Tracker",
             "appPlatePal": "PlatePal"
+        },
+        "state": {
+            "loading": "Loading",
+            "goneTitle": "This recipe was removed",
+            "goneText": "It is no longer public.",
+            "backToFeed": "Back to all recipes",
+            "errorTitle": "Could not load this page",
+            "errorText": "The server did not answer as expected. Check your connection and try again in a moment."
+        },
+        "post": {
+            "metaTitle": "Recipe - PlatePal",
+            "ingredients": "Ingredients",
+            "servings": "{n} servings",
+            "nutrition": "Nutrition per serving",
+            "nutrients": {
+                "calories": "Energy",
+                "protein": "Protein",
+                "carbs": "Carbohydrates",
+                "fat": "Fat",
+                "fiber": "Fiber",
+                "sugar": "Sugar",
+                "sodium": "Sodium"
+            },
+            "valuesNote": "The nutrition values are the author's own and have not been checked.",
+            "report": "Report this post",
+            "share": "Share",
+            "copied": "Link copied",
+            "more": "More recipes"
+        },
+        "author": {
+            "metaTitle": "Author - PlatePal",
+            "count": "{n} recipes"
+        },
+        "actions": {
+            "track": "Track in PlatePal Tracker",
+            "eat": "Eat together in PlatePal",
+            "scan": "Scan the code with your phone to open this recipe in the app.",
+            "qrLabel": "QR code that opens this recipe in the app",
+            "getApp": "No app yet? Get it here:",
+            "getTracker": "Get PlatePal Tracker",
+            "getPlatePal": "Get PlatePal",
+            "openWeb": "Open PlatePal in the browser",
+            "close": "Close"
+        },
+        "go": {
+            "metaTitle": "Open in the app - PlatePal",
+            "lead": "Open this recipe in {app}.",
+            "open": "Open in the app",
+            "getApp": "Get {app}",
+            "noApp": "Don't have {app} yet?",
+            "view": "View the recipe on the web"
         }
+    
     },
     "header": {
         "particles": "Particles",

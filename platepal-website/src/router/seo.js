@@ -12,15 +12,18 @@ function isNoindexPath(path) {
 export function applyRobots(to) {
   if (typeof document === 'undefined') return
   const existing = document.head.querySelector(`meta[${MARK}]`)
-  const noindex = to.meta?.robots === 'noindex' || isNoindexPath(to.path)
-  if (!noindex) {
+  const value = to.meta?.robots || (isNoindexPath(to.path) ? 'noindex' : null)
+  if (!value) {
     existing?.remove()
     return
   }
-  if (existing) return
+  if (existing) {
+    existing.setAttribute('content', value)
+    return
+  }
   const meta = document.createElement('meta')
   meta.name = 'robots'
-  meta.content = 'noindex'
+  meta.content = value
   meta.setAttribute(MARK, '')
   document.head.appendChild(meta)
 }

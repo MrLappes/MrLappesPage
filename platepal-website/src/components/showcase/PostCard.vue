@@ -28,15 +28,15 @@ const date = computed(() => {
 
 <template>
   <article class="sc-post sc-card" data-test="post-card">
-    <router-link :to="`/recipes/p/${post.id}`" class="sc-post-media" :style="placeholder ? { background: placeholder } : null" tabindex="-1" aria-hidden="true">
+    <router-link :to="`/recipes/p/${encodeURIComponent(post.id)}`" class="sc-post-media" :style="placeholder ? { background: placeholder } : null" tabindex="-1" aria-hidden="true">
       <img v-if="imageUrl" :src="imageUrl" :alt="t('showcase.card.imageAlt', { title: post.title })" loading="lazy" decoding="async" width="640" height="480" />
     </router-link>
     <div class="sc-post-body">
       <span class="sc-badge sc-mono" data-test="origin">{{ t(origin) }}</span>
-      <h3><router-link :to="`/recipes/p/${post.id}`">{{ post.title }}</router-link></h3>
+      <h3><router-link :to="`/recipes/p/${encodeURIComponent(post.id)}`">{{ post.title }}</router-link></h3>
       <NutritionLine :post="post" />
       <p class="sc-post-meta">
-        <router-link v-if="post.author?.public_id" :to="`/recipes/u/${post.author.public_id}`">{{ t('showcase.card.by', { name: post.author.name }) }}</router-link>
+        <router-link v-if="post.author?.public_id" :to="`/recipes/u/${encodeURIComponent(post.author.public_id)}`">{{ t('showcase.card.by', { name: post.author.name }) }}</router-link>
         <time v-if="date" :datetime="post.published_at">{{ date }}</time>
       </p>
       <p v-if="tracked" class="sc-mono sc-tracked" data-test="tracked">{{ t('showcase.card.tracked', { n: post.stats.imports }) }}</p>

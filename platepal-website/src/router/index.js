@@ -105,6 +105,32 @@ const routes = [
     meta: { ...trackerLegal, titleKey: 'showcase.feed.metaTitle', descriptionKey: 'showcase.feed.metaDescription' }
   },
   {
+    path: '/recipes/p/:id',
+    name: 'RecipePost',
+    component: () => import('../views/showcase/Post.vue'),
+    meta: { ...trackerLegal, titleKey: 'showcase.post.metaTitle' }
+  },
+  {
+    path: '/recipes/u/:publicId',
+    name: 'RecipeAuthor',
+    component: () => import('../views/showcase/Author.vue'),
+    meta: { ...trackerLegal, robots: 'noindex, follow', titleKey: 'showcase.author.metaTitle' }
+  },
+  {
+    path: '/go/track/:id',
+    name: 'GoTrack',
+    component: () => import('../views/showcase/GoLanding.vue'),
+    props: { app: 'tracker' },
+    meta: { ...trackerLegal, robots: 'noindex', titleKey: 'showcase.go.metaTitle' }
+  },
+  {
+    path: '/go/eat/:id',
+    name: 'GoEat',
+    component: () => import('../views/showcase/GoLanding.vue'),
+    props: { app: 'platepal' },
+    meta: { ...trackerLegal, robots: 'noindex', titleKey: 'showcase.go.metaTitle' }
+  },
+  {
     path: '/go/test/:app(tracker|platepal)',
     name: 'GoTest',
     component: () => import('../views/showcase/GoTest.vue'),

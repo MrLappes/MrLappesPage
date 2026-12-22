@@ -102,3 +102,28 @@
 .sc-tester-card ul { margin: .25rem 0 0; padding-left: 1.2rem; }
 .sc-go { padding-top: 3rem; padding-bottom: 3rem; max-width: 40rem; }
 .sc-go h1 { color: var(--tl-ink); }
+
+/* ---------- Post, author and go pages ---------- */
+
+.sc-detail { max-width: 52rem; padding-top: 2rem; padding-bottom: 3rem; display: grid; gap: 1.25rem; }
+.sc-detail-media { aspect-ratio: 4 / 3; background: var(--tl-sunken); overflow: hidden; }
+.sc-detail-media img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.sc-detail h1 { margin: .5rem 0; color: var(--tl-ink); font-size: clamp(1.6rem, 4vw, 2.4rem); line-height: 1.15; overflow-wrap: anywhere; }
+.sc-detail h2 { margin: 0 0 .5rem; color: var(--tl-ink); font-size: 1.2rem; }
+.sc-detail h2 small { color: var(--tl-muted); font-weight: 400; }
+.sc-caption { margin: 0; white-space: pre-line; overflow-wrap: anywhere; }
+.sc-table { width: 100%; border-collapse: collapse; }
+.sc-table th, .sc-table td { padding: .35rem 0; border-bottom: 1px solid var(--tl-line); text-align: left; font-weight: 400; overflow-wrap: anywhere; }
+.sc-table td { text-align: right; font-family: var(--tl-mono); white-space: nowrap; }
+.sc-actions { display: flex; flex-wrap: wrap; gap: .75rem; align-items: flex-start; }
+.sc-actions a.sc-button { text-decoration: none; display: inline-flex; align-items: center; color: var(--tl-on-accent); }
+.sc-panel { padding: 1rem 1.25rem; flex-basis: 100%; display: grid; gap: .5rem; justify-items: start; }
+.sc-panel p { margin: 0; }
+.sc-panel .sc-button, .sc-go .sc-button { text-decoration: none; display: inline-flex; align-items: center; color: var(--tl-on-accent); }
+.sc-link-button { font: inherit; background: none; border: 0; padding: 0; cursor: pointer; color: var(--tl-accent); text-decoration: underline; }
+.sc-links { display: flex; flex-wrap: wrap; gap: 1rem; margin: 0; }
+.sc-comments:empty { display: none; }
+.sc-author { display: flex; align-items: center; gap: 1rem; }
+.sc-author h1 { margin: 0; }
+.sc-author p { margin: .25rem 0 0; }
+.sc-avatar { width: 4.5rem; height: 4.5rem; border-radius: 50%; background: var(--tl-sunken); }
