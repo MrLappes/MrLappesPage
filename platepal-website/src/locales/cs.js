@@ -122,6 +122,8 @@ export default {
             "name": "Tvé jméno",
             "email": "Tvůj e-mail",
             "emailHint": "Sem ti napíšeme rozhodnutí a jak se můžeš odvolat. Jméno a e-mail smažeme po 6 měsících.",
+            "privacyNote": "Tvé jméno a e-mail používáme jen ke zpracování tohoto oznámení. Více v zásadách ochrany osobních údajů:",
+            "privacyLink": "Zásady ochrany osobních údajů",
             "goodFaith": "V dobré víře se domnívám, že údaje v tomto oznámení jsou přesné a úplné.",
             "submit": "Odeslat oznámení",
             "sending": "Odesílání ...",
@@ -443,6 +445,10 @@ export default {
             "email": {
                 "title": "Kontakt e-mailem",
                 "content": "Pokud nám napíšete, zpracováváme vaši zprávu a e-mailovou adresu, abychom mohli odpovědět na váš dotaz (čl. 6 odst. 1 písm. b, resp. f GDPR). Poté je smažeme, pokud nám zákon neukládá jejich uchování."
+            },
+            "showcase": {
+                "title": "Stránky receptů a formulář pro oznámení",
+                "content": "Stránky receptů načítají veřejná data receptů z tracker.plate-pal.de a formulář pro oznámení odesílá to, co do něj napíšete, na stejný server; podrobnosti jsou na plate-pal.de/tracker/privacy."
             }
         },
         "rights": {

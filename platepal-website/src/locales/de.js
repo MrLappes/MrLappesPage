@@ -121,6 +121,8 @@ export default {
             "name": "Dein Name",
             "email": "Deine E-Mail-Adresse",
             "emailHint": "Hier schreiben wir dir unsere Entscheidung und wie du widersprechen kannst. Name und E-Mail löschen wir nach 6 Monaten.",
+            "privacyNote": "Wir verwenden deinen Namen und deine E-Mail-Adresse nur, um diese Meldung zu bearbeiten. Mehr dazu in der Datenschutzerklärung:",
+            "privacyLink": "Datenschutzerklärung",
             "goodFaith": "Ich bin in gutem Glauben überzeugt, dass die Angaben in dieser Meldung richtig und vollständig sind.",
             "submit": "Meldung senden",
             "sending": "Wird gesendet ...",
@@ -442,6 +444,10 @@ export default {
             "email": {
                 "title": "Kontakt per E-Mail",
                 "content": "Wenn du uns schreibst, verarbeiten wir deine Nachricht und E-Mail-Adresse, um deine Anfrage zu beantworten (Art. 6 Abs. 1 lit. b bzw. f DSGVO). Danach löschen wir sie, sofern keine Aufbewahrungspflicht besteht."
+            },
+            "showcase": {
+                "title": "Rezeptseiten und Meldeformular",
+                "content": "Die Rezeptseiten laden öffentliche Rezeptdaten von tracker.plate-pal.de, und das Meldeformular sendet, was du dort eingibst, an denselben Server; Einzelheiten stehen unter plate-pal.de/tracker/privacy."
             }
         },
         "rights": {

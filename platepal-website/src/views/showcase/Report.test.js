@@ -3,6 +3,7 @@ import { mount, flushPromises } from '@vue/test-utils'
 import { createMemoryHistory, createRouter } from 'vue-router'
 import Report from './Report.vue'
 import Transparency from './Transparency.vue'
+import PrivacyPolicy from '../PrivacyPolicy.vue'
 import TrackerLegal from '../TrackerLegal.vue'
 import { makeI18n } from '../../../test/mountHelpers.js'
 import router from '../../router/index.js'
@@ -263,6 +264,30 @@ const ZERO = {
   complaints: { open: 0, upheld: 0, reversed: 0 },
   automated: { screened: 0, held_then_approved: 0, clear_then_rejected: 0 }, recipients_monthly_avg: 0,
 }
+
+describe('privacy notice', () => {
+  it.each(['en', 'de', 'cs', 'jp'])('the report form tells %s readers where the e-mail goes and links the Tracker privacy policy', async (locale) => {
+    stubFetch(() => okJson({}))
+    const w = await open('/recipes/report', locale)
+    const note = t(w, 'privacy-note')
+    expect(note.exists()).toBe(true)
+    expect(note.find('a').attributes('href')).toBe('/tracker/privacy')
+    expect(note.text().length).toBeGreaterThan(40)
+    // right under the e-mail field
+    const html = w.html()
+    expect(html.indexOf('data-test="privacy-note"')).toBeGreaterThan(html.indexOf('data-test="email"'))
+    expect(html.indexOf('data-test="privacy-note"')).toBeLessThan(html.indexOf('data-test="good-faith"'))
+  })
+
+  it.each([['en', en], ['de', de], ['cs', cs], ['jp', jp]])('the website privacy text covers the recipes pages and the report form (%s)', async (name, loc) => {
+    const section = loc.privacy.website.showcase
+    expect(section.title.length).toBeGreaterThan(3)
+    expect(section.content).toContain('tracker.plate-pal.de')
+    expect(section.content).toContain('/tracker/privacy')
+    const w = mount(PrivacyPolicy, { global: { plugins: [makeI18n(name), router] } })
+    expect(w.text()).toContain(section.content)
+  })
+})
 
 describe('transparency page', () => {
   it('renders every count of the API answer', async () => {

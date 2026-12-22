@@ -190,6 +190,10 @@ const shown = (field) => (submitted.value && errors.value[field] ? t(`showcase.r
           <label for="rp-email">{{ t('showcase.report.email') }}</label>
           <input id="rp-email" v-model="form.email" data-test="email" type="email" :maxlength="LIMITS.email" autocomplete="email" inputmode="email" :aria-invalid="Boolean(shown('email'))" aria-describedby="rp-email-hint">
           <p id="rp-email-hint" class="sc-hint">{{ t('showcase.report.emailHint') }}</p>
+          <p class="sc-hint" data-test="privacy-note">
+            {{ t('showcase.report.privacyNote') }}
+            <router-link to="/tracker/privacy">{{ t('showcase.report.privacyLink') }}</router-link>
+          </p>
           <p v-if="shown('email')" class="sc-field-error" role="alert" data-test="error-email">{{ shown('email') }}</p>
         </div>
 

@@ -11,7 +11,7 @@ const appLinks = [
   { key: 'privacy.apps.tracker', url: 'https://plate-pal.de/tracker/privacy' },
   { key: 'privacy.apps.deleteAccount', url: `${APP_POLICIES_BASE}/delete-account` }
 ];
-const websiteSections = ['hosting', 'storage', 'email'];
+const websiteSections = ['hosting', 'storage', 'email', 'showcase'];
 
 // Animation for content
 onMounted(() => {

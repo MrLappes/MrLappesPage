@@ -121,6 +121,8 @@ export default {
             "name": "Your name",
             "email": "Your e-mail address",
             "emailHint": "We write to you here with our decision and how to object. We delete name and e-mail after 6 months.",
+            "privacyNote": "We use your name and e-mail address only to handle this report. More in the privacy policy:",
+            "privacyLink": "Privacy policy",
             "goodFaith": "I believe in good faith that the information in this notice is accurate and complete.",
             "submit": "Send notice",
             "sending": "Sending ...",
@@ -442,6 +444,10 @@ export default {
             "email": {
                 "title": "Contact by email",
                 "content": "If you email us, we process your message and email address to answer your request (Art. 6(1)(b) or (f) GDPR). We delete them afterwards unless we are legally required to keep them."
+            },
+            "showcase": {
+                "title": "Recipes pages and the report form",
+                "content": "The recipes pages load public recipe data from tracker.plate-pal.de, and the report form sends what you type there to the same server; details are at plate-pal.de/tracker/privacy."
             }
         },
         "rights": {
