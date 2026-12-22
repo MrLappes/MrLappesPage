@@ -1,8 +1,10 @@
 import { appLinks, installUrl } from '../config/appLinks.js'
 
 const SITE = 'https://plate-pal.de'
-// Limits of the create-plate v1 payload (PlatePal accepts name 100, description 500).
-// The Tracker app cuts the name at 50 and the description at 300; match it.
+// Port of buildPlatePalCreateUri in the Tracker app (lib/services/data/platepal_share.dart),
+// so the website and the app produce the same link for the same recipe. Lengths are
+// UTF-16 code units, as PlatePal checks them. The contract allows 100 / 500; the plate
+// form accepts 50 / 300.
 const NAME_MAX = 50
 const DESCRIPTION_MAX = 300
 const INGREDIENT_MAX = 100
@@ -30,15 +32,49 @@ export function trackIntentUrl(id) {
   return `intent://plate-pal.de/go/track/${id}#Intent;scheme=https;package=${appLinks.tracker.packageId};S.browser_fallback_url=${fallback};end`
 }
 
-// Cuts by grapheme so an emoji or a combined letter is never split.
+const LIST_MARKER = /^(?:[-*\u2013\u2014]+\s*|\d{1,2}[.)]\s+)/
+
+// C0/C1 controls, zero-width and bidi override/isolate characters, unpaired surrogates.
+function isForbidden(code) {
+  return code < 0x20 || (code >= 0x7f && code <= 0x9f) || (code >= 0x200b && code <= 0x200f)
+    || (code >= 0x202a && code <= 0x202e) || (code >= 0x2066 && code <= 0x2069)
+    || code === 0xfeff || (code >= 0xd800 && code <= 0xdfff)
+}
+
+function sanitize(input, keepNewlines = false) {
+  const normalized = String(input ?? '').replace(/\r\n/g, '\n').replace(/\r/g, '\n')
+  let out = ''
+  for (const char of normalized) {
+    const code = char.codePointAt(0)
+    if (code === 0x0a || code === 0x09) out += keepNewlines ? char : ' '
+    else if (!isForbidden(code)) out += char
+  }
+  return (keepNewlines ? out : out.replace(/\s+/g, ' ')).trim()
+}
+
+// At most `max` UTF-16 units, never splitting a grapheme.
 export function cutText(text, max) {
   if (typeof text !== 'string' || !text) return ''
-  const segments = []
+  if (text.length <= max) return text
+  let out = ''
   for (const { segment } of new Intl.Segmenter().segment(text)) {
-    if (segments.length === max) break
-    segments.push(segment)
+    if (out.length + segment.length > max) break
+    out += segment
   }
-  return segments.join('')
+  return out.trimEnd()
+}
+
+function ingredientNames(post) {
+  const result = []
+  const seen = new Set()
+  for (const ingredient of post.ingredients || []) {
+    const cleaned = cutText(sanitize(ingredient?.name).replace(LIST_MARKER, '').trim(), INGREDIENT_MAX)
+    if (!cleaned || seen.has(cleaned.toLowerCase())) continue
+    seen.add(cleaned.toLowerCase())
+    result.push(cleaned)
+    if (result.length === INGREDIENTS_MAX) break
+  }
+  return result
 }
 
 function toBase64Url(bytes) {
@@ -47,33 +83,37 @@ function toBase64Url(bytes) {
   return btoa(binary).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '')
 }
 
+// base64url (no padding) of the create-plate v1 JSON, or null when the recipe has no
+// usable name or the payload cannot be made small enough.
 export function createPlatePayload(post) {
+  const name = cutText(sanitize(post.title), NAME_MAX)
+  if (!name) return null
+  const description = cutText(sanitize(post.caption, true), DESCRIPTION_MAX)
+  const ingredients = ingredientNames(post)
+  const payload = { v: 1, source: 'platepal-tracker', name }
+  if (description) payload.description = description
+  payload.ingredients = ingredients
   const encoder = new TextEncoder()
-  const names = (post.ingredients || [])
-    .map((ingredient) => cutText(String(ingredient?.name ?? '').trim(), INGREDIENT_MAX))
-    .filter(Boolean)
-    .slice(0, INGREDIENTS_MAX)
-  const description = cutText(post.caption, DESCRIPTION_MAX)
-  const build = () => ({
-    v: 1,
-    source: 'platepal-tracker',
-    name: cutText(post.title, NAME_MAX),
-    ...(description ? { description } : {}),
-    ingredients: names,
-  })
-  let bytes = encoder.encode(JSON.stringify(build()))
-  while (bytes.length > PAYLOAD_MAX_BYTES && names.length > 0) {
-    names.pop()
-    bytes = encoder.encode(JSON.stringify(build()))
+  const encode = () => encoder.encode(JSON.stringify(payload))
+  let bytes = encode()
+  while (bytes.length > PAYLOAD_MAX_BYTES && ingredients.length > 0) {
+    ingredients.pop()
+    bytes = encode()
   }
+  if (bytes.length > PAYLOAD_MAX_BYTES) {
+    delete payload.description
+    bytes = encode()
+  }
+  if (bytes.length > PAYLOAD_MAX_BYTES) return null
   return toBase64Url(bytes)
 }
 
 function webCreatePlate(post) {
-  return `${appLinks.platepal.webUrl}/create-plate?d=${createPlatePayload(post)}`
+  const payload = createPlatePayload(post)
+  return payload ? `${appLinks.platepal.webUrl}/create-plate?d=${payload}` : null
 }
 
-// The link PlatePal's web app opens (live); used for the QR code.
+// The link PlatePal's web app opens (live); used for the QR code. Null for an empty name.
 export function eatLink(post) {
   return webCreatePlate(post)
 }
@@ -83,7 +123,10 @@ export function eatWebUrl(post) {
   return appLinks.platepal.webCreatePlate ? webCreatePlate(post) : null
 }
 
+// Null for an empty name, so the button stays hidden.
 export function eatIntentUrl(post) {
+  const payload = createPlatePayload(post)
+  if (!payload) return null
   const fallback = encodeURIComponent(eatWebUrl(post) ?? installUrl('platepal'))
-  return `intent://create-plate?d=${createPlatePayload(post)}#Intent;scheme=platepal;package=${appLinks.platepal.packageId};S.browser_fallback_url=${fallback};end`
+  return `intent://create-plate?d=${payload}#Intent;scheme=platepal;package=${appLinks.platepal.packageId};S.browser_fallback_url=${fallback};end`
 }

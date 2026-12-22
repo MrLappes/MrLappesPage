@@ -1,9 +1,12 @@
+import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 import {
   createPlatePayload, cutText, eatIntentUrl, eatLink, eatWebUrl, isAndroid, isPostId,
   postUrl, trackIntentUrl, trackLink,
 } from './links.js'
 import { withConfig } from '../../test/helpers.js'
+
+const golden = JSON.parse(readFileSync('test/payload-golden.json', 'utf8'))
 
 const post = {
   id: 'abcdefghijkl',
@@ -51,14 +54,24 @@ describe('links', () => {
     expect(decode({ ...post, caption: undefined })).not.toHaveProperty('description')
   })
 
-  it('cuts a title without splitting an emoji', () => { // Review Focus 4
-    const family = '👨‍👩‍👧'
-    const name = decode({ ...post, title: 'ä'.repeat(49) + family + 'x' }).name
-    expect(graphemes(name)).toBe(50)
-    expect(name.endsWith(family)).toBe(true)
+  it('matches the Tracker app byte for byte (golden vectors from buildPlatePalCreateUri)', () => {
+    for (const [name, { post: fixture, d }] of Object.entries(golden)) {
+      expect(createPlatePayload(fixture), name).toBe(d)
+    }
   })
 
-  it('cuts the title at 50 and the description at 300 like the app', () => {
+  it('cuts a title in UTF-16 units without splitting a grapheme', () => { // Review Focus 4
+    const flag = '🇩🇪' // one grapheme, 4 units
+    expect(decode({ ...post, title: 'a' + flag.repeat(20) }).name).toBe('a' + flag.repeat(12))
+    expect(cutText('ä'.repeat(49) + flag, 50)).toBe('ä'.repeat(49))
+    expect(cutText('e\u0301'.repeat(30), 50)).toBe('e\u0301'.repeat(25)) // 50 units, no lone accent
+  })
+
+  it('drops zero-width joiners like the app, so a ZWJ emoji becomes its parts', () => {
+    expect(decode({ ...post, title: '👨\u200d👩\u200d👧' }).name).toBe('👨👩👧')
+  })
+
+  it('cuts the title at 50 and the description at 300 units like the app', () => {
     const d = decode({ ...post, title: 'a'.repeat(80), caption: 'b'.repeat(400) })
     expect(d.name).toHaveLength(50)
     expect(d.description).toHaveLength(300)
@@ -70,39 +83,32 @@ describe('links', () => {
     expect(cutText(undefined, 3)).toBe('')
   })
 
-  it('keeps at most 50 ingredient names of 100 characters and drops empty ones', () => {
-    const many = Array.from({ length: 60 }, (_, i) => ({ name: i === 3 ? '  ' : `Zutat ${i}` }))
-    const d = decode({ ...post, ingredients: many })
-    expect(d.ingredients).toHaveLength(50)
-    expect(d.ingredients).not.toContain('')
-    expect(decode({ ...post, ingredients: [{ name: 'x'.repeat(150) }] }).ingredients[0]).toHaveLength(100)
+  it('has no link for an empty name', () => {
+    const empty = { ...post, title: ' \u200b\n ' }
+    expect(createPlatePayload(empty)).toBeNull()
+    expect(eatLink(empty)).toBeNull()
+    expect(eatWebUrl(empty)).toBeNull()
+    expect(eatIntentUrl(empty)).toBeNull()
   })
 
-  it('stays within 16 KiB even with 4-byte characters', () => {
-    const wide = Array.from({ length: 50 }, () => ({ name: '😀'.repeat(100) }))
-    const bytes = fromBase64Url(createPlatePayload({ ...post, ingredients: wide })).length
-    expect(bytes).toBeLessThanOrEqual(16 * 1024)
-    expect(decode({ ...post, ingredients: wide }).ingredients.length).toBeGreaterThan(0)
-  })
-
-  it('eatWebUrl is null until the web app accepts create-plate', () => {
-    expect(eatWebUrl(post)).toBeNull()
-    withConfig({ platepal: { webCreatePlate: true } }, () => {
-      expect(eatWebUrl(post)).toBe('https://use.plate-pal.de/create-plate?d=' + createPlatePayload(post))
+  it('eatWebUrl is the live create-plate link and is null while the config turns it off', () => {
+    expect(eatWebUrl(post)).toBe('https://use.plate-pal.de/create-plate?d=' + createPlatePayload(post))
+    withConfig({ platepal: { webCreatePlate: false } }, () => {
+      expect(eatWebUrl(post)).toBeNull()
     })
   })
 
-  it('eatLink is the live web link with the payload', () => {
+  it('eatLink is the web link with the payload', () => {
     expect(eatLink(post)).toBe('https://use.plate-pal.de/create-plate?d=' + createPlatePayload(post))
   })
 
-  it('eatIntentUrl opens PlatePal and falls back to the tester page', () => {
-    expect(eatIntentUrl(post)).toBe('intent://create-plate?d=' + createPlatePayload(post) + '#Intent;scheme=platepal;package=com.lappalis.plate_pal;S.browser_fallback_url=' + encodeURIComponent('https://plate-pal.de/go/test/platepal') + ';end')
+  it('eatIntentUrl opens PlatePal and falls back to the web link', () => {
+    expect(eatIntentUrl(post)).toBe('intent://create-plate?d=' + createPlatePayload(post) + '#Intent;scheme=platepal;package=com.lappalis.plate_pal;S.browser_fallback_url=' + encodeURIComponent(eatWebUrl(post)) + ';end')
   })
 
-  it('eatIntentUrl falls back to the web link when the web app accepts create-plate', () => {
-    withConfig({ platepal: { webCreatePlate: true } }, () => {
-      expect(eatIntentUrl(post)).toContain('S.browser_fallback_url=' + encodeURIComponent(eatWebUrl(post)) + ';end')
+  it('eatIntentUrl falls back to the tester page when the web app does not accept create-plate', () => {
+    withConfig({ platepal: { webCreatePlate: false } }, () => {
+      expect(eatIntentUrl(post)).toContain('S.browser_fallback_url=' + encodeURIComponent('https://plate-pal.de/go/test/platepal') + ';end')
     })
   })
 

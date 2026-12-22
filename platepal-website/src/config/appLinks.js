@@ -10,7 +10,7 @@ export const appLinks = {
     packageId: 'com.lappalis.plate_pal', testing: true,
     optInUrl: 'https://play.google.com/apps/testing/com.lappalis.plate_pal',
     storeUrl: 'https://play.google.com/store/apps/details?id=com.lappalis.plate_pal',
-    webUrl: 'https://use.plate-pal.de', webCreatePlate: false,
+    webUrl: 'https://use.plate-pal.de', webCreatePlate: true,
   },
 }
 
