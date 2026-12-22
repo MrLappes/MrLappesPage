@@ -2,7 +2,7 @@
 import { ref, computed, onMounted } from 'vue';
 import { useI18n } from 'vue-i18n';
 import QrCode from './QrCode.vue';
-import { appLinks } from '@/config/appLinks.js';
+import { appLinks, installUrl } from '@/config/appLinks.js';
 
 
 const { t, locale } = useI18n();
@@ -322,7 +322,7 @@ onMounted(() => {
               <span class="rounded bg-gray-100 px-2 py-1 text-sm text-gray-700 dark:bg-gray-700 dark:text-gray-200">{{ t('home.trackerProject.tags.android') }}</span>
             </div>
             <div class="flex flex-wrap gap-3">
-              <a :href="appLinks.tracker.optInUrl" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 rounded-md bg-[#b7194b] px-4 py-2 font-semibold text-white hover:bg-[#98163f]">
+              <a :href="installUrl('tracker')" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 rounded-md bg-[#b7194b] px-4 py-2 font-semibold text-white hover:bg-[#98163f]">
                 <i class="fas fa-vial" aria-hidden="true"></i>{{ t('home.trackerProject.joinBeta') }}
               </a>
               <a href="https://github.com/MrLappes/platepal-tracker-flutter" target="_blank" rel="noopener noreferrer" class="rounded-md bg-gray-900 px-4 py-2 font-medium text-white hover:bg-gray-700">
@@ -333,8 +333,8 @@ onMounted(() => {
               </a>
             </div>
             <div class="mt-5 flex items-center gap-4 border-t border-gray-200 pt-5 dark:border-gray-700">
-              <a :href="appLinks.tracker.optInUrl" target="_blank" rel="noopener noreferrer" class="rounded bg-white p-1">
-                <QrCode :value="appLinks.tracker.optInUrl" :label="t('home.trackerProject.qrLabel')" />
+              <a :href="installUrl('tracker')" target="_blank" rel="noopener noreferrer" class="rounded bg-white p-1">
+                <QrCode :value="installUrl('tracker')" :label="t('home.trackerProject.qrLabel')" />
               </a>
               <p class="text-sm text-gray-600 dark:text-gray-300">{{ t('home.trackerProject.qrLabel') }}</p>
             </div>
