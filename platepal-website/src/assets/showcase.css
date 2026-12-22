@@ -1,0 +1,56 @@
+@import './tracker-tokens.css';
+
+/*
+ * Showcase pages (/recipes/*). Same look as the Tracker legal pages: cut
+ * corners, hairlines instead of shadows. Everything is namespaced with .sc.
+ */
+
+.sc {
+  background: var(--tl-bg);
+  color: var(--tl-text);
+  font-family: var(--tl-sans);
+  font-size: 1rem;
+  line-height: 1.6;
+  font-variant-numeric: tabular-nums;
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+}
+
+@media (min-width: 768px) {
+  .sc {
+    font-size: 1.0625rem;
+  }
+}
+
+/* The site sets Poppins on every element; inside the showcase type inherits. */
+.sc :where(*) {
+  font-family: inherit;
+}
+
+.sc-wrap {
+  max-width: 76rem;
+  margin: 0 auto;
+  padding: 0 var(--tl-gutter);
+}
+
+.sc a {
+  color: var(--tl-accent);
+}
+
+.sc a:focus-visible,
+.sc button:focus-visible,
+.sc input:focus-visible {
+  outline: 2px solid var(--tl-accent);
+  outline-offset: 2px;
+}
+
+/* Cut corner (top right) and hairline border instead of a shadow. */
+.sc-card {
+  background: var(--tl-surface);
+  border: 1px solid var(--tl-line);
+  clip-path: polygon(0 0, calc(100% - var(--tl-cut)) 0, 100% var(--tl-cut), 100% 100%, 0 100%);
+}
+
+.sc-mono {
+  font-family: var(--tl-mono);
+}

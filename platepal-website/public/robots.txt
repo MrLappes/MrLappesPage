@@ -1,0 +1,6 @@
+User-agent: *
+Disallow: /recipes/admin
+Disallow: /recipes/report
+Disallow: /go/
+
+Sitemap: https://plate-pal.de/recipes/sitemap.xml
