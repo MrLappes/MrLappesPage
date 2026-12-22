@@ -117,6 +117,25 @@ const routes = [
     meta: { ...trackerLegal, robots: 'noindex, follow', titleKey: 'showcase.author.metaTitle' }
   },
   {
+    path: '/recipes/report',
+    name: 'RecipeReport',
+    component: () => import('../views/showcase/Report.vue'),
+    meta: { ...trackerLegal, robots: 'noindex', titleKey: 'showcase.report.metaTitle' }
+  },
+  {
+    path: '/recipes/rules',
+    name: 'RecipeRules',
+    component: () => import('../views/TrackerLegal.vue'),
+    props: { doc: 'community-rules' },
+    meta: { ...trackerLegal, titleKey: 'showcase.rules.metaTitle' }
+  },
+  {
+    path: '/recipes/transparency',
+    name: 'RecipeTransparency',
+    component: () => import('../views/showcase/Transparency.vue'),
+    meta: { ...trackerLegal, titleKey: 'showcase.transparency.metaTitle', descriptionKey: 'showcase.transparency.metaDescription' }
+  },
+  {
     path: '/go/track/:id',
     name: 'GoTrack',
     component: () => import('../views/showcase/GoLanding.vue'),

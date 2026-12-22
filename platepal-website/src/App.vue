@@ -469,6 +469,12 @@ const toggleTouchMode = () => {
           >
             {{ t('waubble.nav') }}
           </router-link>
+          <router-link
+            to="/recipes/report"
+            class="text-gray-600 hover:text-[#e384c7] dark:text-gray-300 dark:hover:text-[#e384c7] transition-colors duration-200"
+          >
+            {{ t('showcase.report.title') }}
+          </router-link>
         </div>
         <nav
           class="flex flex-wrap justify-center items-center gap-x-3 gap-y-1 mb-3 text-sm text-gray-600 dark:text-gray-300"

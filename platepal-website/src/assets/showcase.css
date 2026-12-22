@@ -127,3 +127,31 @@
 .sc-author h1 { margin: 0; }
 .sc-author p { margin: .25rem 0 0; }
 .sc-avatar { width: 4.5rem; height: 4.5rem; border-radius: 50%; background: var(--tl-sunken); }
+
+/* ---------- Report form and transparency ---------- */
+
+.sc-report, .sc-transparency { max-width: 44rem; }
+.sc-form { display: grid; gap: 1.1rem; }
+.sc-field { display: grid; gap: .3rem; }
+.sc-field label { font-weight: 600; color: var(--tl-ink); }
+.sc-field input[type='text'],
+.sc-field input[type='email'],
+.sc-field select,
+.sc-field textarea {
+  width: 100%; padding: .55rem .7rem; font: inherit; color: var(--tl-ink);
+  background: var(--tl-surface); border: 1px solid var(--tl-line); border-radius: 0;
+}
+.sc-field [aria-invalid='true'] { border-color: #b3261e; }
+.sc-field textarea { resize: vertical; }
+.sc-check { grid-template-columns: auto 1fr; align-items: start; column-gap: .6rem; }
+.sc-check .sc-hint, .sc-check .sc-field-error { grid-column: 2; }
+.sc-check label { font-weight: 400; }
+.sc-hint { margin: 0; color: var(--tl-muted); font-size: .9rem; }
+.sc-field-error { margin: 0; color: #b3261e; font-size: .95rem; }
+.sc .sc-form button:disabled { opacity: .6; cursor: progress; }
+.sc-form-done { padding: 1.25rem 1.5rem; }
+.sc-stats { display: grid; gap: .75rem; grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr)); margin: 1rem 0; }
+.sc-stat { padding: .75rem 1rem; margin: 0; }
+.sc-stats dt { color: var(--tl-muted); font-size: .9rem; }
+.sc-stats dd { margin: 0; font-size: 1.8rem; font-weight: 600; color: var(--tl-ink); }
+.sc-count-list { margin: 0 0 1rem; padding-left: 1.2rem; }
