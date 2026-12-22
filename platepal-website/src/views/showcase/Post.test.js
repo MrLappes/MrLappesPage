@@ -152,6 +152,22 @@ describe('Post page', () => {
     expect(t(w, 'comments').exists()).toBe(true)
   })
 
+  it('more posts leaves out the current post and shows at most three', async () => {
+    const others = ['aaaaaaaaaaa1', 'aaaaaaaaaaa2', 'aaaaaaaaaaa3', 'aaaaaaaaaaa4'].map((id) => post({ id }))
+    stubFetch({ '/showcase/posts/abcdefghijkl': post(), '/showcase/posts': { posts: [post(), ...others], next_cursor: null } })
+    const w = await open('/recipes/p/abcdefghijkl')
+    const ids = t(w, 'more').findAll('h3 a').map((a) => a.attributes('href'))
+    expect(ids).toHaveLength(3)
+    expect(ids).not.toContain('/recipes/p/abcdefghijkl')
+  })
+
+  it('an empty feed shows no more-posts section', async () => {
+    stubFetch({ '/showcase/posts/abcdefghijkl': post(), '/showcase/posts': { posts: [], next_cursor: null } })
+    const w = await open('/recipes/p/abcdefghijkl')
+    expect(t(w, 'more').exists()).toBe(false)
+    expect(w.find('h1').text()).toBe('Lentil dal')
+  })
+
   it('a removed post shows the gone page, an unknown one the not-found page', async () => {
     stubFetch({ '/showcase/posts/abcdefghijkl': 410 })
     let w = await open('/recipes/p/abcdefghijkl')
@@ -199,7 +215,8 @@ describe('Author page', () => {
     expect(t(w, 'badge').text()).toBe('PlatePal Tracker')
     expect(t(w, 'count').text()).toBe('2 recipes')
     expect(t(w, 'grid').findAll('[data-test=post-card]')).toHaveLength(2)
-    expect(w.find('.sc-tester').exists()).toBe(true)
+    expect(w.find('.sc-tester-card').exists()).toBe(true)
+    expect(w.find('.sc-tester').exists()).toBe(false)
     expect(w.find('time[datetime]').exists()).toBe(true) // dates live on the cards only
     expect(t(w, 'author-head').find('time').exists()).toBe(false)
   })
@@ -216,11 +233,33 @@ describe('Author page', () => {
     expect(t(w, 'notfound').exists()).toBe(true)
   })
 
-  it('a suspended author renders as the response says', async () => {
+  it('a suspended author renders as the response says, with a singular count', async () => {
     stubFetch({ '/showcase/authors/mia_k': author({ count: 1, posts: [post()] }) })
     const w = await open('/recipes/u/mia_k')
-    expect(t(w, 'count').text()).toBe('1 recipes')
+    expect(t(w, 'count').text()).toBe('1 recipe')
   })
+
+  it('a second page is appended, and a different author starts from the first page again', async () => {
+    const second = post({ id: 'qqqqqqqqqqqq', title: 'Second page' })
+    stubFetch({ 'cursor=c1': { ...author(), posts: [second], next_cursor: null }, '/showcase/authors/mia_k': author({ next_cursor: 'c1' }), '/showcase/authors/bob': author({ author: { public_id: 'bob', name: 'Bob', avatar: null, kind: 'platepal' }, count: 1, posts: [post({ id: 'bbbbbbbbbbbb' })] }) })
+    const w = await open('/recipes/u/mia_k')
+    await t(w, 'load-more').trigger('click')
+    await flushPromises()
+    expect(t(w, 'grid').findAll('[data-test=post-card]')).toHaveLength(3)
+    expect(t(w, 'load-more').exists()).toBe(false)
+    await w.vm.$router.push('/recipes/u/bob')
+    await flushPromises()
+    expect(w.find('h1').text()).toBe('Bob')
+    expect(t(w, 'grid').findAll('[data-test=post-card]')).toHaveLength(1)
+  })
+})
+
+describe('author count plurals', () => {
+  const count = (locale, n) => makeI18n(locale).global.t('showcase.author.count', { n }, n)
+  it.each([[0, 'No recipes'], [1, '1 recipe'], [2, '2 recipes']])('en %i', (n, text) => expect(count('en', n)).toBe(text))
+  it.each([[1, '1 recept'], [3, '3 recepty'], [5, '5 receptů']])('cs %i', (n, text) => expect(count('cs', n)).toBe(text))
+  it.each([[1, 'レシピ 1 件'], [4, 'レシピ 4 件']])('jp %i', (n, text) => expect(count('jp', n)).toBe(text))
+  it.each([[1, '1 Rezept'], [2, '2 Rezepte']])('de %i', (n, text) => expect(count('de', n)).toBe(text))
 })
 
 describe('GoLanding', () => {

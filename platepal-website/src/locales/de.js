@@ -83,7 +83,7 @@ export default {
         },
         "author": {
             "metaTitle": "Autor - PlatePal",
-            "count": "{n} Rezepte"
+            "count": "Keine Rezepte | {n} Rezept | {n} Rezepte"
         },
         "actions": {
             "track": "In PlatePal Tracker tracken",

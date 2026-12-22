@@ -1,5 +1,6 @@
 import { createApp } from 'vue'
 import { createI18n } from 'vue-i18n'
+import { pluralRules } from './locales/pluralRules.js'
 import App from './App.vue'
 import router from './router'
 import { installDocumentMeta } from './router/seo.js'
@@ -25,6 +26,7 @@ const i18n = createI18n({
   globalInjection: true,
   locale: defaultLocale,
   fallbackLocale: 'en',
+  pluralRules,
   messages: {
     en,
     de,

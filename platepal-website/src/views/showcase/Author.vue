@@ -1,5 +1,5 @@
 <script setup>
-import { computed, ref } from 'vue'
+import { computed, ref, watch } from 'vue'
 import { useRoute } from 'vue-router'
 import { useI18n } from 'vue-i18n'
 import { getAuthor } from '../../showcase/api.js'
@@ -20,6 +20,12 @@ const { data: page, state, reload } = useLoad(publicId, () => getAuthor(publicId
 const extra = ref([])
 const cursor = ref(undefined) // undefined until a further page was read
 const moreFailed = ref(false)
+// A different author starts from the first page again.
+watch(publicId, () => {
+  extra.value = []
+  cursor.value = undefined
+  moreFailed.value = false
+})
 const posts = computed(() => [...(page.value?.posts || []), ...extra.value])
 const next = computed(() => (cursor.value === undefined ? page.value?.next_cursor ?? null : cursor.value))
 
@@ -43,11 +49,11 @@ async function loadMore() {
         <div>
           <h1>{{ page.author.name }}</h1>
           <span class="sc-badge sc-mono" data-test="badge">{{ t(page.author.kind === 'platepal' ? 'showcase.tester.appPlatePal' : 'showcase.tester.appTracker') }}</span>
-          <p class="sc-mono" data-test="count">{{ t('showcase.author.count', { n: page.count }) }}</p>
+          <p class="sc-mono" data-test="count">{{ t('showcase.author.count', { n: page.count }, page.count) }}</p>
         </div>
       </header>
 
-      <TesterCallout variant="band" />
+      <TesterCallout variant="card" />
 
       <div class="sc-grid" data-test="grid">
         <PostCard v-for="post in posts" :key="post.id" :post="post" />

@@ -84,7 +84,7 @@ export default {
         },
         "author": {
             "metaTitle": "Autor - PlatePal",
-            "count": "Recepty: {n}"
+            "count": "{n} recept | {n} recepty | {n} receptů"
         },
         "actions": {
             "track": "Zaznamenat v PlatePal Tracker",
