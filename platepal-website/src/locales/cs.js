@@ -1,128 +1,300 @@
 export default {
-    "wiki": {
+    // Machine-drafted, marked for review by a native speaker (spec 5.21).
+    "showcase": {
         "nav": "Recepty",
-        "recipes": {
-            "title": "Wiki receptů",
-            "subtitle": "Procházejte recepty s automatickými nutričními hodnotami",
-            "searchPlaceholder": "Hledat recepty…",
-            "empty": "Zatím žádné recepty. Zkuste to brzy znovu!"
+        "feed": {
+            "metaTitle": "Recepty - PlatePal",
+            "metaDescription": "Jídla sdílená komunitou PlatePal s výživovými hodnotami na porci.",
+            "title": "Recepty",
+            "lead": "Jídla, která lidé opravdu uvařili a zapsali, jako ručně schválené příspěvky.",
+            "loadMore": "Načíst další",
+            "loading": "Načítání receptů",
+            "error": "Recepty se nepodařilo načíst.",
+            "retry": "Zkusit znovu",
+            "empty": "Zatím žádné recepty."
         },
-        "ingredients": {
-            "title": "Suroviny",
-            "subtitle": "Nutriční hodnoty každé suroviny",
-            "searchPlaceholder": "Hledat suroviny…",
-            "empty": "Zatím žádné suroviny."
+        "filter": {
+            "platform": "Filtrovat podle aplikace",
+            "language": "Filtrovat podle jazyka",
+            "all": "Vše",
+            "tracker": "PlatePal Tracker",
+            "platepal": "PlatePal",
+            "de": "Deutsch",
+            "en": "English",
+            "es": "Español"
         },
-        "recipe": {
-            "back": "Zpět na recepty",
-            "notFound": "Recept nenalezen.",
-            "servings": "{count} porcí",
-            "perServing": "porce",
+        "card": {
+            "by": "od {name}",
+            "perServing": "{kcal} kcal na porci",
+            "noValues": "Výživové hodnoty nesdíleny",
+            "tracked": "Zaznamenáno {n}× //",
+            "imageAlt": "Fotka: {title}"
+        },
+        "empty": {
+            "platepal": "Přijde s dalším vydáním PlatePal"
+        },
+        "tester": {
+            "title": "Pomoz nám se startem: staň se testerem",
+            "text": "PlatePal Tracker a PlatePal zatím nejsou na Google Play veřejně dostupné. Každá aplikace potřebuje 12 testerů na 14 dní. Je to zdarma a na Androidu to zabere pár krátkých kroků.",
+            "note": "Pouze Android. Test můžeš kdykoli opustit.",
+            "steps": {
+                "group": {
+                    "title": "Přidej se do skupiny testerů",
+                    "hint": "Použij účet Google ze svého telefonu."
+                },
+                "optIn": {
+                    "title": "Staň se testerem",
+                    "hint": "Otevři odkaz se stejným účtem Google a potvrď."
+                },
+                "install": {
+                    "title": "Nainstaluj aplikaci z Google Play",
+                    "hint": "Stránka v obchodě funguje, jakmile jsi tester."
+                }
+            },
+            "appTracker": "PlatePal Tracker",
+            "appPlatePal": "PlatePal"
+        },
+        "soon": {
+            "title": "Recepty se brzy otevřou",
+            "text": "Komunitní recepty ještě nejsou otevřené. Zkus to prosím za chvíli znovu.",
+            "home": "Zpět na úvodní stránku",
+            "admin": "Admin",
+            "signInAgain": "Přihlásit se znovu"
+        },
+        "state": {
+            "loading": "Načítání",
+            "goneTitle": "Tento recept byl odstraněn",
+            "goneText": "Už není veřejný.",
+            "backToFeed": "Zpět na všechny recepty",
+            "errorTitle": "Stránku se nepodařilo načíst",
+            "errorText": "Server neodpověděl podle očekávání. Zkontroluj připojení a zkus to za chvíli znovu."
+        },
+        "post": {
+            "metaTitle": "Recept - PlatePal",
             "ingredients": "Suroviny",
-            "instructions": "Postup",
-            "export": {
-                "button": "Exportovat do PlatePal Tracker",
-                "hint": "P\u0159idat tento recept jako pokrm do aplikace PlatePal Tracker.",
-                "perServing": "Na porci",
-                "wholeRecipe": "Cel\u00fd recept",
-                "copy": "Kop\u00edrovat JSON",
-                "download": "St\u00e1hnout soubor",
-                "copied": "Zkop\u00edrov\u00e1no do schr\u00e1nky",
-                "downloaded": "Soubor sta\u017een",
-                "failed": "Export se nezda\u0159il",
-                "usage": "V aplikaci Tracker: vlo\u017ete JSON v Nastaven\u00ed \u2192 Import dat \u2192 Import z JSON, nebo otev\u0159ete sta\u017een\u00fd soubor pomoc\u00ed Vybrat soubor."
+            "servings": "{n} porcí",
+            "nutrition": "Výživové hodnoty na porci",
+            "nutrients": {
+                "calories": "Energie",
+                "protein": "Bílkoviny",
+                "carbs": "Sacharidy",
+                "fat": "Tuky",
+                "fiber": "Vláknina",
+                "sugar": "Cukry",
+                "sodium": "Sodík"
+            },
+            "valuesNote": "Výživové hodnoty uvedl autor a nebyly ověřeny.",
+            "report": "Nahlásit příspěvek",
+            "share": "Sdílet",
+            "copied": "Odkaz zkopírován",
+            "more": "Další recepty"
+        },
+        "author": {
+            "metaTitle": "Autor - PlatePal",
+            "count": "{n} recept | {n} recepty | {n} receptů"
+        },
+        "actions": {
+            "track": "Zaznamenat v PlatePal Tracker",
+            "eat": "Jíst společně v PlatePal",
+            "scan": "Naskenuj kód telefonem a otevři recept v aplikaci.",
+            "qrLabel": "QR kód, který otevře tento recept v aplikaci",
+            "getApp": "Ještě nemáš aplikaci? Stáhni ji zde:",
+            "getTracker": "Získat PlatePal Tracker",
+            "getPlatePal": "Získat PlatePal",
+            "openWeb": "Otevřít PlatePal v prohlížeči",
+            "close": "Zavřít"
+        },
+        "go": {
+            "metaTitle": "Otevřít v aplikaci - PlatePal",
+            "lead": "Otevři tento recept v aplikaci {app}.",
+            "open": "Otevřít v aplikaci",
+            "getApp": "Získat {app}",
+            "noApp": "Ještě nemáš {app}?",
+            "view": "Zobrazit recept na webu"
+        },
+        "report": {
+            "metaTitle": "Nahlásit příspěvek - PlatePal",
+            "title": "Nahlásit příspěvek",
+            "lead": "Tímto formulářem nám oznámíš recept, který porušuje pravidla komunity nebo zákon. Každé oznámení čte člověk.",
+            "post": "Odkaz nebo ID příspěvku",
+            "postHint": "12 znaků na konci adresy příspěvku, nebo vlož celý odkaz.",
+            "category": "Důvod",
+            "categoryChoose": "Vyber důvod",
+            "legalReason": "Proč je to nezákonné?",
+            "legalReasonHint": "Uveď zákon nebo stručně vysvětli, nejvýše 500 znaků.",
+            "explanation": "Vysvětlení",
+            "explanationHint": "Napiš, co je špatně a kde, nejvýše 2000 znaků.",
+            "csam": "Zobrazuje sexuální zneužívání dětí",
+            "csamHint": "Jméno a e-mail jsou pak nepovinné. Pokud můžeš, uveď je, abychom ti mohli odpovědět.",
+            "name": "Tvé jméno",
+            "email": "Tvůj e-mail",
+            "emailHint": "Sem ti napíšeme rozhodnutí a jak se můžeš odvolat. Jméno a e-mail smažeme po 6 měsících.",
+            "privacyNote": "Tvé jméno a e-mail používáme jen ke zpracování tohoto oznámení. Více v zásadách ochrany osobních údajů:",
+            "privacyLink": "Zásady ochrany osobních údajů",
+            "goodFaith": "V dobré víře se domnívám, že údaje v tomto oznámení jsou přesné a úplné.",
+            "submit": "Odeslat oznámení",
+            "sending": "Odesílání ...",
+            "errors": {
+                "post": "Zadej 12místné ID nebo odkaz veřejného příspěvku.",
+                "category": "Vyber důvod.",
+                "explanation": "Vysvětli, co je špatně (1 až 2000 znaků).",
+                "legal": "Uveď, proč je to nezákonné (1 až 500 znaků).",
+                "name": "Zadej své jméno (nejvýše 100 znaků).",
+                "email": "Zadej platný e-mail.",
+                "goodFaith": "Potvrď prosím prohlášení."
+            },
+            "receivedTitle": "Tvé oznámení jsme přijali",
+            "received": "Tvé oznámení má číslo #{id}. Rozhodneme o něm a rozhodnutí ti vysvětlíme e-mailem, včetně možností odvolání.",
+            "receivedNoEmail": "Tvé oznámení má číslo #{id}. Neuvedl(a) jsi e-mail, takže ti nemůžeme odpovědět.",
+            "rateLimit": "Z tohoto připojení nebo adresy dnes přišlo příliš mnoho oznámení. Zkus to prosím zítra.",
+            "badInput": "Server oznámení nepřijal. Zkontroluj prosím své údaje a zkus to znovu.",
+            "notFound": "Veřejný příspěvek s tímto ID jsme nenašli. Možná už byl odstraněn.",
+            "sendError": "Oznámení se nepodařilo odeslat. Zkus to prosím později nebo napiš na {mail}.",
+            "rulesLink": "Pravidla komunity",
+            "transparencyLink": "Zpráva o transparentnosti",
+            "reasons": {
+                "prank_or_nonsense": "Žert nebo nesmysl",
+                "not_food": "Není to jídlo",
+                "spam_or_ads": "Spam nebo reklama",
+                "people_in_photo": "Lidé na fotografii",
+                "not_own_photo": "Není to vlastní fotografie",
+                "misleading_nutrition": "Zavádějící nutriční hodnoty",
+                "dangerous_advice": "Nebezpečná rada",
+                "hate_or_harassment": "Nenávist nebo obtěžování",
+                "sexual_content": "Sexuální obsah",
+                "illegal_content": "Nezákonný obsah",
+                "personal_data": "Osobní údaje",
+                "duplicate": "Duplicita",
+                "other": "Něco jiného"
             }
         },
-        "ingredient": {
-            "back": "Zpět na suroviny",
-            "notFound": "Surovina nenalezena.",
-            "per100g": "Hodnoty na 100 g",
-            "about": "Popis",
-            "usedIn": "Použito v"
+        "transparency": {
+            "metaTitle": "Transparentnost - PlatePal",
+            "metaDescription": "Kolik příspěvků, oznámení a rozhodnutí měla výloha PlatePal tento měsíc.",
+            "title": "Transparentnost",
+            "lead": "Následující čísla platí pro aktuální měsíc. Neobsahují osobní údaje.",
+            "period": "Měsíc",
+            "published": "Zveřejněné příspěvky",
+            "decisionsTitle": "Zamítnuté nebo odstraněné příspěvky podle důvodu",
+            "decisionsNone": "Tento měsíc žádné.",
+            "ownInitiative": "Rozhodnutí z vlastního podnětu",
+            "noticesTitle": "Přijatá oznámení podle důvodu",
+            "noticesNone": "Tento měsíc žádná.",
+            "median": "Medián doby do rozhodnutí o oznámení: {n} hodin",
+            "medianNone": "Medián doby do rozhodnutí o oznámení: zatím žádné rozhodnuté oznámení",
+            "complaintsTitle": "Stížnosti proti rozhodnutím",
+            "complaints": {
+                "open": "Otevřené",
+                "upheld": "Rozhodnutí potvrzeno",
+                "reversed": "Rozhodnutí zrušeno"
+            },
+            "automatedTitle": "Automatická předběžná kontrola",
+            "automatedText": "Model zkontroluje každý příspěvek a pouze navrhuje. Každé rozhodnutí udělá člověk.",
+            "automated": {
+                "screened": "Zkontrolované příspěvky",
+                "heldThenApproved": "Zadrženo, poté schváleno člověkem",
+                "clearThenRejected": "Shledáno v pořádku, poté zamítnuto člověkem"
+            },
+            "recipients": "Průměrný měsíční počet návštěvníků výlohy",
+            "empty": "Tento měsíc zatím nebyla žádná rozhodnutí ani oznámení.",
+            "rulesLink": "Pravidla komunity",
+            "reportLink": "Nahlásit příspěvek"
         },
-        "nutrition": "Nutriční hodnoty",
-        "perServing": "Na porci",
-        "total": "Celkem",
-        "perServingHint": "Automaticky vypočítáno ze surovin pro {count} porcí.",
-        "nutrients": {
-            "kcal": "Kalorie",
-            "protein": "Bílkoviny",
-            "carbs": "Sacharidy",
-            "fat": "Tuky",
-            "fiber": "Vláknina",
-            "sugar": "Cukry",
-            "salt": "Sůl"
-        },
-        "imageUpload": {
-            "hint": "Není vybrán žádný obrázek",
-            "choose": "Nahrát obrázek",
-            "remove": "Odebrat",
-            "invalid": "Vyberte prosím obrázkový soubor.",
-            "tooLarge": "Obrázek je příliš velký (max. 8 MB).",
-            "failed": "Nahrání se nezdařilo."
-        },
-        "picker": {
-            "select": "Vyberte surovinu…",
-            "add": "Přidat",
-            "empty": "Žádné suroviny k dispozici. Nejprve nějakou vytvořte."
-        },
-        "editor": {
-            "linkPrompt": "Zadejte URL"
+        "rules": {
+            "metaTitle": "Pravidla komunity - PlatePal",
+            "fallbackNote": "Pravidla komunity existují jen v němčině a angličtině. Čteš anglický text; právně rozhodující je německý text."
         },
         "admin": {
+            "metaTitle": "Moderace",
+            "title": "Moderace",
+            "viewFeed": "Zobrazit feed",
+            "logout": "Odhlásit",
+            "loading": "Načítání…",
+            "loadError": "Nepodařilo se načíst.",
+            "retry": "Zkusit znovu",
+            "empty": "Nic tu nečeká.",
             "login": {
-                "title": "Přístup administrátora",
-                "username": "Uživatelské jméno",
+                "title": "Přihlášení do moderace",
+                "email": "E-mail",
                 "password": "Heslo",
-                "submit": "Přihlásit se",
-                "invalid": "Neplatné přihlašovací údaje.",
-                "passwordMismatch": "Hesla se neshodují.",
-                "changeHint": "Z bezpečnostních důvodů si prosím zvolte nové heslo.",
-                "newPassword": "Nové heslo",
-                "confirmPassword": "Potvrďte heslo",
-                "setPassword": "Nastavit heslo",
-                "totpSetupHint": "Naskenujte tento QR kód aplikací autentikátoru a poté zadejte 6místný kód.",
-                "enterCode": "Ověřovací kód",
-                "enableTotp": "Zapnout dvoufázové ověření",
-                "totpHint": "Zadejte kód z aplikace autentikátoru.",
-                "verify": "Ověřit",
-                "recoveryHint": "Ztratili jste zařízení? Zadejte místo toho záložní kód.",
-                "invalidCode": "Neplatný kód.",
-                "recoveryTitle": "Uložte si záložní kódy",
-                "recoveryWarning": "Uschovejte je na bezpečném místě. Každý kód funguje jen jednou a zobrazí se pouze nyní.",
-                "download": "Stáhnout",
-                "copy": "Kopírovat",
-                "savedContinue": "Uložil jsem je — pokračovat"
+                "code": "Kód z autentizační aplikace nebo záložní kód",
+                "codeHint": "Šest číslic nebo jeden z jednorázových záložních kódů.",
+                "submit": "Přihlásit",
+                "submitting": "Přihlašování…",
+                "failed": "Přihlášení se nezdařilo.",
+                "rate": "Příliš mnoho pokusů. Zkus to později.",
+                "network": "Server není dostupný. Zkus to znovu."
             },
-            "dashboard": {
-                "title": "Správa wiki",
-                "welcome": "Přihlášen jako {name}",
-                "recovery": "Záložní kódy",
-                "logout": "Odhlásit se",
-                "new": "Nový",
-                "draft": "Koncept",
-                "confirmDelete": "Smazat tuto položku? Tuto akci nelze vrátit.",
-                "confirmRegenerate": "Vygenerovat nové záložní kódy? Vaše staré kódy přestanou fungovat."
+            "lanes": {
+                "review": "Ke kontrole",
+                "held": "Zadrženo",
+                "unscreened": "Bez předkontroly",
+                "published": "Zveřejněno"
             },
-            "editor": {
-                "newRecipe": "Nový recept",
-                "editRecipe": "Upravit recept",
-                "newIngredient": "Nová surovina",
-                "editIngredient": "Upravit surovinu",
-                "image": "Obrázek",
-                "nutritionPer100": "Nutriční hodnoty na 100 g",
-                "name": "Název",
-                "title": "Název",
-                "summary": "Krátký souhrn",
-                "description": "Popis",
-                "descriptionPlaceholder": "Napište popis ve stylu wiki…",
-                "instructionsPlaceholder": "Napište postup přípravy…",
-                "servings": "Porce",
-                "published": "Publikováno (viditelné pro všechny)",
+            "tabs": {
+                "notices": "Oznámení",
+                "log": "Záznam"
+            },
+            "errors": {
+                "stale": "Příspěvek se změnil po otevření, nic nebylo rozhodnuto. Seznam byl znovu načten.",
+                "decided": "O tomto příspěvku už bylo rozhodnuto. Seznam byl znovu načten.",
+                "generic": "Rozhodnutí se nepodařilo odeslat. Seznam byl znovu načten."
+            },
+            "undo": {
+                "text": "{action}: „{title}“ se odešle za {seconds} s.",
+                "undo": "Zpět",
+                "sending": "Odesílání…"
+            },
+            "post": {
+                "photoLoading": "Načítání fotky…",
+                "photoError": "Fotku se nepodařilo načíst.",
+                "photoNone": "Bez fotky.",
+                "servings": "Porce: {n}",
+                "authorCounts": "schváleno {approved}, zamítnuto {rejected}",
+                "scan": "Předkontrola: {label}",
+                "scanLabels": {
+                    "clear": "bez nálezu",
+                    "flagged": "označeno",
+                    "held": "zadrženo",
+                    "queued": "čeká",
+                    "unavailable": "nedostupná"
+                },
+                "ingredients": "Ingredience ({n})",
+                "per100": "{kcal} kcal na 100",
+                "energy": "uvedeno {kcal} kcal",
+                "energyCheck": "kontrola 4B+4S+9T = {kcal} kcal",
+                "noNutrition": "Bez nutričních hodnot.",
+                "locked": "Prohlédni si fotku a projdi ingredience, aby se rozhodnutí odemklo.",
+                "approve": "Schválit",
+                "reject": "Zamítnout",
+                "remove": "Odebrat",
+                "restore": "Obnovit",
+                "reason": "Důvod",
+                "reasonChoose": "Vyber důvod",
+                "scope": "Rozsah",
+                "scopeShowcase": "Jen showcase",
+                "scopeEverywhere": "Všude",
+                "facts": "Informace pro autora",
+                "factsHint": "Nepovinné.",
+                "factsRequired": "Povinné u „Něco jiného“.",
+                "send": "Odeslat rozhodnutí",
                 "cancel": "Zrušit",
-                "save": "Uložit",
-                "missingNames": "Zadejte prosím název pro: {locales}",
-                "missingTitles": "Zadejte prosím název pro: {locales}"
+                "history": "Průběh"
+            },
+            "notices": {
+                "empty": "Žádná otevřená oznámení.",
+                "csam": "Nahlášeno CSAM",
+                "legalReason": "Právní důvod",
+                "reporter": "Oznamovatel",
+                "snapshot": "Co oznamovatel viděl",
+                "dismiss": "Zamítnout oznámení",
+                "action": "Odebrat příspěvek"
+            },
+            "log": {
+                "empty": "Zatím žádné události.",
+                "open": "Otevřít",
+                "close": "Zavřít",
+                "more": "Starší události"
             }
         }
     },
@@ -276,11 +448,15 @@ export default {
             },
             "storage": {
                 "title": "Cookies a místní úložiště",
-                "content": "Tento web nepoužívá žádné analytické ani sledovací služby a návštěvníkům nenastavuje žádné cookies. Písma a ikony se načítají z našeho vlastního serveru. Vaše nastavení (jazyk, tmavý režim, efekty částic) se ukládají pouze ve vašem prohlížeči (local storage) a nejsou nám odesílána. Technicky nezbytné cookie nastavuje pouze přihlášení administrátora do receptové wiki."
+                "content": "Tento web nepoužívá žádné analytické ani sledovací služby a návštěvníkům nenastavuje žádné cookies. Písma a ikony se načítají z našeho vlastního serveru. Vaše nastavení (jazyk, tmavý režim, efekty částic) se ukládají pouze ve vašem prohlížeči (local storage) a nejsou nám odesílána."
             },
             "email": {
                 "title": "Kontakt e-mailem",
                 "content": "Pokud nám napíšete, zpracováváme vaši zprávu a e-mailovou adresu, abychom mohli odpovědět na váš dotaz (čl. 6 odst. 1 písm. b, resp. f GDPR). Poté je smažeme, pokud nám zákon neukládá jejich uchování."
+            },
+            "showcase": {
+                "title": "Stránky receptů a formulář pro oznámení",
+                "content": "Stránky receptů načítají veřejná data receptů z tracker.plate-pal.de a formulář pro oznámení odesílá to, co do něj napíšete, na stejný server; podrobnosti jsou na plate-pal.de/tracker/privacy."
             }
         },
         "rights": {

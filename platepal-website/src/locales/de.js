@@ -1,128 +1,299 @@
 export default {
-    "wiki": {
+    "showcase": {
         "nav": "Rezepte",
-        "recipes": {
-            "title": "Rezept-Wiki",
-            "subtitle": "Rezepte mit automatischen Nährwertangaben durchstöbern",
-            "searchPlaceholder": "Rezepte suchen…",
-            "empty": "Noch keine Rezepte. Schau bald wieder vorbei!"
+        "feed": {
+            "metaTitle": "Rezepte - PlatePal",
+            "metaDescription": "Mahlzeiten aus der PlatePal-Community, mit Nährwerten pro Portion.",
+            "title": "Rezepte",
+            "lead": "Gerichte, die wirklich gekocht und eingetragen wurden, als von Hand freigegebene Beiträge.",
+            "loadMore": "Mehr laden",
+            "loading": "Rezepte werden geladen",
+            "error": "Die Rezepte konnten nicht geladen werden.",
+            "retry": "Erneut versuchen",
+            "empty": "Noch keine Rezepte."
         },
-        "ingredients": {
-            "title": "Zutaten",
-            "subtitle": "Nährwerte für jede Zutat",
-            "searchPlaceholder": "Zutaten suchen…",
-            "empty": "Noch keine Zutaten."
+        "filter": {
+            "platform": "Nach App filtern",
+            "language": "Nach Sprache filtern",
+            "all": "Alle",
+            "tracker": "PlatePal Tracker",
+            "platepal": "PlatePal",
+            "de": "Deutsch",
+            "en": "English",
+            "es": "Español"
         },
-        "recipe": {
-            "back": "Zurück zu den Rezepten",
-            "notFound": "Rezept nicht gefunden.",
-            "servings": "{count} Portionen",
-            "perServing": "Portion",
+        "card": {
+            "by": "von {name}",
+            "perServing": "{kcal} kcal pro Portion",
+            "noValues": "Keine Nährwerte geteilt",
+            "tracked": "{n}-mal getrackt //",
+            "imageAlt": "Foto von {title}"
+        },
+        "empty": {
+            "platepal": "Kommt mit dem nächsten PlatePal-Release"
+        },
+        "tester": {
+            "title": "Hilf uns beim Start: werde Tester",
+            "text": "PlatePal Tracker und PlatePal sind noch nicht öffentlich bei Google Play. Jede App braucht 12 Tester für 14 Tage. Es ist kostenlos und auf Android in wenigen kurzen Schritten erledigt.",
+            "note": "Nur Android. Du kannst den Test jederzeit verlassen.",
+            "steps": {
+                "group": {
+                    "title": "Tritt der Testergruppe bei",
+                    "hint": "Nimm das Google-Konto deines Handys."
+                },
+                "optIn": {
+                    "title": "Werde Tester",
+                    "hint": "Öffne den Link mit demselben Google-Konto und bestätige."
+                },
+                "install": {
+                    "title": "Installiere die App aus Google Play",
+                    "hint": "Die Store-Seite funktioniert, sobald du Tester bist."
+                }
+            },
+            "appTracker": "PlatePal Tracker",
+            "appPlatePal": "PlatePal"
+        },
+        "soon": {
+            "title": "Rezepte starten bald",
+            "text": "Die Community-Rezepte sind noch nicht geöffnet. Schau bald wieder vorbei.",
+            "home": "Zurück zur Startseite",
+            "admin": "Admin",
+            "signInAgain": "Erneut anmelden"
+        },
+        "state": {
+            "loading": "Lädt",
+            "goneTitle": "Dieses Rezept wurde entfernt",
+            "goneText": "Es ist nicht mehr öffentlich.",
+            "backToFeed": "Zurück zu allen Rezepten",
+            "errorTitle": "Seite konnte nicht geladen werden",
+            "errorText": "Der Server hat nicht wie erwartet geantwortet. Prüfe deine Verbindung und versuche es gleich noch einmal."
+        },
+        "post": {
+            "metaTitle": "Rezept - PlatePal",
             "ingredients": "Zutaten",
-            "instructions": "Zubereitung",
-            "export": {
-                "button": "Zu PlatePal Tracker exportieren",
-                "hint": "Dieses Rezept als Gericht in die PlatePal Tracker App \u00fcbernehmen.",
-                "perServing": "Pro Portion",
-                "wholeRecipe": "Ganzes Rezept",
-                "copy": "JSON kopieren",
-                "download": "Datei herunterladen",
-                "copied": "In Zwischenablage kopiert",
-                "downloaded": "Datei heruntergeladen",
-                "failed": "Export fehlgeschlagen",
-                "usage": "In der Tracker App: JSON unter Einstellungen \u2192 Daten importieren \u2192 Aus JSON importieren einf\u00fcgen oder die heruntergeladene Datei mit Datei ausw\u00e4hlen \u00f6ffnen."
+            "servings": "{n} Portionen",
+            "nutrition": "Nährwerte pro Portion",
+            "nutrients": {
+                "calories": "Energie",
+                "protein": "Eiweiß",
+                "carbs": "Kohlenhydrate",
+                "fat": "Fett",
+                "fiber": "Ballaststoffe",
+                "sugar": "Zucker",
+                "sodium": "Natrium"
+            },
+            "valuesNote": "Die Nährwerte stammen von der Autorin oder dem Autor und wurden nicht geprüft.",
+            "report": "Beitrag melden",
+            "share": "Teilen",
+            "copied": "Link kopiert",
+            "more": "Weitere Rezepte"
+        },
+        "author": {
+            "metaTitle": "Autor - PlatePal",
+            "count": "Keine Rezepte | {n} Rezept | {n} Rezepte"
+        },
+        "actions": {
+            "track": "In PlatePal Tracker tracken",
+            "eat": "In PlatePal zusammen essen",
+            "scan": "Scanne den Code mit deinem Handy, um das Rezept in der App zu öffnen.",
+            "qrLabel": "QR-Code, der dieses Rezept in der App öffnet",
+            "getApp": "Noch keine App? Hier bekommst du sie:",
+            "getTracker": "PlatePal Tracker holen",
+            "getPlatePal": "PlatePal holen",
+            "openWeb": "PlatePal im Browser öffnen",
+            "close": "Schließen"
+        },
+        "go": {
+            "metaTitle": "In der App öffnen - PlatePal",
+            "lead": "Öffne dieses Rezept in {app}.",
+            "open": "In der App öffnen",
+            "getApp": "{app} holen",
+            "noApp": "Du hast {app} noch nicht?",
+            "view": "Rezept im Web ansehen"
+        },
+        "report": {
+            "metaTitle": "Beitrag melden - PlatePal",
+            "title": "Beitrag melden",
+            "lead": "Mit diesem Formular meldest du uns ein Rezept, das gegen die Community-Regeln oder gegen das Gesetz verstößt. Jede Meldung liest ein Mensch.",
+            "post": "Link oder ID des Beitrags",
+            "postHint": "Die 12 Zeichen am Ende der Beitragsadresse, oder füge den ganzen Link ein.",
+            "category": "Grund",
+            "categoryChoose": "Grund wählen",
+            "legalReason": "Warum ist das rechtswidrig?",
+            "legalReasonHint": "Nenne das Gesetz oder erkläre kurz, bis zu 500 Zeichen.",
+            "explanation": "Erklärung",
+            "explanationHint": "Schreibe, was nicht stimmt und wo, bis zu 2000 Zeichen.",
+            "csam": "Das zeigt sexuellen Missbrauch von Kindern",
+            "csamHint": "Name und E-Mail sind dann freiwillig. Gib sie nach Möglichkeit an, damit wir antworten können.",
+            "name": "Dein Name",
+            "email": "Deine E-Mail-Adresse",
+            "emailHint": "Hier schreiben wir dir unsere Entscheidung und wie du widersprechen kannst. Name und E-Mail löschen wir nach 6 Monaten.",
+            "privacyNote": "Wir verwenden deinen Namen und deine E-Mail-Adresse nur, um diese Meldung zu bearbeiten. Mehr dazu in der Datenschutzerklärung:",
+            "privacyLink": "Datenschutzerklärung",
+            "goodFaith": "Ich bin in gutem Glauben überzeugt, dass die Angaben in dieser Meldung richtig und vollständig sind.",
+            "submit": "Meldung senden",
+            "sending": "Wird gesendet ...",
+            "errors": {
+                "post": "Gib die 12-stellige ID oder den Link eines öffentlichen Beitrags ein.",
+                "category": "Wähle einen Grund.",
+                "explanation": "Erkläre, was nicht stimmt (1 bis 2000 Zeichen).",
+                "legal": "Sage, warum das rechtswidrig ist (1 bis 500 Zeichen).",
+                "name": "Gib deinen Namen ein (bis zu 100 Zeichen).",
+                "email": "Gib eine gültige E-Mail-Adresse ein.",
+                "goodFaith": "Bitte bestätige die Erklärung."
+            },
+            "receivedTitle": "Deine Meldung ist bei uns eingegangen",
+            "received": "Deine Meldung hat die Nummer #{id}. Wir entscheiden darüber und erklären dir die Entscheidung samt deinen Widerspruchsmöglichkeiten per E-Mail.",
+            "receivedNoEmail": "Deine Meldung hat die Nummer #{id}. Du hast keine E-Mail-Adresse angegeben, wir können dir daher nicht antworten.",
+            "rateLimit": "Von dieser Verbindung oder Adresse sind heute zu viele Meldungen eingegangen. Bitte versuche es morgen wieder.",
+            "badInput": "Der Server hat die Meldung nicht angenommen. Bitte prüfe deine Eingaben und versuche es erneut.",
+            "notFound": "Wir haben keinen öffentlichen Beitrag mit dieser ID gefunden. Vielleicht wurde er schon entfernt.",
+            "sendError": "Die Meldung konnte nicht gesendet werden. Bitte versuche es später erneut oder schreibe an {mail}.",
+            "rulesLink": "Community-Regeln",
+            "transparencyLink": "Transparenzbericht",
+            "reasons": {
+                "prank_or_nonsense": "Scherz oder Unsinn",
+                "not_food": "Kein Essen",
+                "spam_or_ads": "Spam oder Werbung",
+                "people_in_photo": "Personen auf dem Foto",
+                "not_own_photo": "Nicht das eigene Foto",
+                "misleading_nutrition": "Irreführende Nährwerte",
+                "dangerous_advice": "Gefährlicher Rat",
+                "hate_or_harassment": "Hass oder Belästigung",
+                "sexual_content": "Sexuelle Inhalte",
+                "illegal_content": "Rechtswidriger Inhalt",
+                "personal_data": "Personenbezogene Daten",
+                "duplicate": "Duplikat",
+                "other": "Etwas anderes"
             }
         },
-        "ingredient": {
-            "back": "Zurück zu den Zutaten",
-            "notFound": "Zutat nicht gefunden.",
-            "per100g": "Werte pro 100 g",
-            "about": "Beschreibung",
-            "usedIn": "Verwendet in"
+        "transparency": {
+            "metaTitle": "Transparenz - PlatePal",
+            "metaDescription": "Wie viele Beiträge, Meldungen und Entscheidungen das PlatePal-Schaufenster in diesem Monat hatte.",
+            "title": "Transparenz",
+            "lead": "Die folgenden Zahlen gelten für den laufenden Monat. Sie enthalten keine personenbezogenen Daten.",
+            "period": "Monat",
+            "published": "Veröffentlichte Beiträge",
+            "decisionsTitle": "Abgelehnte oder entfernte Beiträge nach Grund",
+            "decisionsNone": "In diesem Monat keine.",
+            "ownInitiative": "Entscheidungen aus eigener Initiative",
+            "noticesTitle": "Eingegangene Meldungen nach Grund",
+            "noticesNone": "In diesem Monat keine.",
+            "median": "Mittlere Zeit bis zur Entscheidung über eine Meldung: {n} Stunden",
+            "medianNone": "Mittlere Zeit bis zur Entscheidung über eine Meldung: noch keine entschiedene Meldung",
+            "complaintsTitle": "Beschwerden gegen Entscheidungen",
+            "complaints": {
+                "open": "Offen",
+                "upheld": "Entscheidung bestätigt",
+                "reversed": "Entscheidung aufgehoben"
+            },
+            "automatedTitle": "Automatische Vorprüfung",
+            "automatedText": "Ein Modell prüft jede Einreichung und macht nur einen Vorschlag. Jede Entscheidung trifft ein Mensch.",
+            "automated": {
+                "screened": "Geprüfte Einreichungen",
+                "heldThenApproved": "Zurückgehalten, dann von einem Menschen freigegeben",
+                "clearThenRejected": "Als unauffällig eingestuft, dann von einem Menschen abgelehnt"
+            },
+            "recipients": "Durchschnittliche monatliche Besucher des Schaufensters",
+            "empty": "In diesem Monat gab es noch keine Entscheidungen oder Meldungen.",
+            "rulesLink": "Community-Regeln",
+            "reportLink": "Beitrag melden"
         },
-        "nutrition": "Nährwerte",
-        "perServing": "Pro Portion",
-        "total": "Gesamt",
-        "perServingHint": "Automatisch aus den Zutaten für {count} Portionen berechnet.",
-        "nutrients": {
-            "kcal": "Kalorien",
-            "protein": "Eiweiß",
-            "carbs": "Kohlenhydrate",
-            "fat": "Fett",
-            "fiber": "Ballaststoffe",
-            "sugar": "Zucker",
-            "salt": "Salz"
-        },
-        "imageUpload": {
-            "hint": "Kein Bild ausgewählt",
-            "choose": "Bild hochladen",
-            "remove": "Entfernen",
-            "invalid": "Bitte wähle eine Bilddatei.",
-            "tooLarge": "Bild ist zu groß (max. 8 MB).",
-            "failed": "Upload fehlgeschlagen."
-        },
-        "picker": {
-            "select": "Zutat auswählen…",
-            "add": "Hinzufügen",
-            "empty": "Keine Zutaten verfügbar. Lege zuerst eine an."
-        },
-        "editor": {
-            "linkPrompt": "URL eingeben"
+        "rules": {
+            "metaTitle": "Community-Regeln - PlatePal",
+            "fallbackNote": "Die Community-Regeln gibt es nur auf Deutsch und Englisch. Maßgeblich ist der deutsche Text."
         },
         "admin": {
+            "metaTitle": "Moderation",
+            "title": "Moderation",
+            "viewFeed": "Feed ansehen",
+            "logout": "Abmelden",
+            "loading": "Lädt …",
+            "loadError": "Konnte nicht geladen werden.",
+            "retry": "Erneut versuchen",
+            "empty": "Hier wartet nichts.",
             "login": {
-                "title": "Admin-Zugang",
-                "username": "Benutzername",
+                "title": "Moderation anmelden",
+                "email": "E-Mail",
                 "password": "Passwort",
+                "code": "Code aus der Authenticator-App oder ein Wiederherstellungscode",
+                "codeHint": "Sechs Ziffern oder einer deiner einmaligen Wiederherstellungscodes.",
                 "submit": "Anmelden",
-                "invalid": "Ungültige Zugangsdaten.",
-                "passwordMismatch": "Passwörter stimmen nicht überein.",
-                "changeHint": "Bitte wähle aus Sicherheitsgründen ein neues Passwort.",
-                "newPassword": "Neues Passwort",
-                "confirmPassword": "Passwort bestätigen",
-                "setPassword": "Passwort festlegen",
-                "totpSetupHint": "Scanne diesen QR-Code mit deiner Authenticator-App und gib dann den 6-stelligen Code ein.",
-                "enterCode": "Authentifizierungscode",
-                "enableTotp": "Zwei-Faktor-Authentifizierung aktivieren",
-                "totpHint": "Gib den Code aus deiner Authenticator-App ein.",
-                "verify": "Bestätigen",
-                "recoveryHint": "Gerät verloren? Gib stattdessen einen Wiederherstellungscode ein.",
-                "invalidCode": "Ungültiger Code.",
-                "recoveryTitle": "Speichere deine Wiederherstellungscodes",
-                "recoveryWarning": "Bewahre diese sicher auf. Jeder Code funktioniert nur einmal und wird nur jetzt angezeigt.",
-                "download": "Herunterladen",
-                "copy": "Kopieren",
-                "savedContinue": "Gespeichert — weiter"
+                "submitting": "Anmeldung läuft …",
+                "failed": "Anmeldung fehlgeschlagen.",
+                "rate": "Zu viele Versuche. Versuche es später erneut.",
+                "network": "Der Server ist nicht erreichbar. Versuche es erneut."
             },
-            "dashboard": {
-                "title": "Wiki-Verwaltung",
-                "welcome": "Angemeldet als {name}",
-                "recovery": "Wiederherstellungscodes",
-                "logout": "Abmelden",
-                "new": "Neu",
-                "draft": "Entwurf",
-                "confirmDelete": "Diesen Eintrag löschen? Das kann nicht rückgängig gemacht werden.",
-                "confirmRegenerate": "Neue Wiederherstellungscodes erzeugen? Deine alten Codes werden ungültig."
+            "lanes": {
+                "review": "Prüfen",
+                "held": "Zurückgehalten",
+                "unscreened": "Nicht vorgeprüft",
+                "published": "Veröffentlicht"
             },
-            "editor": {
-                "newRecipe": "Neues Rezept",
-                "editRecipe": "Rezept bearbeiten",
-                "newIngredient": "Neue Zutat",
-                "editIngredient": "Zutat bearbeiten",
-                "image": "Bild",
-                "nutritionPer100": "Nährwerte pro 100 g",
-                "name": "Name",
-                "title": "Titel",
-                "summary": "Kurzbeschreibung",
-                "description": "Beschreibung",
-                "descriptionPlaceholder": "Schreibe eine Wiki-Beschreibung…",
-                "instructionsPlaceholder": "Schreibe die Zubereitungsschritte…",
-                "servings": "Portionen",
-                "published": "Veröffentlicht (für alle sichtbar)",
+            "tabs": {
+                "notices": "Meldungen",
+                "log": "Protokoll"
+            },
+            "errors": {
+                "stale": "Der Beitrag wurde geändert, nachdem du ihn geöffnet hast. Es wurde nichts entschieden, die Liste wurde neu geladen.",
+                "decided": "Dieser Beitrag wurde bereits entschieden. Die Liste wurde neu geladen.",
+                "generic": "Die Entscheidung konnte nicht gesendet werden. Die Liste wurde neu geladen."
+            },
+            "undo": {
+                "text": "{action}: „{title}“ wird in {seconds} s gesendet.",
+                "undo": "Rückgängig",
+                "sending": "Wird gesendet …"
+            },
+            "post": {
+                "photoLoading": "Foto wird geladen …",
+                "photoError": "Das Foto konnte nicht geladen werden.",
+                "photoNone": "Kein Foto.",
+                "servings": "{n} Portionen",
+                "authorCounts": "{approved} freigegeben, {rejected} abgelehnt",
+                "scan": "Vorprüfung: {label}",
+                "scanLabels": {
+                    "clear": "unauffällig",
+                    "flagged": "markiert",
+                    "held": "zurückgehalten",
+                    "queued": "wartet",
+                    "unavailable": "nicht verfügbar"
+                },
+                "ingredients": "Zutaten ({n})",
+                "per100": "{kcal} kcal pro 100",
+                "energy": "{kcal} kcal angegeben",
+                "energyCheck": "Prüfung 4E+4K+9F = {kcal} kcal",
+                "noNutrition": "Keine Nährwerte.",
+                "locked": "Sieh dir das Foto an und scrolle durch die Zutaten, um die Entscheidung freizuschalten.",
+                "approve": "Freigeben",
+                "reject": "Ablehnen",
+                "remove": "Entfernen",
+                "restore": "Wiederherstellen",
+                "reason": "Grund",
+                "reasonChoose": "Grund wählen",
+                "scope": "Umfang",
+                "scopeShowcase": "Nur Showcase",
+                "scopeEverywhere": "Überall",
+                "facts": "Angaben für die Autorin oder den Autor",
+                "factsHint": "Optional.",
+                "factsRequired": "Pflicht bei „Etwas anderes“.",
+                "send": "Entscheidung senden",
                 "cancel": "Abbrechen",
-                "save": "Speichern",
-                "missingNames": "Bitte gib einen Namen an für: {locales}",
-                "missingTitles": "Bitte gib einen Titel an für: {locales}"
+                "history": "Verlauf"
+            },
+            "notices": {
+                "empty": "Keine offenen Meldungen.",
+                "csam": "CSAM gemeldet",
+                "legalReason": "Rechtsgrund",
+                "reporter": "Meldende Person",
+                "snapshot": "Was die meldende Person gesehen hat",
+                "dismiss": "Verwerfen",
+                "action": "Beitrag entfernen"
+            },
+            "log": {
+                "empty": "Noch keine Ereignisse.",
+                "open": "Öffnen",
+                "close": "Schließen",
+                "more": "Ältere Ereignisse"
             }
         }
     },
@@ -276,11 +447,15 @@ export default {
             },
             "storage": {
                 "title": "Cookies und lokale Speicherung",
-                "content": "Diese Website verwendet keine Analyse- oder Tracking-Dienste und setzt für Besucher keine Cookies. Schriftarten und Icons werden von unserem eigenen Server geladen. Deine Einstellungen (Sprache, Dark Mode, Partikel-Effekte) werden nur lokal in deinem Browser gespeichert (Local Storage) und nicht an uns übertragen. Nur der Admin-Login des Rezept-Wikis setzt ein technisch notwendiges Cookie."
+                "content": "Diese Website verwendet keine Analyse- oder Tracking-Dienste und setzt für Besucher keine Cookies. Schriftarten und Icons werden von unserem eigenen Server geladen. Deine Einstellungen (Sprache, Dark Mode, Partikel-Effekte) werden nur lokal in deinem Browser gespeichert (Local Storage) und nicht an uns übertragen."
             },
             "email": {
                 "title": "Kontakt per E-Mail",
                 "content": "Wenn du uns schreibst, verarbeiten wir deine Nachricht und E-Mail-Adresse, um deine Anfrage zu beantworten (Art. 6 Abs. 1 lit. b bzw. f DSGVO). Danach löschen wir sie, sofern keine Aufbewahrungspflicht besteht."
+            },
+            "showcase": {
+                "title": "Rezeptseiten und Meldeformular",
+                "content": "Die Rezeptseiten laden öffentliche Rezeptdaten von tracker.plate-pal.de, und das Meldeformular sendet, was du dort eingibst, an denselben Server; Einzelheiten stehen unter plate-pal.de/tracker/privacy."
             }
         },
         "rights": {

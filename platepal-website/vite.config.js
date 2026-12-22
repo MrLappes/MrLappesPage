@@ -30,13 +30,6 @@ export default defineConfig({
   },
   assetsInclude: ['**/*.json', '**/*.mp4', '**/*.svg', '**/*.png'],
   server: {
-    hmr: true,
-    proxy: {
-      '/wiki-api': {
-        target: 'http://127.0.0.1:8091',
-        changeOrigin: true,
-        rewrite: (path) => path.replace(/^\/wiki-api/, '/api'),
-      },
-    },
+    hmr: true
   }
 })

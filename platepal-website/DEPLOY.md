@@ -35,3 +35,5 @@ journalctl -u platepal-website-deploy -n 50 --no-pager
   copied into `public/fonts/` before building.
 - Vite's build config writes to `/var/www/platepal` by default; the deploy
   script overrides the output directory to `dist-release/` first and syncs it.
+- The showcase is deployed in preview (admin only). The switch to public is
+  documented in `README.md`, "Showcase preview and going public".

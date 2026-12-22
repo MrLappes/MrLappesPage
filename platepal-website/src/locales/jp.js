@@ -1,128 +1,300 @@
 export default {
-    "wiki": {
+    // Machine-drafted, marked for review by a native speaker (spec 5.21).
+    "showcase": {
         "nav": "レシピ",
-        "recipes": {
-            "title": "レシピウィキ",
-            "subtitle": "自動計算された栄養情報付きでレシピを閲覧",
-            "searchPlaceholder": "レシピを検索…",
-            "empty": "まだレシピがありません。また見に来てください！"
+        "feed": {
+            "metaTitle": "レシピ - PlatePal",
+            "metaDescription": "PlatePal コミュニティが共有した食事。1食あたりの栄養価つき。",
+            "title": "レシピ",
+            "lead": "実際に作って記録された食事を、手作業で承認した投稿として紹介します。",
+            "loadMore": "さらに読み込む",
+            "loading": "レシピを読み込み中",
+            "error": "レシピを読み込めませんでした。",
+            "retry": "もう一度試す",
+            "empty": "まだレシピはありません。"
         },
-        "ingredients": {
-            "title": "食材",
-            "subtitle": "各食材の栄養情報",
-            "searchPlaceholder": "食材を検索…",
-            "empty": "まだ食材がありません。"
+        "filter": {
+            "platform": "アプリで絞り込む",
+            "language": "言語で絞り込む",
+            "all": "すべて",
+            "tracker": "PlatePal Tracker",
+            "platepal": "PlatePal",
+            "de": "Deutsch",
+            "en": "English",
+            "es": "Español"
         },
-        "recipe": {
-            "back": "レシピ一覧へ戻る",
-            "notFound": "レシピが見つかりません。",
-            "servings": "{count}人分",
-            "perServing": "1人分",
+        "card": {
+            "by": "{name} さん",
+            "perServing": "1食あたり {kcal} kcal",
+            "noValues": "栄養価は共有されていません",
+            "tracked": "{n}回記録 //",
+            "imageAlt": "{title} の写真"
+        },
+        "empty": {
+            "platepal": "次の PlatePal リリースで登場"
+        },
+        "tester": {
+            "title": "リリースにご協力ください：テスターになる",
+            "text": "PlatePal Tracker と PlatePal は、まだ Google Play で一般公開されていません。どちらのアプリにも、14日間参加する12人のテスターが必要です。無料で、Android でいくつかの短いステップで完了します。",
+            "note": "Android のみ。テストはいつでもやめられます。",
+            "steps": {
+                "group": {
+                    "title": "テスターグループに参加する",
+                    "hint": "スマートフォンの Google アカウントを使ってください。"
+                },
+                "optIn": {
+                    "title": "テスターになる",
+                    "hint": "同じ Google アカウントでリンクを開いて確定します。"
+                },
+                "install": {
+                    "title": "Google Play からインストールする",
+                    "hint": "テスターになると、ストアページが使えるようになります。"
+                }
+            },
+            "appTracker": "PlatePal Tracker",
+            "appPlatePal": "PlatePal"
+        },
+        "soon": {
+            "title": "レシピはまもなく公開",
+            "text": "コミュニティのレシピはまだ公開されていません。しばらくしてからもう一度お越しください。",
+            "home": "トップページへ戻る",
+            "admin": "管理者",
+            "signInAgain": "もう一度ログイン"
+        },
+        "state": {
+            "loading": "読み込み中",
+            "goneTitle": "このレシピは削除されました",
+            "goneText": "公開されていません。",
+            "backToFeed": "すべてのレシピに戻る",
+            "errorTitle": "ページを読み込めませんでした",
+            "errorText": "サーバーから想定どおりの応答がありませんでした。接続を確認して、しばらくしてからもう一度お試しください。"
+        },
+        "post": {
+            "metaTitle": "レシピ - PlatePal",
             "ingredients": "材料",
-            "instructions": "作り方",
-            "export": {
-                "button": "PlatePal Tracker にエクスポート",
-                "hint": "このレシピを料理として PlatePal Tracker アプリに追加します。",
-                "perServing": "1人分",
-                "wholeRecipe": "レシピ全体",
-                "copy": "JSON をコピー",
-                "download": "ファイルをダウンロード",
-                "copied": "クリップボードにコピーしました",
-                "downloaded": "ファイルをダウンロードしました",
-                "failed": "エクスポートに失敗しました",
-                "usage": "Tracker アプリで、設定 → データのインポート → JSON からインポート に貼り付けるか、ダウンロードしたファイルをファイル選択で開いてください。"
+            "servings": "{n}人分",
+            "nutrition": "1食あたりの栄養",
+            "nutrients": {
+                "calories": "エネルギー",
+                "protein": "たんぱく質",
+                "carbs": "炭水化物",
+                "fat": "脂質",
+                "fiber": "食物繊維",
+                "sugar": "糖質",
+                "sodium": "ナトリウム"
+            },
+            "valuesNote": "栄養価は投稿者自身の値で、確認されていません。",
+            "report": "この投稿を報告",
+            "share": "共有",
+            "copied": "リンクをコピーしました",
+            "more": "ほかのレシピ"
+        },
+        "author": {
+            "metaTitle": "投稿者 - PlatePal",
+            "count": "レシピ {n} 件"
+        },
+        "actions": {
+            "track": "PlatePal Tracker で記録",
+            "eat": "PlatePal でいっしょに食べる",
+            "scan": "スマートフォンでコードを読み取ると、アプリでこのレシピを開けます。",
+            "qrLabel": "このレシピをアプリで開く QR コード",
+            "getApp": "アプリをお持ちでない方はこちら：",
+            "getTracker": "PlatePal Tracker を入手",
+            "getPlatePal": "PlatePal を入手",
+            "openWeb": "ブラウザで PlatePal を開く",
+            "close": "閉じる"
+        },
+        "go": {
+            "metaTitle": "アプリで開く - PlatePal",
+            "lead": "このレシピを {app} で開きます。",
+            "open": "アプリで開く",
+            "getApp": "{app} を入手",
+            "noApp": "{app} をお持ちでない方",
+            "view": "ウェブでレシピを見る"
+        },
+        "report": {
+            "metaTitle": "投稿を通報 - PlatePal",
+            "title": "投稿を通報する",
+            "lead": "コミュニティルールや法律に違反するレシピは、このフォームで知らせてください。通報はすべて人が読みます。",
+            "post": "投稿のリンクまたはID",
+            "postHint": "投稿のアドレス末尾の12文字、またはリンク全体を貼り付けてください。",
+            "category": "理由",
+            "categoryChoose": "理由を選択",
+            "legalReason": "なぜ違法ですか?",
+            "legalReasonHint": "法律名を挙げるか簡単に説明してください(500文字まで)。",
+            "explanation": "説明",
+            "explanationHint": "何がどこで問題か書いてください(2000文字まで)。",
+            "csam": "児童への性的虐待が写っている",
+            "csamHint": "この場合、お名前とメールは任意です。返信できるよう、可能であればご記入ください。",
+            "name": "お名前",
+            "email": "メールアドレス",
+            "emailHint": "決定内容と異議申し立ての方法をこちらにお送りします。お名前とメールは6か月後に削除します。",
+            "privacyNote": "お名前とメールアドレスは、この通報への対応にのみ使用します。詳しくはプライバシーポリシーをご覧ください:",
+            "privacyLink": "プライバシーポリシー",
+            "goodFaith": "この通報の内容が正確かつ完全であると、誠実に信じています。",
+            "submit": "通報を送信",
+            "sending": "送信中 ...",
+            "errors": {
+                "post": "公開投稿の12文字のIDまたはリンクを入力してください。",
+                "category": "理由を選択してください。",
+                "explanation": "問題点を説明してください(1〜2000文字)。",
+                "legal": "なぜ違法か記入してください(1〜500文字)。",
+                "name": "お名前を入力してください(100文字まで)。",
+                "email": "有効なメールアドレスを入力してください。",
+                "goodFaith": "確認にチェックを入れてください。"
+            },
+            "receivedTitle": "通報を受け付けました",
+            "received": "通報番号は #{id} です。内容を判断し、決定と異議申し立ての方法をメールでお知らせします。",
+            "receivedNoEmail": "通報番号は #{id} です。メールアドレスの記入がないため、返信できません。",
+            "rateLimit": "本日、この接続またはアドレスからの通報が多すぎます。明日もう一度お試しください。",
+            "badInput": "サーバーが通報を受け付けませんでした。入力内容を確認して、もう一度お試しください。",
+            "notFound": "このIDの公開投稿は見つかりませんでした。すでに削除された可能性があります。",
+            "sendError": "通報を送信できませんでした。後でもう一度お試しいただくか、{mail} までご連絡ください。",
+            "rulesLink": "コミュニティルール",
+            "transparencyLink": "透明性レポート",
+            "reasons": {
+                "prank_or_nonsense": "いたずらまたは無意味な投稿",
+                "not_food": "食べ物ではない",
+                "spam_or_ads": "スパムまたは広告",
+                "people_in_photo": "写真に人が写っている",
+                "not_own_photo": "本人の写真ではない",
+                "misleading_nutrition": "誤解を招く栄養値",
+                "dangerous_advice": "危険なアドバイス",
+                "hate_or_harassment": "ヘイトまたは嫌がらせ",
+                "sexual_content": "性的な内容",
+                "illegal_content": "違法なコンテンツ",
+                "personal_data": "個人情報",
+                "duplicate": "重複",
+                "other": "その他"
             }
         },
-        "ingredient": {
-            "back": "食材一覧へ戻る",
-            "notFound": "食材が見つかりません。",
-            "per100g": "100gあたりの値",
-            "about": "説明",
-            "usedIn": "使用レシピ"
+        "transparency": {
+            "metaTitle": "透明性 - PlatePal",
+            "metaDescription": "今月のPlatePalショーケースの投稿、通報、決定の件数です。",
+            "title": "透明性",
+            "lead": "以下の数字は今月分です。個人情報は含みません。",
+            "period": "月",
+            "published": "公開した投稿",
+            "decisionsTitle": "却下または削除した投稿(理由別)",
+            "decisionsNone": "今月はありません。",
+            "ownInitiative": "自主的な判断による決定",
+            "noticesTitle": "受け付けた通報(理由別)",
+            "noticesNone": "今月はありません。",
+            "median": "通報の決定までの時間の中央値: {n} 時間",
+            "medianNone": "通報の決定までの時間の中央値: 決定済みの通報はまだありません",
+            "complaintsTitle": "決定に対する異議",
+            "complaints": {
+                "open": "対応中",
+                "upheld": "決定を維持",
+                "reversed": "決定を取り消し"
+            },
+            "automatedTitle": "自動の事前チェック",
+            "automatedText": "モデルがすべての投稿を確認し、提案するだけです。決定はすべて人が行います。",
+            "automated": {
+                "screened": "確認した投稿",
+                "heldThenApproved": "保留後、人が承認",
+                "clearThenRejected": "問題なしと判定後、人が却下"
+            },
+            "recipients": "ショーケースの月平均訪問者数",
+            "empty": "今月はまだ決定も通報もありません。",
+            "rulesLink": "コミュニティルール",
+            "reportLink": "投稿を通報"
         },
-        "nutrition": "栄養成分",
-        "perServing": "1人分",
-        "total": "合計",
-        "perServingHint": "{count}人分の材料から自動計算されます。",
-        "nutrients": {
-            "kcal": "カロリー",
-            "protein": "タンパク質",
-            "carbs": "炭水化物",
-            "fat": "脂質",
-            "fiber": "食物繊維",
-            "sugar": "糖質",
-            "salt": "塩分"
-        },
-        "imageUpload": {
-            "hint": "画像が選択されていません",
-            "choose": "画像をアップロード",
-            "remove": "削除",
-            "invalid": "画像ファイルを選択してください。",
-            "tooLarge": "画像が大きすぎます（最大8MB）。",
-            "failed": "アップロードに失敗しました。"
-        },
-        "picker": {
-            "select": "食材を選択…",
-            "add": "追加",
-            "empty": "利用できる食材がありません。先に作成してください。"
-        },
-        "editor": {
-            "linkPrompt": "URLを入力"
+        "rules": {
+            "metaTitle": "コミュニティルール - PlatePal",
+            "fallbackNote": "コミュニティルールはドイツ語と英語のみです。英語の文面を表示しています。法的にはドイツ語の文面が優先されます。"
         },
         "admin": {
+            "metaTitle": "モデレーション",
+            "title": "モデレーション",
+            "viewFeed": "フィードを見る",
+            "logout": "ログアウト",
+            "loading": "読み込み中…",
+            "loadError": "読み込めませんでした。",
+            "retry": "もう一度試す",
+            "empty": "待っている項目はありません。",
             "login": {
-                "title": "管理者アクセス",
-                "username": "ユーザー名",
+                "title": "モデレーションにサインイン",
+                "email": "メールアドレス",
                 "password": "パスワード",
-                "submit": "ログイン",
-                "invalid": "認証情報が正しくありません。",
-                "passwordMismatch": "パスワードが一致しません。",
-                "changeHint": "セキュリティのため、新しいパスワードを設定してください。",
-                "newPassword": "新しいパスワード",
-                "confirmPassword": "パスワードの確認",
-                "setPassword": "パスワードを設定",
-                "totpSetupHint": "認証アプリでこのQRコードをスキャンし、6桁のコードを入力してください。",
-                "enterCode": "認証コード",
-                "enableTotp": "二段階認証を有効にする",
-                "totpHint": "認証アプリのコードを入力してください。",
-                "verify": "確認",
-                "recoveryHint": "デバイスを紛失しましたか？代わりにリカバリーコードを入力してください。",
-                "invalidCode": "コードが正しくありません。",
-                "recoveryTitle": "リカバリーコードを保存",
-                "recoveryWarning": "安全な場所に保管してください。各コードは一度のみ有効で、表示されるのは今だけです。",
-                "download": "ダウンロード",
-                "copy": "コピー",
-                "savedContinue": "保存しました — 続ける"
+                "code": "認証アプリのコード、またはリカバリーコード",
+                "codeHint": "6桁の数字、または1回限りのリカバリーコード。",
+                "submit": "サインイン",
+                "submitting": "サインイン中…",
+                "failed": "サインインに失敗しました。",
+                "rate": "試行回数が多すぎます。しばらくしてからお試しください。",
+                "network": "サーバーに接続できません。もう一度お試しください。"
             },
-            "dashboard": {
-                "title": "ウィキ管理",
-                "welcome": "{name} としてログイン中",
-                "recovery": "リカバリーコード",
-                "logout": "ログアウト",
-                "new": "新規",
-                "draft": "下書き",
-                "confirmDelete": "この項目を削除しますか？元に戻せません。",
-                "confirmRegenerate": "新しいリカバリーコードを生成しますか？古いコードは使えなくなります。"
+            "lanes": {
+                "review": "確認待ち",
+                "held": "保留",
+                "unscreened": "事前チェックなし",
+                "published": "公開中"
             },
-            "editor": {
-                "newRecipe": "新しいレシピ",
-                "editRecipe": "レシピを編集",
-                "newIngredient": "新しい食材",
-                "editIngredient": "食材を編集",
-                "image": "画像",
-                "nutritionPer100": "100gあたりの栄養成分",
-                "name": "名前",
-                "title": "タイトル",
-                "summary": "概要",
-                "description": "説明",
-                "descriptionPlaceholder": "ウィキ風の説明を書く…",
-                "instructionsPlaceholder": "調理手順を書く…",
-                "servings": "人数分",
-                "published": "公開（全員に表示）",
+            "tabs": {
+                "notices": "通報",
+                "log": "ログ"
+            },
+            "errors": {
+                "stale": "開いた後に投稿が変更されたため、何も決定されていません。一覧を再読み込みしました。",
+                "decided": "この投稿はすでに決定されています。一覧を再読み込みしました。",
+                "generic": "決定を送信できませんでした。一覧を再読み込みしました。"
+            },
+            "undo": {
+                "text": "{action}:「{title}」を {seconds} 秒後に送信します。",
+                "undo": "元に戻す",
+                "sending": "送信中…"
+            },
+            "post": {
+                "photoLoading": "写真を読み込み中…",
+                "photoError": "写真を読み込めませんでした。",
+                "photoNone": "写真なし。",
+                "servings": "{n}人分",
+                "authorCounts": "承認 {approved}、却下 {rejected}",
+                "scan": "事前チェック: {label}",
+                "scanLabels": {
+                    "clear": "問題なし",
+                    "flagged": "要注意",
+                    "held": "保留",
+                    "queued": "待機中",
+                    "unavailable": "利用不可"
+                },
+                "ingredients": "材料 ({n})",
+                "per100": "100あたり {kcal} kcal",
+                "energy": "表示 {kcal} kcal",
+                "energyCheck": "検算 4P+4C+9F = {kcal} kcal",
+                "noNutrition": "栄養値なし。",
+                "locked": "写真を確認し、材料までスクロールすると決定できます。",
+                "approve": "承認",
+                "reject": "却下",
+                "remove": "削除",
+                "restore": "復元",
+                "reason": "理由",
+                "reasonChoose": "理由を選択",
+                "scope": "範囲",
+                "scopeShowcase": "ショーケースのみ",
+                "scopeEverywhere": "すべて",
+                "facts": "投稿者への説明",
+                "factsHint": "任意。",
+                "factsRequired": "「その他」では必須です。",
+                "send": "決定を送信",
                 "cancel": "キャンセル",
-                "save": "保存",
-                "missingNames": "次の言語の名前を入力してください: {locales}",
-                "missingTitles": "次の言語のタイトルを入力してください: {locales}"
+                "history": "履歴"
+            },
+            "notices": {
+                "empty": "未処理の通報はありません。",
+                "csam": "CSAMの通報",
+                "legalReason": "法的理由",
+                "reporter": "通報者",
+                "snapshot": "通報者が見た内容",
+                "dismiss": "却下する",
+                "action": "投稿を削除"
+            },
+            "log": {
+                "empty": "まだイベントはありません。",
+                "open": "開く",
+                "close": "閉じる",
+                "more": "古いイベント"
             }
         }
     },
@@ -271,11 +443,15 @@ export default {
             },
             "storage": {
                 "title": "Cookieとローカルストレージ",
-                "content": "本ウェブサイトは解析・トラッキングサービスを使用せず、訪問者にCookieを設定しません。フォントとアイコンは自社サーバーから配信されます。設定（言語、ダークモード、パーティクル効果）はブラウザ内（ローカルストレージ）にのみ保存され、当方には送信されません。技術的に必要なCookieを使用するのは、レシピWikiの管理者ログインのみです。"
+                "content": "本ウェブサイトは解析・トラッキングサービスを使用せず、訪問者にCookieを設定しません。フォントとアイコンは自社サーバーから配信されます。設定（言語、ダークモード、パーティクル効果）はブラウザ内（ローカルストレージ）にのみ保存され、当方には送信されません。"
             },
             "email": {
                 "title": "メールでのお問い合わせ",
                 "content": "メールをお送りいただいた場合、お問い合わせに回答するため、メッセージとメールアドレスを処理します（GDPR第6条1項(b)または(f)）。法的な保存義務がない限り、その後削除します。"
+            },
+            "showcase": {
+                "title": "レシピページと通報フォーム",
+                "content": "レシピページは tracker.plate-pal.de から公開レシピのデータを読み込み、通報フォームは入力内容を同じサーバーに送信します。詳細は plate-pal.de/tracker/privacy をご覧ください。"
             }
         },
         "rights": {

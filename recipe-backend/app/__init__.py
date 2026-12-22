@@ -1,1 +1,0 @@
-"""Recipe Wiki backend package."""

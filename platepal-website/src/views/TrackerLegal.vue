@@ -1,6 +1,7 @@
 <script setup>
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue';
 import { useRouter } from 'vue-router';
+import { useI18n } from 'vue-i18n';
 import { renderMarkdown } from '../utils/markdown.js';
 import { useLegalLang, legalStrings } from '../composables/useLegalLang.js';
 import DeleteAccountForm from '../components/legal/DeleteAccountForm.vue';
@@ -11,7 +12,7 @@ import tilliThink from '../assets/tracker/tilli-think.svg';
 import tilliCalm from '../assets/tracker/tilli-calm.svg';
 
 const props = defineProps({
-  // privacy | terms | ai-notice | delete-account
+  // privacy | terms | ai-notice | delete-account | community-rules
   doc: { type: String, required: true }
 });
 
@@ -25,7 +26,8 @@ const mascots = {
   privacy: tilliSearch,
   terms: tilliWave,
   'ai-notice': tilliThink,
-  'delete-account': tilliCalm
+  'delete-account': tilliCalm,
+  'community-rules': tilliWave
 };
 
 const DELETE_FORM_PATH = '/tracker/delete-account';
@@ -33,6 +35,7 @@ const TITLE_SEPARATOR = ' – ';
 const NARROW_QUERY = '(max-width: 640px)';
 
 const router = useRouter();
+const { locale, t } = useI18n();
 const { legalLang, setLegalLang } = useLegalLang();
 const strings = computed(() => legalStrings[legalLang.value]);
 
@@ -62,6 +65,12 @@ const sections = computed(() =>
       ? { ...section, num: numbered[1], label: numbered[2] }
       : { ...section, num: '', label: section.text };
   })
+);
+
+// The rules exist in German and English only. Czech and Japanese visitors get
+// the English text and a note saying so.
+const showRulesFallback = computed(
+  () => props.doc === 'community-rules' && (locale.value === 'cs' || locale.value === 'jp') && legalLang.value === 'en'
 );
 
 const isDelete = computed(() => props.doc === 'delete-account');
@@ -220,6 +229,10 @@ watch([() => props.doc, legalLang], () => {
         </div>
       </div>
     </header>
+
+    <div v-if="showRulesFallback" class="tl-wrap">
+      <p class="tl-note" data-test="rules-fallback" role="note">{{ t('showcase.rules.fallbackNote') }}</p>
+    </div>
 
     <!-- Phones: the table of contents is a bar below the site header. -->
     <div v-if="showToc" class="tl-jump">

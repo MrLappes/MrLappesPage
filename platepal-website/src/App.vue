@@ -4,6 +4,8 @@ import { legalStrings } from './composables/useLegalLang.js';
 import { useI18n } from 'vue-i18n';
 import { useRoute } from 'vue-router';
 import AnimatedBackground from './components/AnimatedBackground.vue';
+import { token as adminToken } from './showcase/adminSession.js';
+import { showcaseConfig } from './config/showcase.js';
 
 const { t, locale } = useI18n();
 const route = useRoute();
@@ -41,6 +43,9 @@ const platePalLegalLinks = computed(() => {
     { to: '/app/delete-account', label: l.deleteAccount }
   ];
 });
+
+// While the showcase is in preview only an admin session sees the Recipes links.
+const showRecipesNav = computed(() => !showcaseConfig.showcasePreview || !!adminToken.value);
 
 const touchMode = ref(localStorage.getItem('touchMode') === 'true' || false);
 
@@ -191,13 +196,14 @@ const toggleTouchMode = () => {
             {{ t('waubble.nav') }}
           </router-link>
           <router-link
-            to="/wiki"
+            v-if="showRecipesNav"
+            to="/recipes"
             class="px-3 py-1.5 rounded-md text-sm font-medium transition-colors duration-200"
-            :class="route.path.startsWith('/wiki')
+            :class="route.path.startsWith('/recipes')
               ? 'bg-[#e384c7]/15 text-[#9e6593] dark:text-[#e384c7]'
               : 'text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700'"
           >
-            {{ t('wiki.nav') }}
+            {{ t('showcase.nav') }}
           </router-link>
         </nav>
 
@@ -336,14 +342,15 @@ const toggleTouchMode = () => {
               🐶 {{ t('waubble.nav') }}
             </router-link>
             <router-link
-              to="/wiki"
+              v-if="showRecipesNav"
+              to="/recipes"
               @click="mobileMenuOpen = false"
               class="flex-1 text-center px-3 py-2 rounded-md text-sm font-medium transition-colors duration-200"
-              :class="route.path.startsWith('/wiki')
+              :class="route.path.startsWith('/recipes')
                 ? 'bg-gradient-to-r from-[#e384c7] to-[#9e6593] text-white shadow'
                 : 'bg-gray-100 dark:bg-gray-700 text-gray-700 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-600'"
             >
-              📖 {{ t('wiki.nav') }}
+              📖 {{ t('showcase.nav') }}
             </router-link>
           </div>
 
@@ -468,6 +475,12 @@ const toggleTouchMode = () => {
             class="text-gray-600 hover:text-[#e384c7] dark:text-gray-300 dark:hover:text-[#e384c7] transition-colors duration-200"
           >
             {{ t('waubble.nav') }}
+          </router-link>
+          <router-link
+            to="/recipes/report"
+            class="text-gray-600 hover:text-[#e384c7] dark:text-gray-300 dark:hover:text-[#e384c7] transition-colors duration-200"
+          >
+            {{ t('showcase.report.title') }}
           </router-link>
         </div>
         <nav

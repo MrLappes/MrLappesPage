@@ -1,14 +1,15 @@
 import { createApp } from 'vue'
 import { createI18n } from 'vue-i18n'
+import { pluralRules } from './locales/pluralRules.js'
 import App from './App.vue'
 import router from './router'
+import { installDocumentMeta } from './router/seo.js'
 import en from './locales/en'
 import de from './locales/de'
 import cs from './locales/cs'
 import jp from './locales/jp'
 import '@fortawesome/fontawesome-free/css/all.min.css'
 import './style.css'
-import { initAuth } from './wiki/auth.js'
 
 const savedLocale = localStorage.getItem('locale')
 const browserLocale = navigator.language.split('-')[0]
@@ -25,6 +26,7 @@ const i18n = createI18n({
   globalInjection: true,
   locale: defaultLocale,
   fallbackLocale: 'en',
+  pluralRules,
   messages: {
     en,
     de,
@@ -36,7 +38,5 @@ const i18n = createI18n({
 const app = createApp(App)
 app.use(router)
 app.use(i18n)
+installDocumentMeta(router, i18n)
 app.mount('#app')
-
-// Attempt a silent session restore for the admin (non-blocking).
-initAuth()

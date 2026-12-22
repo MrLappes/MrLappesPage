@@ -1,6 +1,7 @@
 import { createRouter, createWebHistory } from 'vue-router';
 import HomePage from '../components/HomePage.vue';
-import { auth, initAuth } from '../wiki/auth.js';
+import { applyRobots } from './seo.js';
+import { setUnauthorizedHandler, token } from '../showcase/adminSession.js';
 
 // The PlatePal Tracker legal pages bring their own full-width layout and
 // background, so the app shell drops the page container and the particle
@@ -97,71 +98,80 @@ const routes = [
     name: 'Waubble',
     component: () => import('../views/Waubble.vue')
   },
-  // --- Recipe wiki (public) ---
+  // --- Recipes showcase ---
   {
-    path: '/wiki',
-    redirect: { name: 'WikiRecipes' }
+    path: '/recipes',
+    name: 'Recipes',
+    component: () => import('../views/showcase/Feed.vue'),
+    meta: { ...trackerLegal, titleKey: 'showcase.feed.metaTitle', descriptionKey: 'showcase.feed.metaDescription' }
   },
   {
-    path: '/wiki/recipes',
-    name: 'WikiRecipes',
-    component: () => import('../views/wiki/RecipesList.vue')
+    path: '/recipes/p/:id',
+    name: 'RecipePost',
+    component: () => import('../views/showcase/Post.vue'),
+    meta: { ...trackerLegal, titleKey: 'showcase.post.metaTitle' }
   },
   {
-    path: '/wiki/recipes/:slug',
-    name: 'WikiRecipe',
-    component: () => import('../views/wiki/RecipeDetail.vue'),
-    props: true
+    path: '/recipes/u/:publicId',
+    name: 'RecipeAuthor',
+    component: () => import('../views/showcase/Author.vue'),
+    meta: { ...trackerLegal, robots: 'noindex, follow', titleKey: 'showcase.author.metaTitle' }
   },
   {
-    path: '/wiki/ingredients',
-    name: 'WikiIngredients',
-    component: () => import('../views/wiki/IngredientsList.vue')
+    path: '/recipes/report',
+    name: 'RecipeReport',
+    component: () => import('../views/showcase/Report.vue'),
+    meta: { ...trackerLegal, robots: 'noindex', titleKey: 'showcase.report.metaTitle' }
   },
   {
-    path: '/wiki/ingredients/:slug',
-    name: 'WikiIngredient',
-    component: () => import('../views/wiki/IngredientDetail.vue'),
-    props: true
-  },
-  // --- Recipe wiki (admin) ---
-  {
-    path: '/wiki/admin/login',
-    name: 'WikiAdminLogin',
-    component: () => import('../views/wiki/AdminLogin.vue')
+    path: '/recipes/rules',
+    name: 'RecipeRules',
+    component: () => import('../views/TrackerLegal.vue'),
+    props: { doc: 'community-rules' },
+    meta: { ...trackerLegal, titleKey: 'showcase.rules.metaTitle' }
   },
   {
-    path: '/wiki/admin',
-    name: 'WikiAdminDashboard',
-    component: () => import('../views/wiki/AdminDashboard.vue'),
-    meta: { requiresAdmin: true }
+    path: '/recipes/transparency',
+    name: 'RecipeTransparency',
+    component: () => import('../views/showcase/Transparency.vue'),
+    meta: { ...trackerLegal, titleKey: 'showcase.transparency.metaTitle', descriptionKey: 'showcase.transparency.metaDescription' }
   },
   {
-    path: '/wiki/admin/recipes/new',
-    name: 'WikiAdminRecipeNew',
-    component: () => import('../views/wiki/RecipeEditor.vue'),
-    meta: { requiresAdmin: true }
+    path: '/go/track/:id',
+    name: 'GoTrack',
+    component: () => import('../views/showcase/GoLanding.vue'),
+    props: { app: 'tracker' },
+    meta: { ...trackerLegal, robots: 'noindex', titleKey: 'showcase.go.metaTitle' }
   },
   {
-    path: '/wiki/admin/recipes/:id',
-    name: 'WikiAdminRecipeEdit',
-    component: () => import('../views/wiki/RecipeEditor.vue'),
-    props: true,
-    meta: { requiresAdmin: true }
+    path: '/go/eat/:id',
+    name: 'GoEat',
+    component: () => import('../views/showcase/GoLanding.vue'),
+    props: { app: 'platepal' },
+    meta: { ...trackerLegal, robots: 'noindex', titleKey: 'showcase.go.metaTitle' }
   },
   {
-    path: '/wiki/admin/ingredients/new',
-    name: 'WikiAdminIngredientNew',
-    component: () => import('../views/wiki/IngredientEditor.vue'),
-    meta: { requiresAdmin: true }
+    path: '/go/test/:app(tracker|platepal)',
+    name: 'GoTest',
+    component: () => import('../views/showcase/GoTest.vue'),
+    meta: { ...trackerLegal, robots: 'noindex', titleKey: 'showcase.tester.title' }
+  },
+  // Moderation, not linked from the navigation. Every page here is noindex.
+  {
+    path: '/recipes/admin/login',
+    name: 'AdminLogin',
+    component: () => import('../views/showcase/AdminLogin.vue'),
+    meta: { ...trackerLegal, robots: 'noindex, nofollow', titleKey: 'showcase.admin.metaTitle' }
   },
   {
-    path: '/wiki/admin/ingredients/:id',
-    name: 'WikiAdminIngredientEdit',
-    component: () => import('../views/wiki/IngredientEditor.vue'),
-    props: true,
-    meta: { requiresAdmin: true }
+    path: '/recipes/admin',
+    name: 'AdminQueue',
+    component: () => import('../views/showcase/AdminQueue.vue'),
+    meta: { ...trackerLegal, requiresShowcaseAdmin: true, robots: 'noindex, nofollow', titleKey: 'showcase.admin.metaTitle' }
   },
+  // Old wiki links.
+  { path: '/wiki/admin/:rest(.*)*', redirect: '/recipes/admin' },
+  { path: '/wiki/:rest(.*)*', redirect: '/recipes' },
   { path: '/imprint', redirect: '/impressum' },
   {
     path: '/:pathMatch(.*)*',
@@ -182,14 +192,16 @@ const router = createRouter({
   }
 });
 
-// Guard admin routes: wait for the initial silent refresh, then require auth.
-router.beforeEach(async (to) => {
-  if (!to.meta.requiresAdmin) return true;
-  if (!auth.ready) await initAuth();
-  if (!auth.isAuthenticated) {
-    return { name: 'WikiAdminLogin' };
-  }
+// The admin token is in memory only: a visit without it, or after a reload, goes to the login.
+router.beforeEach((to) => {
+  if (to.meta.requiresShowcaseAdmin && !token.value) return { path: '/recipes/admin/login', replace: true };
+  if (to.name === 'AdminLogin' && token.value) return { path: '/recipes/admin', replace: true };
   return true;
 });
+setUnauthorizedHandler(() => {
+  if (router.currentRoute.value.path !== '/recipes/admin/login') router.push('/recipes/admin/login');
+});
+
+router.afterEach(applyRobots);
 
 export default router;

@@ -1,128 +1,299 @@
 export default {
-    "wiki": {
+    "showcase": {
         "nav": "Recipes",
-        "recipes": {
-            "title": "Recipe Wiki",
-            "subtitle": "Browse recipes with automatic nutrition facts",
-            "searchPlaceholder": "Search recipes…",
-            "empty": "No recipes yet. Check back soon!"
+        "feed": {
+            "metaTitle": "Recipes - PlatePal",
+            "metaDescription": "Meals shared by the PlatePal community, with nutrition per serving.",
+            "title": "Recipes",
+            "lead": "Meals people actually cooked and logged, shared by hand-approved posts.",
+            "loadMore": "Load more",
+            "loading": "Loading recipes",
+            "error": "The recipes could not be loaded.",
+            "retry": "Try again",
+            "empty": "No recipes yet."
         },
-        "ingredients": {
-            "title": "Ingredients",
-            "subtitle": "Nutrition stats for every ingredient",
-            "searchPlaceholder": "Search ingredients…",
-            "empty": "No ingredients yet."
+        "filter": {
+            "platform": "Filter by app",
+            "language": "Filter by language",
+            "all": "All",
+            "tracker": "PlatePal Tracker",
+            "platepal": "PlatePal",
+            "de": "Deutsch",
+            "en": "English",
+            "es": "Español"
         },
-        "recipe": {
-            "back": "Back to recipes",
-            "notFound": "Recipe not found.",
-            "servings": "{count} servings",
-            "perServing": "serving",
+        "card": {
+            "by": "by {name}",
+            "perServing": "{kcal} kcal per serving",
+            "noValues": "No nutrition values shared",
+            "tracked": "Tracked {n} times //",
+            "imageAlt": "Photo of {title}"
+        },
+        "empty": {
+            "platepal": "Coming with the next PlatePal release"
+        },
+        "tester": {
+            "title": "Help us launch: become a tester",
+            "text": "PlatePal Tracker and PlatePal are not public on Google Play yet. Each app needs 12 testers for 14 days. It is free and takes a few short steps on Android.",
+            "note": "Android only. You can leave the test at any time.",
+            "steps": {
+                "group": {
+                    "title": "Join the tester group",
+                    "hint": "Use the Google account of your phone."
+                },
+                "optIn": {
+                    "title": "Become a tester",
+                    "hint": "Open the link with the same Google account and confirm."
+                },
+                "install": {
+                    "title": "Install from Google Play",
+                    "hint": "The store page works once you are a tester."
+                }
+            },
+            "appTracker": "PlatePal Tracker",
+            "appPlatePal": "PlatePal"
+        },
+        "soon": {
+            "title": "Recipes open soon",
+            "text": "The community recipes are not open yet. Please come back in a little while.",
+            "home": "Back to the start page",
+            "admin": "Admin",
+            "signInAgain": "Sign in again"
+        },
+        "state": {
+            "loading": "Loading",
+            "goneTitle": "This recipe was removed",
+            "goneText": "It is no longer public.",
+            "backToFeed": "Back to all recipes",
+            "errorTitle": "Could not load this page",
+            "errorText": "The server did not answer as expected. Check your connection and try again in a moment."
+        },
+        "post": {
+            "metaTitle": "Recipe - PlatePal",
             "ingredients": "Ingredients",
-            "instructions": "Instructions",
-            "export": {
-                "button": "Export to PlatePal Tracker",
-                "hint": "Add this recipe to the PlatePal Tracker app as a dish.",
-                "perServing": "Per serving",
-                "wholeRecipe": "Whole recipe",
-                "copy": "Copy JSON",
-                "download": "Download file",
-                "copied": "Copied to clipboard",
-                "downloaded": "File downloaded",
-                "failed": "Export failed",
-                "usage": "In the Tracker app: paste the JSON under Settings \u2192 Import Data \u2192 Import from JSON, or open the downloaded file with Select File."
+            "servings": "{n} servings",
+            "nutrition": "Nutrition per serving",
+            "nutrients": {
+                "calories": "Energy",
+                "protein": "Protein",
+                "carbs": "Carbohydrates",
+                "fat": "Fat",
+                "fiber": "Fiber",
+                "sugar": "Sugar",
+                "sodium": "Sodium"
+            },
+            "valuesNote": "The nutrition values are the author's own and have not been checked.",
+            "report": "Report this post",
+            "share": "Share",
+            "copied": "Link copied",
+            "more": "More recipes"
+        },
+        "author": {
+            "metaTitle": "Author - PlatePal",
+            "count": "No recipes | {n} recipe | {n} recipes"
+        },
+        "actions": {
+            "track": "Track in PlatePal Tracker",
+            "eat": "Eat together in PlatePal",
+            "scan": "Scan the code with your phone to open this recipe in the app.",
+            "qrLabel": "QR code that opens this recipe in the app",
+            "getApp": "No app yet? Get it here:",
+            "getTracker": "Get PlatePal Tracker",
+            "getPlatePal": "Get PlatePal",
+            "openWeb": "Open PlatePal in the browser",
+            "close": "Close"
+        },
+        "go": {
+            "metaTitle": "Open in the app - PlatePal",
+            "lead": "Open this recipe in {app}.",
+            "open": "Open in the app",
+            "getApp": "Get {app}",
+            "noApp": "Don't have {app} yet?",
+            "view": "View the recipe on the web"
+        },
+        "report": {
+            "metaTitle": "Report a post - PlatePal",
+            "title": "Report a post",
+            "lead": "Use this form to tell us about a recipe that breaks the community rules or the law. Every notice is read by a person.",
+            "post": "Post link or ID",
+            "postHint": "The 12-character ID at the end of the post address, or paste the whole link.",
+            "category": "Reason",
+            "categoryChoose": "Choose a reason",
+            "legalReason": "Why is this illegal?",
+            "legalReasonHint": "Name the law or explain briefly, up to 500 characters.",
+            "explanation": "Explanation",
+            "explanationHint": "Say what is wrong and where, up to 2000 characters.",
+            "csam": "This shows the sexual abuse of children",
+            "csamHint": "Name and e-mail are then optional. If you can, give them so we can answer you.",
+            "name": "Your name",
+            "email": "Your e-mail address",
+            "emailHint": "We write to you here with our decision and how to object. We delete name and e-mail after 6 months.",
+            "privacyNote": "We use your name and e-mail address only to handle this report. More in the privacy policy:",
+            "privacyLink": "Privacy policy",
+            "goodFaith": "I believe in good faith that the information in this notice is accurate and complete.",
+            "submit": "Send notice",
+            "sending": "Sending ...",
+            "errors": {
+                "post": "Enter the 12-character ID or the link of a public post.",
+                "category": "Choose a reason.",
+                "explanation": "Explain what is wrong (1 to 2000 characters).",
+                "legal": "Say why this is illegal (1 to 500 characters).",
+                "name": "Enter your name (up to 100 characters).",
+                "email": "Enter a valid e-mail address.",
+                "goodFaith": "Please confirm the statement."
+            },
+            "receivedTitle": "We received your notice",
+            "received": "Your notice has the reference #{id}. We will decide it and explain our decision, with your options to object, by e-mail.",
+            "receivedNoEmail": "Your notice has the reference #{id}. You gave no e-mail address, so we cannot write back.",
+            "rateLimit": "Too many notices from this connection or address today. Please try again tomorrow.",
+            "badInput": "The server did not accept the notice. Please check your input and try again.",
+            "notFound": "We could not find a public post with that ID. It may have been removed already.",
+            "sendError": "The notice could not be sent. Please try again later or write to {mail}.",
+            "rulesLink": "Community rules",
+            "transparencyLink": "Transparency report",
+            "reasons": {
+                "prank_or_nonsense": "Prank or nonsense",
+                "not_food": "Not food",
+                "spam_or_ads": "Spam or advertising",
+                "people_in_photo": "People in the photo",
+                "not_own_photo": "Not the author's own photo",
+                "misleading_nutrition": "Misleading nutrition values",
+                "dangerous_advice": "Dangerous advice",
+                "hate_or_harassment": "Hate or harassment",
+                "sexual_content": "Sexual content",
+                "illegal_content": "Illegal content",
+                "personal_data": "Personal data",
+                "duplicate": "Duplicate",
+                "other": "Something else"
             }
         },
-        "ingredient": {
-            "back": "Back to ingredients",
-            "notFound": "Ingredient not found.",
-            "per100g": "Values per 100 g",
-            "about": "About",
-            "usedIn": "Used in"
+        "transparency": {
+            "metaTitle": "Transparency - PlatePal",
+            "metaDescription": "How many posts, notices and decisions the PlatePal showcase had this month.",
+            "title": "Transparency",
+            "lead": "The counts below are for the current month. They contain no personal data.",
+            "period": "Month",
+            "published": "Posts published",
+            "decisionsTitle": "Posts rejected or removed, by reason",
+            "decisionsNone": "None this month.",
+            "ownInitiative": "Decisions on our own initiative",
+            "noticesTitle": "Notices received, by reason",
+            "noticesNone": "None this month.",
+            "median": "Median time to decide a notice: {n} hours",
+            "medianNone": "Median time to decide a notice: no decided notices yet",
+            "complaintsTitle": "Complaints against decisions",
+            "complaints": {
+                "open": "Open",
+                "upheld": "Decision upheld",
+                "reversed": "Decision reversed"
+            },
+            "automatedTitle": "Automated pre-screening",
+            "automatedText": "A model checks every submission and only suggests. A person makes every decision.",
+            "automated": {
+                "screened": "Submissions screened",
+                "heldThenApproved": "Held back, then approved by a person",
+                "clearThenRejected": "Found clear, then rejected by a person"
+            },
+            "recipients": "Average monthly visitors of the showcase",
+            "empty": "There were no decisions or notices this month yet.",
+            "rulesLink": "Community rules",
+            "reportLink": "Report a post"
         },
-        "nutrition": "Nutrition",
-        "perServing": "Per serving",
-        "total": "Total",
-        "perServingHint": "Calculated automatically from ingredients for {count} servings.",
-        "nutrients": {
-            "kcal": "Calories",
-            "protein": "Protein",
-            "carbs": "Carbs",
-            "fat": "Fat",
-            "fiber": "Fiber",
-            "sugar": "Sugar",
-            "salt": "Salt"
-        },
-        "imageUpload": {
-            "hint": "No image selected",
-            "choose": "Upload image",
-            "remove": "Remove",
-            "invalid": "Please choose an image file.",
-            "tooLarge": "Image is too large (max 8 MB).",
-            "failed": "Upload failed."
-        },
-        "picker": {
-            "select": "Select an ingredient…",
-            "add": "Add",
-            "empty": "No ingredients available. Create one first."
-        },
-        "editor": {
-            "linkPrompt": "Enter a URL"
+        "rules": {
+            "metaTitle": "Community rules - PlatePal",
+            "fallbackNote": "The community rules exist in German and English only. You are reading the English text; the German text is legally authoritative."
         },
         "admin": {
+            "metaTitle": "Moderation",
+            "title": "Moderation",
+            "viewFeed": "View feed",
+            "logout": "Log out",
+            "loading": "Loading…",
+            "loadError": "Could not load.",
+            "retry": "Try again",
+            "empty": "Nothing waiting here.",
             "login": {
-                "title": "Admin Access",
-                "username": "Username",
+                "title": "Moderation sign-in",
+                "email": "E-mail",
                 "password": "Password",
-                "submit": "Log in",
-                "invalid": "Invalid credentials.",
-                "passwordMismatch": "Passwords do not match.",
-                "changeHint": "For security, please choose a new password.",
-                "newPassword": "New password",
-                "confirmPassword": "Confirm password",
-                "setPassword": "Set password",
-                "totpSetupHint": "Scan this QR code with your authenticator app, then enter the 6-digit code.",
-                "enterCode": "Authentication code",
-                "enableTotp": "Enable two-factor auth",
-                "totpHint": "Enter the code from your authenticator app.",
-                "verify": "Verify",
-                "recoveryHint": "Lost your device? Enter a recovery code instead.",
-                "invalidCode": "Invalid code.",
-                "recoveryTitle": "Save your recovery codes",
-                "recoveryWarning": "Store these somewhere safe. Each code works once and they are shown only now.",
-                "download": "Download",
-                "copy": "Copy",
-                "savedContinue": "I've saved them — continue"
+                "code": "Code from the authenticator app, or a recovery code",
+                "codeHint": "Six digits, or one of your single-use recovery codes.",
+                "submit": "Sign in",
+                "submitting": "Signing in…",
+                "failed": "Sign-in failed.",
+                "rate": "Too many attempts. Try again later.",
+                "network": "Could not reach the server. Try again."
             },
-            "dashboard": {
-                "title": "Wiki Admin",
-                "welcome": "Signed in as {name}",
-                "recovery": "Recovery codes",
-                "logout": "Log out",
-                "new": "New",
-                "draft": "Draft",
-                "confirmDelete": "Delete this item? This cannot be undone.",
-                "confirmRegenerate": "Generate new recovery codes? Your old codes will stop working."
+            "lanes": {
+                "review": "Review",
+                "held": "Held",
+                "unscreened": "Not pre-screened",
+                "published": "Published"
             },
-            "editor": {
-                "newRecipe": "New recipe",
-                "editRecipe": "Edit recipe",
-                "newIngredient": "New ingredient",
-                "editIngredient": "Edit ingredient",
-                "image": "Image",
-                "nutritionPer100": "Nutrition per 100 g",
-                "name": "Name",
-                "title": "Title",
-                "summary": "Short summary",
-                "description": "Description",
-                "descriptionPlaceholder": "Write a wiki-style description…",
-                "instructionsPlaceholder": "Write the preparation steps…",
-                "servings": "Servings",
-                "published": "Published (visible to everyone)",
+            "tabs": {
+                "notices": "Notices",
+                "log": "Log"
+            },
+            "errors": {
+                "stale": "The post changed after you opened it, so nothing was decided. The list was reloaded.",
+                "decided": "This post was already decided. The list was reloaded.",
+                "generic": "The decision could not be sent. The list was reloaded."
+            },
+            "undo": {
+                "text": "{action}: “{title}” is sent in {seconds} s.",
+                "undo": "Undo",
+                "sending": "Sending…"
+            },
+            "post": {
+                "photoLoading": "Loading the photo…",
+                "photoError": "The photo could not be loaded.",
+                "photoNone": "No photo.",
+                "servings": "{n} servings",
+                "authorCounts": "{approved} approved, {rejected} rejected",
+                "scan": "Pre-screen: {label}",
+                "scanLabels": {
+                    "clear": "clear",
+                    "flagged": "flagged",
+                    "held": "held",
+                    "queued": "waiting",
+                    "unavailable": "unavailable"
+                },
+                "ingredients": "Ingredients ({n})",
+                "per100": "{kcal} kcal per 100",
+                "energy": "{kcal} kcal stated",
+                "energyCheck": "check 4P+4C+9F = {kcal} kcal",
+                "noNutrition": "No nutrition values.",
+                "locked": "Look at the photo and scroll through the ingredients to unlock the decision.",
+                "approve": "Approve",
+                "reject": "Reject",
+                "remove": "Remove",
+                "restore": "Restore",
+                "reason": "Reason",
+                "reasonChoose": "Choose a reason",
+                "scope": "Scope",
+                "scopeShowcase": "Showcase only",
+                "scopeEverywhere": "Everywhere",
+                "facts": "Facts for the author",
+                "factsHint": "Optional.",
+                "factsRequired": "Required for “Something else”.",
+                "send": "Send decision",
                 "cancel": "Cancel",
-                "save": "Save",
-                "missingNames": "Please provide a name for: {locales}",
-                "missingTitles": "Please provide a title for: {locales}"
+                "history": "History"
+            },
+            "notices": {
+                "empty": "No open notices.",
+                "csam": "CSAM reported",
+                "legalReason": "Legal reason",
+                "reporter": "Reporter",
+                "snapshot": "What the reporter saw",
+                "dismiss": "Dismiss",
+                "action": "Remove the post"
+            },
+            "log": {
+                "empty": "No events yet.",
+                "open": "Open",
+                "close": "Close",
+                "more": "Older events"
             }
         }
     },
@@ -276,11 +447,15 @@ export default {
             },
             "storage": {
                 "title": "Cookies and local storage",
-                "content": "This website uses no analytics or tracking services and sets no cookies for visitors. Fonts and icons are served from our own server. Your settings (language, dark mode, particle effects) are stored only in your browser (local storage) and are not sent to us. Only the admin login of the recipe wiki sets a technically necessary cookie."
+                "content": "This website uses no analytics or tracking services and sets no cookies for visitors. Fonts and icons are served from our own server. Your settings (language, dark mode, particle effects) are stored only in your browser (local storage) and are not sent to us."
             },
             "email": {
                 "title": "Contact by email",
                 "content": "If you email us, we process your message and email address to answer your request (Art. 6(1)(b) or (f) GDPR). We delete them afterwards unless we are legally required to keep them."
+            },
+            "showcase": {
+                "title": "Recipes pages and the report form",
+                "content": "The recipes pages load public recipe data from tracker.plate-pal.de, and the report form sends what you type there to the same server; details are at plate-pal.de/tracker/privacy."
             }
         },
         "rights": {
