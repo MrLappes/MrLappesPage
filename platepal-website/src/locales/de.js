@@ -137,6 +137,7 @@ export default {
             "received": "Deine Meldung hat die Nummer #{id}. Wir entscheiden darüber und erklären dir die Entscheidung samt deinen Widerspruchsmöglichkeiten per E-Mail.",
             "receivedNoEmail": "Deine Meldung hat die Nummer #{id}. Du hast keine E-Mail-Adresse angegeben, wir können dir daher nicht antworten.",
             "rateLimit": "Von dieser Verbindung oder Adresse sind heute zu viele Meldungen eingegangen. Bitte versuche es morgen wieder.",
+            "badInput": "Der Server hat die Meldung nicht angenommen. Bitte prüfe deine Eingaben und versuche es erneut.",
             "notFound": "Wir haben keinen öffentlichen Beitrag mit dieser ID gefunden. Vielleicht wurde er schon entfernt.",
             "sendError": "Die Meldung konnte nicht gesendet werden. Bitte versuche es später erneut oder schreibe an {mail}.",
             "rulesLink": "Community-Regeln",

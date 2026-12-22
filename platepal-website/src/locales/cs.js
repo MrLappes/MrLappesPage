@@ -138,6 +138,7 @@ export default {
             "received": "Tvé oznámení má číslo #{id}. Rozhodneme o něm a rozhodnutí ti vysvětlíme e-mailem, včetně možností odvolání.",
             "receivedNoEmail": "Tvé oznámení má číslo #{id}. Neuvedl(a) jsi e-mail, takže ti nemůžeme odpovědět.",
             "rateLimit": "Z tohoto připojení nebo adresy dnes přišlo příliš mnoho oznámení. Zkus to prosím zítra.",
+            "badInput": "Server oznámení nepřijal. Zkontroluj prosím své údaje a zkus to znovu.",
             "notFound": "Veřejný příspěvek s tímto ID jsme nenašli. Možná už byl odstraněn.",
             "sendError": "Oznámení se nepodařilo odeslat. Zkus to prosím později nebo napiš na {mail}.",
             "rulesLink": "Pravidla komunity",

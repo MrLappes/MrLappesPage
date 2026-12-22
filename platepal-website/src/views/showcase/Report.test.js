@@ -104,6 +104,39 @@ describe('report form', () => {
     expect(sent).toEqual([])
   })
 
+  it.each([
+    [`https://plate-pal.de/go/track/${ID}`, ID], [`https://www.plate-pal.de/recipes/p/${ID}/`, ID],
+    [`http://plate-pal.de/recipes/p/${ID}?x=1#y`, ID],
+    [`https://evil.example/recipes/p/${ID}`, ''], [`https://plate-pal.de.evil.example/go/track/${ID}`, ''],
+    [`https://evil.example/?u=https://plate-pal.de/recipes/p/${ID}`, ''], [`https://plate-pal.de/go/eat/${ID}`, ''],
+    [`https://plate-pal.de/recipes/p/${ID}/x`, ''], [`https://u:p@plate-pal.de/recipes/p/${ID}`, ''],
+  ])('link %s gives id %s', async (link, id) => {
+    stubFetch(() => okJson({ id: 1, received_at: 'x' }))
+    const w = await open('/recipes/report')
+    await fill(w, { post: link })
+    await send(w)
+    if (id) expect(sent[0].body.target_id).toBe(id)
+    else { expect(sent).toEqual([]); expect(t(w, 'error-post').exists()).toBe(true) }
+  })
+
+  it('uses the backend e-mail pattern', async () => {
+    stubFetch(() => okJson({}))
+    const w = await open(`/recipes/report?post=${ID}`)
+    await fill(w, { email: 'a@-b.de' })
+    await send(w)
+    expect(t(w, 'error-email').exists()).toBe(true)
+    expect(sent).toEqual([])
+  })
+
+  it('tells the user to check the input on a server 400', async () => {
+    stubFetch(() => failJson(400, 'platepal_bad_report'))
+    const w = await open(`/recipes/report?post=${ID}`)
+    await fill(w)
+    await send(w)
+    expect(t(w, 'bad-input').exists()).toBe(true)
+    expect(t(w, 'send-error').exists()).toBe(false)
+  })
+
   it('refuses text over the backend limits', async () => {
     stubFetch(() => okJson({}))
     const w = await open(`/recipes/report?post=${ID}`)

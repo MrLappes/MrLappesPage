@@ -13,10 +13,25 @@ const REASONS = [
   'dangerous_advice', 'hate_or_harassment', 'sexual_content', 'illegal_content', 'personal_data', 'duplicate', 'other',
 ]
 const LIMITS = { explanation: 2000, legal: 500, name: 100, email: 254 }
-const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/
+// Same pattern as EMAIL_RE in ai_backend/server.py.
+const EMAIL = /^[A-Za-z0-9.!#$%&'*+/=?^_`{|}~-]+@[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?(?:\.[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?)+$/
 const CONTROL = /[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f\u2028\u2029]/
 const LINE_BREAK = /[\r\n\u2028\u2029]/
-const POST_IN_LINK = /\/recipes\/p\/([A-Za-z0-9_-]{12})(?![A-Za-z0-9_-])/
+const SITE_HOSTS = ['plate-pal.de', 'www.plate-pal.de']
+
+// A bare id, or a link to the post on our own site: /recipes/p/<id> or /go/track/<id>.
+function idFromLink(text) {
+  let url
+  try {
+    url = new URL(text)
+  } catch {
+    return ''
+  }
+  if (!['http:', 'https:'].includes(url.protocol) || !SITE_HOSTS.includes(url.hostname) || url.username || url.password) return ''
+  const parts = url.pathname.replace(/\/$/, '').split('/')
+  if (parts.length !== 4 || parts[0] !== '' || !['recipes/p', 'go/track'].includes(`${parts[1]}/${parts[2]}`)) return ''
+  return isPostId(parts[3]) ? parts[3] : ''
+}
 const CONTACT = 'info@plate-pal.de'
 
 const { t, locale } = useI18n()
@@ -36,13 +51,13 @@ const form = reactive({
 })
 const submitted = ref(false)
 const sending = ref(false)
-const outcome = ref('') // '' | rate | notfound | error
+const outcome = ref('') // '' | rate | notfound | invalid | error
 const received = ref(null) // { id, withEmail }
 
 const postId = computed(() => {
   const text = form.post.trim()
   if (isPostId(text)) return text
-  return POST_IN_LINK.exec(text)?.[1] || ''
+  return idFromLink(text)
 })
 const needsLegal = computed(() => form.category === 'illegal_content' && !form.csam)
 const showLegal = computed(() => form.category === 'illegal_content')
@@ -101,6 +116,7 @@ async function submit() {
   } catch (error) {
     if (error instanceof ApiError && error.status === 429) outcome.value = 'rate'
     else if (error instanceof ApiError && error.status === 404) outcome.value = 'notfound'
+    else if (error instanceof ApiError && error.status === 400) outcome.value = 'invalid'
     else outcome.value = 'error'
   } finally {
     sending.value = false
@@ -185,6 +201,7 @@ const shown = (field) => (submitted.value && errors.value[field] ? t(`showcase.r
 
         <p v-if="outcome === 'rate'" class="sc-field-error" role="alert" data-test="rate-limit">{{ t('showcase.report.rateLimit') }}</p>
         <p v-else-if="outcome === 'notfound'" class="sc-field-error" role="alert" data-test="not-found">{{ t('showcase.report.notFound') }}</p>
+        <p v-else-if="outcome === 'invalid'" class="sc-field-error" role="alert" data-test="bad-input">{{ t('showcase.report.badInput') }}</p>
         <p v-else-if="outcome === 'error'" class="sc-field-error" role="alert" data-test="send-error">{{ t('showcase.report.sendError', { mail: CONTACT }) }}</p>
 
         <button type="submit" class="sc-button" data-test="submit" :disabled="sending">

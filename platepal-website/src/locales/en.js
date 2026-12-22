@@ -137,6 +137,7 @@ export default {
             "received": "Your notice has the reference #{id}. We will decide it and explain our decision, with your options to object, by e-mail.",
             "receivedNoEmail": "Your notice has the reference #{id}. You gave no e-mail address, so we cannot write back.",
             "rateLimit": "Too many notices from this connection or address today. Please try again tomorrow.",
+            "badInput": "The server did not accept the notice. Please check your input and try again.",
             "notFound": "We could not find a public post with that ID. It may have been removed already.",
             "sendError": "The notice could not be sent. Please try again later or write to {mail}.",
             "rulesLink": "Community rules",
