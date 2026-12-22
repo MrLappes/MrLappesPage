@@ -20,12 +20,12 @@ describe('old wiki URLs', () => {
     },
   )
 
-  // T26 moves the admin pages; update the target here when it does.
+  // The admin guard sends a visit without a token to the login.
   it.each(['/wiki/admin', '/wiki/admin/login', '/wiki/admin/recipes/new'])(
-    '%s redirects to /recipes/admin',
+    '%s ends on the admin login',
     async (path) => {
       await router.push(path)
-      expect(router.currentRoute.value.path).toBe('/recipes/admin')
+      expect(router.currentRoute.value.path).toBe('/recipes/admin/login')
     },
   )
 })
@@ -68,10 +68,16 @@ describe('go/test and robots hook', () => {
     expect(robots()?.content).toBe('noindex')
   })
 
-  it.each(['/recipes/admin', '/recipes/admin/queue', '/recipes/report', '/recipes/report/x', '/go/anything'])('%s sets noindex', async (path) => {
+  it.each(['/recipes/admin/queue', '/recipes/report', '/recipes/report/x', '/go/anything'])('%s sets noindex', async (path) => {
     await router.push('/').catch(() => {})
     await router.push(path)
     expect(robots()?.content).toBe('noindex')
+  })
+
+  it.each(['/recipes/admin', '/recipes/admin/login'])('%s sets noindex, nofollow', async (path) => {
+    await router.push('/').catch(() => {})
+    await router.push(path)
+    expect(robots()?.content).toBe('noindex, nofollow')
   })
 
   it('removes noindex on pages that may be indexed', async () => {

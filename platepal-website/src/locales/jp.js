@@ -194,8 +194,99 @@ export default {
         "rules": {
             "metaTitle": "コミュニティルール - PlatePal",
             "fallbackNote": "コミュニティルールはドイツ語と英語のみです。英語の文面を表示しています。法的にはドイツ語の文面が優先されます。"
+        },
+        "admin": {
+            "metaTitle": "モデレーション",
+            "title": "モデレーション",
+            "logout": "ログアウト",
+            "loading": "読み込み中…",
+            "loadError": "読み込めませんでした。",
+            "retry": "もう一度試す",
+            "empty": "待っている項目はありません。",
+            "login": {
+                "title": "モデレーションにサインイン",
+                "email": "メールアドレス",
+                "password": "パスワード",
+                "code": "認証アプリのコード、またはリカバリーコード",
+                "codeHint": "6桁の数字、または1回限りのリカバリーコード。",
+                "submit": "サインイン",
+                "submitting": "サインイン中…",
+                "failed": "サインインに失敗しました。",
+                "rate": "試行回数が多すぎます。しばらくしてからお試しください。",
+                "network": "サーバーに接続できません。もう一度お試しください。"
+            },
+            "lanes": {
+                "review": "確認待ち",
+                "held": "保留",
+                "unscreened": "事前チェックなし",
+                "published": "公開中"
+            },
+            "tabs": {
+                "notices": "通報",
+                "log": "ログ"
+            },
+            "errors": {
+                "stale": "開いた後に投稿が変更されたため、何も決定されていません。一覧を再読み込みしました。",
+                "decided": "この投稿はすでに決定されています。一覧を再読み込みしました。",
+                "generic": "決定を送信できませんでした。一覧を再読み込みしました。"
+            },
+            "undo": {
+                "text": "{action}:「{title}」を {seconds} 秒後に送信します。",
+                "undo": "元に戻す",
+                "sending": "送信中…"
+            },
+            "post": {
+                "photoLoading": "写真を読み込み中…",
+                "photoError": "写真を読み込めませんでした。",
+                "photoNone": "写真なし。",
+                "servings": "{n}人分",
+                "authorCounts": "承認 {approved}、却下 {rejected}",
+                "scan": "事前チェック: {label}",
+                "scanLabels": {
+                    "clear": "問題なし",
+                    "flagged": "要注意",
+                    "held": "保留",
+                    "queued": "待機中",
+                    "unavailable": "利用不可"
+                },
+                "ingredients": "材料 ({n})",
+                "per100": "100あたり {kcal} kcal",
+                "energy": "表示 {kcal} kcal",
+                "energyCheck": "検算 4P+4C+9F = {kcal} kcal",
+                "noNutrition": "栄養値なし。",
+                "locked": "写真を確認し、材料までスクロールすると決定できます。",
+                "approve": "承認",
+                "reject": "却下",
+                "remove": "削除",
+                "restore": "復元",
+                "reason": "理由",
+                "reasonChoose": "理由を選択",
+                "scope": "範囲",
+                "scopeShowcase": "ショーケースのみ",
+                "scopeEverywhere": "すべて",
+                "facts": "投稿者への説明",
+                "factsHint": "任意。",
+                "factsRequired": "「その他」では必須です。",
+                "send": "決定を送信",
+                "cancel": "キャンセル",
+                "history": "履歴"
+            },
+            "notices": {
+                "empty": "未処理の通報はありません。",
+                "csam": "CSAMの通報",
+                "legalReason": "法的理由",
+                "reporter": "通報者",
+                "snapshot": "通報者が見た内容",
+                "dismiss": "却下する",
+                "action": "投稿を削除"
+            },
+            "log": {
+                "empty": "まだイベントはありません。",
+                "open": "開く",
+                "close": "閉じる",
+                "more": "古いイベント"
+            }
         }
-    
     },
     "header": {
         "particles": "パーティクル",

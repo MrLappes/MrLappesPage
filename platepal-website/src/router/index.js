@@ -1,6 +1,7 @@
 import { createRouter, createWebHistory } from 'vue-router';
 import HomePage from '../components/HomePage.vue';
 import { applyRobots } from './seo.js';
+import { setUnauthorizedHandler, token } from '../showcase/adminSession.js';
 
 // The PlatePal Tracker legal pages bring their own full-width layout and
 // background, so the app shell drops the page container and the particle
@@ -155,7 +156,20 @@ const routes = [
     component: () => import('../views/showcase/GoTest.vue'),
     meta: { ...trackerLegal, robots: 'noindex', titleKey: 'showcase.tester.title' }
   },
-  // Old wiki links. The admin pages move in a later task; /recipes/admin has no route yet.
+  // Moderation, not linked from the navigation. Every page here is noindex.
+  {
+    path: '/recipes/admin/login',
+    name: 'AdminLogin',
+    component: () => import('../views/showcase/AdminLogin.vue'),
+    meta: { ...trackerLegal, robots: 'noindex, nofollow', titleKey: 'showcase.admin.metaTitle' }
+  },
+  {
+    path: '/recipes/admin',
+    name: 'AdminQueue',
+    component: () => import('../views/showcase/AdminQueue.vue'),
+    meta: { ...trackerLegal, requiresShowcaseAdmin: true, robots: 'noindex, nofollow', titleKey: 'showcase.admin.metaTitle' }
+  },
+  // Old wiki links.
   { path: '/wiki/admin/:rest(.*)*', redirect: '/recipes/admin' },
   { path: '/wiki/:rest(.*)*', redirect: '/recipes' },
   { path: '/imprint', redirect: '/impressum' },
@@ -176,6 +190,16 @@ const router = createRouter({
       return { top: 0 };
     }
   }
+});
+
+// The admin token is in memory only: a visit without it, or after a reload, goes to the login.
+router.beforeEach((to) => {
+  if (to.meta.requiresShowcaseAdmin && !token.value) return { path: '/recipes/admin/login', replace: true };
+  if (to.name === 'AdminLogin' && token.value) return { path: '/recipes/admin', replace: true };
+  return true;
+});
+setUnauthorizedHandler(() => {
+  if (router.currentRoute.value.path !== '/recipes/admin/login') router.push('/recipes/admin/login');
 });
 
 router.afterEach(applyRobots);

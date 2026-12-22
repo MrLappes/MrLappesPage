@@ -74,3 +74,25 @@ export function sendReport(body, fetchImpl) {
 export function adminRequest(method, path, body, token, fetchImpl) {
   return request(method, path, { body, token, fetchImpl })
 }
+
+// An admin image: the bearer cannot ride on an <img>, so the bytes come through
+// fetch and the page shows them from an object URL.
+export async function adminBlob(path, token, fetchImpl) {
+  if (typeof path !== 'string' || !path.startsWith('/') || path.startsWith('//')) {
+    throw new ApiError(0, 'bad_path', 'API paths start with a single slash')
+  }
+  let response
+  try {
+    response = await (fetchImpl || fetch)(`${API_BASE}${path}`, {
+      method: 'GET', headers: { Authorization: `Bearer ${token}` }, credentials: 'omit',
+    })
+  } catch {
+    throw new ApiError(0, 'network')
+  }
+  if (!response.ok) {
+    let data = null
+    try { data = await response.json() } catch { data = null }
+    throw new ApiError(response.status, data?.error?.code || `http_${response.status}`, data?.error?.message)
+  }
+  return response.blob()
+}

@@ -194,8 +194,99 @@ export default {
         "rules": {
             "metaTitle": "Pravidla komunity - PlatePal",
             "fallbackNote": "Pravidla komunity existují jen v němčině a angličtině. Čteš anglický text; právně rozhodující je německý text."
+        },
+        "admin": {
+            "metaTitle": "Moderace",
+            "title": "Moderace",
+            "logout": "Odhlásit",
+            "loading": "Načítání…",
+            "loadError": "Nepodařilo se načíst.",
+            "retry": "Zkusit znovu",
+            "empty": "Nic tu nečeká.",
+            "login": {
+                "title": "Přihlášení do moderace",
+                "email": "E-mail",
+                "password": "Heslo",
+                "code": "Kód z autentizační aplikace nebo záložní kód",
+                "codeHint": "Šest číslic nebo jeden z jednorázových záložních kódů.",
+                "submit": "Přihlásit",
+                "submitting": "Přihlašování…",
+                "failed": "Přihlášení se nezdařilo.",
+                "rate": "Příliš mnoho pokusů. Zkus to později.",
+                "network": "Server není dostupný. Zkus to znovu."
+            },
+            "lanes": {
+                "review": "Ke kontrole",
+                "held": "Zadrženo",
+                "unscreened": "Bez předkontroly",
+                "published": "Zveřejněno"
+            },
+            "tabs": {
+                "notices": "Oznámení",
+                "log": "Záznam"
+            },
+            "errors": {
+                "stale": "Příspěvek se změnil po otevření, nic nebylo rozhodnuto. Seznam byl znovu načten.",
+                "decided": "O tomto příspěvku už bylo rozhodnuto. Seznam byl znovu načten.",
+                "generic": "Rozhodnutí se nepodařilo odeslat. Seznam byl znovu načten."
+            },
+            "undo": {
+                "text": "{action}: „{title}“ se odešle za {seconds} s.",
+                "undo": "Zpět",
+                "sending": "Odesílání…"
+            },
+            "post": {
+                "photoLoading": "Načítání fotky…",
+                "photoError": "Fotku se nepodařilo načíst.",
+                "photoNone": "Bez fotky.",
+                "servings": "Porce: {n}",
+                "authorCounts": "schváleno {approved}, zamítnuto {rejected}",
+                "scan": "Předkontrola: {label}",
+                "scanLabels": {
+                    "clear": "bez nálezu",
+                    "flagged": "označeno",
+                    "held": "zadrženo",
+                    "queued": "čeká",
+                    "unavailable": "nedostupná"
+                },
+                "ingredients": "Ingredience ({n})",
+                "per100": "{kcal} kcal na 100",
+                "energy": "uvedeno {kcal} kcal",
+                "energyCheck": "kontrola 4B+4S+9T = {kcal} kcal",
+                "noNutrition": "Bez nutričních hodnot.",
+                "locked": "Prohlédni si fotku a projdi ingredience, aby se rozhodnutí odemklo.",
+                "approve": "Schválit",
+                "reject": "Zamítnout",
+                "remove": "Odebrat",
+                "restore": "Obnovit",
+                "reason": "Důvod",
+                "reasonChoose": "Vyber důvod",
+                "scope": "Rozsah",
+                "scopeShowcase": "Jen showcase",
+                "scopeEverywhere": "Všude",
+                "facts": "Informace pro autora",
+                "factsHint": "Nepovinné.",
+                "factsRequired": "Povinné u „Něco jiného“.",
+                "send": "Odeslat rozhodnutí",
+                "cancel": "Zrušit",
+                "history": "Průběh"
+            },
+            "notices": {
+                "empty": "Žádná otevřená oznámení.",
+                "csam": "Nahlášeno CSAM",
+                "legalReason": "Právní důvod",
+                "reporter": "Oznamovatel",
+                "snapshot": "Co oznamovatel viděl",
+                "dismiss": "Zamítnout oznámení",
+                "action": "Odebrat příspěvek"
+            },
+            "log": {
+                "empty": "Zatím žádné události.",
+                "open": "Otevřít",
+                "close": "Zavřít",
+                "more": "Starší události"
+            }
         }
-    
     },
     "header": {
         "particles": "Partikle",

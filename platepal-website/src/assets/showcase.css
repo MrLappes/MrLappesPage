@@ -155,3 +155,33 @@
 .sc-stats dt { color: var(--tl-muted); font-size: .9rem; }
 .sc-stats dd { margin: 0; font-size: 1.8rem; font-weight: 600; color: var(--tl-ink); }
 .sc-count-list { margin: 0 0 1rem; padding-left: 1.2rem; }
+
+/* ---------- Moderation (/recipes/admin), phone first ---------- */
+
+.sc-admin { padding-top: 1rem; padding-bottom: 6rem; max-width: 40rem; }
+.sc-admin-head { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+.sc-admin-head h1 { font-family: var(--tl-mono); font-size: 1.1rem; letter-spacing: .08em; text-transform: uppercase; margin: 0; }
+.sc-admin-tabs { display: flex; flex-wrap: wrap; gap: .4rem; margin: 1rem 0; }
+.sc-admin-tabs button { font: inherit; font-size: .85rem; min-height: 2.75rem; padding: .4rem .8rem; cursor: pointer; background: var(--tl-surface); color: var(--tl-text); border: 1px solid var(--tl-line); }
+.sc-admin-tabs button[aria-pressed='true'] { background: var(--tl-accent); color: var(--tl-on-accent); border-color: var(--tl-accent); }
+.sc-admin-post { margin: 1rem 0; }
+.sc-admin-photo img { display: block; width: 100%; height: auto; }
+.sc-admin-photo p { margin: .5rem 1rem; }
+.sc-admin-body { padding: 1rem; }
+.sc-admin-title { font-size: 1.5rem; line-height: 1.2; margin: 0 0 .25rem; color: var(--tl-ink); overflow-wrap: anywhere; }
+.sc-admin-caption, .sc-admin-note { white-space: pre-wrap; overflow-wrap: anywhere; font-size: 1.05rem; }
+.sc-admin-note { border-left: 3px solid var(--tl-line); padding-left: .75rem; font-style: italic; }
+.sc-admin-ingredients { list-style: none; padding: 0; margin: 0 0 .75rem; }
+.sc-admin-ingredients li { padding: .2rem 0; border-bottom: 1px solid var(--tl-line); overflow-wrap: anywhere; }
+.sc-admin-actions { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: 1rem; }
+.sc-admin-actions .sc-button { min-height: 3rem; flex: 1 1 8rem; }
+.sc-admin-form { margin-top: 1rem; }
+.sc-admin-form fieldset { border: 1px solid var(--tl-line); }
+.sc-admin-form fieldset label { display: block; padding: .3rem 0; }
+.sc-admin-undo { position: fixed; left: .75rem; right: .75rem; bottom: .75rem; z-index: 20; padding: .75rem 1rem; display: flex; align-items: center; justify-content: space-between; gap: 1rem; border-color: var(--tl-accent); }
+.sc-admin-undo p { margin: 0; overflow-wrap: anywhere; }
+.sc-admin-log { list-style: none; padding: 0; }
+.sc-admin-log li { padding: .4rem 0; border-bottom: 1px solid var(--tl-line); overflow-wrap: anywhere; font-size: .85rem; }
+.sc-admin-flag { color: #b3261e; }
+.sc .sc-button.sc-button-quiet { background: var(--tl-surface); color: var(--tl-text); border-color: var(--tl-line); }
+.sc button:disabled { opacity: .55; cursor: not-allowed; }

@@ -193,8 +193,99 @@ export default {
         "rules": {
             "metaTitle": "Community-Regeln - PlatePal",
             "fallbackNote": "Die Community-Regeln gibt es nur auf Deutsch und Englisch. Maßgeblich ist der deutsche Text."
+        },
+        "admin": {
+            "metaTitle": "Moderation",
+            "title": "Moderation",
+            "logout": "Abmelden",
+            "loading": "Lädt …",
+            "loadError": "Konnte nicht geladen werden.",
+            "retry": "Erneut versuchen",
+            "empty": "Hier wartet nichts.",
+            "login": {
+                "title": "Moderation anmelden",
+                "email": "E-Mail",
+                "password": "Passwort",
+                "code": "Code aus der Authenticator-App oder ein Wiederherstellungscode",
+                "codeHint": "Sechs Ziffern oder einer deiner einmaligen Wiederherstellungscodes.",
+                "submit": "Anmelden",
+                "submitting": "Anmeldung läuft …",
+                "failed": "Anmeldung fehlgeschlagen.",
+                "rate": "Zu viele Versuche. Versuche es später erneut.",
+                "network": "Der Server ist nicht erreichbar. Versuche es erneut."
+            },
+            "lanes": {
+                "review": "Prüfen",
+                "held": "Zurückgehalten",
+                "unscreened": "Nicht vorgeprüft",
+                "published": "Veröffentlicht"
+            },
+            "tabs": {
+                "notices": "Meldungen",
+                "log": "Protokoll"
+            },
+            "errors": {
+                "stale": "Der Beitrag wurde geändert, nachdem du ihn geöffnet hast. Es wurde nichts entschieden, die Liste wurde neu geladen.",
+                "decided": "Dieser Beitrag wurde bereits entschieden. Die Liste wurde neu geladen.",
+                "generic": "Die Entscheidung konnte nicht gesendet werden. Die Liste wurde neu geladen."
+            },
+            "undo": {
+                "text": "{action}: „{title}“ wird in {seconds} s gesendet.",
+                "undo": "Rückgängig",
+                "sending": "Wird gesendet …"
+            },
+            "post": {
+                "photoLoading": "Foto wird geladen …",
+                "photoError": "Das Foto konnte nicht geladen werden.",
+                "photoNone": "Kein Foto.",
+                "servings": "{n} Portionen",
+                "authorCounts": "{approved} freigegeben, {rejected} abgelehnt",
+                "scan": "Vorprüfung: {label}",
+                "scanLabels": {
+                    "clear": "unauffällig",
+                    "flagged": "markiert",
+                    "held": "zurückgehalten",
+                    "queued": "wartet",
+                    "unavailable": "nicht verfügbar"
+                },
+                "ingredients": "Zutaten ({n})",
+                "per100": "{kcal} kcal pro 100",
+                "energy": "{kcal} kcal angegeben",
+                "energyCheck": "Prüfung 4E+4K+9F = {kcal} kcal",
+                "noNutrition": "Keine Nährwerte.",
+                "locked": "Sieh dir das Foto an und scrolle durch die Zutaten, um die Entscheidung freizuschalten.",
+                "approve": "Freigeben",
+                "reject": "Ablehnen",
+                "remove": "Entfernen",
+                "restore": "Wiederherstellen",
+                "reason": "Grund",
+                "reasonChoose": "Grund wählen",
+                "scope": "Umfang",
+                "scopeShowcase": "Nur Showcase",
+                "scopeEverywhere": "Überall",
+                "facts": "Angaben für die Autorin oder den Autor",
+                "factsHint": "Optional.",
+                "factsRequired": "Pflicht bei „Etwas anderes“.",
+                "send": "Entscheidung senden",
+                "cancel": "Abbrechen",
+                "history": "Verlauf"
+            },
+            "notices": {
+                "empty": "Keine offenen Meldungen.",
+                "csam": "CSAM gemeldet",
+                "legalReason": "Rechtsgrund",
+                "reporter": "Meldende Person",
+                "snapshot": "Was die meldende Person gesehen hat",
+                "dismiss": "Verwerfen",
+                "action": "Beitrag entfernen"
+            },
+            "log": {
+                "empty": "Noch keine Ereignisse.",
+                "open": "Öffnen",
+                "close": "Schließen",
+                "more": "Ältere Ereignisse"
+            }
         }
-    
     },
     "header": {
         "particles": "Partikel",

@@ -193,8 +193,99 @@ export default {
         "rules": {
             "metaTitle": "Community rules - PlatePal",
             "fallbackNote": "The community rules exist in German and English only. You are reading the English text; the German text is legally authoritative."
+        },
+        "admin": {
+            "metaTitle": "Moderation",
+            "title": "Moderation",
+            "logout": "Log out",
+            "loading": "Loading…",
+            "loadError": "Could not load.",
+            "retry": "Try again",
+            "empty": "Nothing waiting here.",
+            "login": {
+                "title": "Moderation sign-in",
+                "email": "E-mail",
+                "password": "Password",
+                "code": "Code from the authenticator app, or a recovery code",
+                "codeHint": "Six digits, or one of your single-use recovery codes.",
+                "submit": "Sign in",
+                "submitting": "Signing in…",
+                "failed": "Sign-in failed.",
+                "rate": "Too many attempts. Try again later.",
+                "network": "Could not reach the server. Try again."
+            },
+            "lanes": {
+                "review": "Review",
+                "held": "Held",
+                "unscreened": "Not pre-screened",
+                "published": "Published"
+            },
+            "tabs": {
+                "notices": "Notices",
+                "log": "Log"
+            },
+            "errors": {
+                "stale": "The post changed after you opened it, so nothing was decided. The list was reloaded.",
+                "decided": "This post was already decided. The list was reloaded.",
+                "generic": "The decision could not be sent. The list was reloaded."
+            },
+            "undo": {
+                "text": "{action}: “{title}” is sent in {seconds} s.",
+                "undo": "Undo",
+                "sending": "Sending…"
+            },
+            "post": {
+                "photoLoading": "Loading the photo…",
+                "photoError": "The photo could not be loaded.",
+                "photoNone": "No photo.",
+                "servings": "{n} servings",
+                "authorCounts": "{approved} approved, {rejected} rejected",
+                "scan": "Pre-screen: {label}",
+                "scanLabels": {
+                    "clear": "clear",
+                    "flagged": "flagged",
+                    "held": "held",
+                    "queued": "waiting",
+                    "unavailable": "unavailable"
+                },
+                "ingredients": "Ingredients ({n})",
+                "per100": "{kcal} kcal per 100",
+                "energy": "{kcal} kcal stated",
+                "energyCheck": "check 4P+4C+9F = {kcal} kcal",
+                "noNutrition": "No nutrition values.",
+                "locked": "Look at the photo and scroll through the ingredients to unlock the decision.",
+                "approve": "Approve",
+                "reject": "Reject",
+                "remove": "Remove",
+                "restore": "Restore",
+                "reason": "Reason",
+                "reasonChoose": "Choose a reason",
+                "scope": "Scope",
+                "scopeShowcase": "Showcase only",
+                "scopeEverywhere": "Everywhere",
+                "facts": "Facts for the author",
+                "factsHint": "Optional.",
+                "factsRequired": "Required for “Something else”.",
+                "send": "Send decision",
+                "cancel": "Cancel",
+                "history": "History"
+            },
+            "notices": {
+                "empty": "No open notices.",
+                "csam": "CSAM reported",
+                "legalReason": "Legal reason",
+                "reporter": "Reporter",
+                "snapshot": "What the reporter saw",
+                "dismiss": "Dismiss",
+                "action": "Remove the post"
+            },
+            "log": {
+                "empty": "No events yet.",
+                "open": "Open",
+                "close": "Close",
+                "more": "Older events"
+            }
         }
-    
     },
     "header": {
         "particles": "Particles",
