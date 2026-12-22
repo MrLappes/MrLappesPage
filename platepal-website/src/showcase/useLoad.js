@@ -10,7 +10,7 @@ import { showcaseConfig } from '../config/showcase.js'
 // `invalid()` runs first; when it is true nothing is fetched at all.
 export function useLoad(source, loader, invalid = () => false) {
   const data = ref(null)
-  const state = ref('loading') // loading | ok | notfound | gone | soon | retry
+  const state = ref('loading') // loading | ok | notfound | gone | soon | expired | retry
   let run = 0
 
   async function load() {
@@ -28,9 +28,13 @@ export function useLoad(source, loader, invalid = () => false) {
       state.value = 'ok'
     } catch (error) {
       if (id !== run) return
-      const anonymousPreview = showcaseConfig.showcasePreview && !token.value
-      if (showcaseConfig.showcasePreview && isNotOpenYet(error)) state.value = 'soon'
-      else if (anonymousPreview && error instanceof ApiError && error.status === 404) state.value = 'soon'
+      const preview = showcaseConfig.showcasePreview
+      const admin = !!token.value
+      if (preview && admin && error instanceof ApiError && error.status === 401) {
+        token.value = '' // an expired admin token: back to what a visitor sees
+        state.value = 'expired'
+      } else if (preview && isNotOpenYet(error) && !(admin && error.status === 404)) state.value = 'soon'
+      else if (preview && !admin && error instanceof ApiError && error.status === 404) state.value = 'soon'
       else if (error instanceof ApiError && error.status === 404) state.value = 'notfound'
       else if (error instanceof ApiError && error.status === 410) state.value = 'gone'
       else state.value = 'retry'

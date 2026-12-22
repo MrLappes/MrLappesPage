@@ -2,10 +2,11 @@
 import { computed, onMounted, ref, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { useI18n } from 'vue-i18n'
-import { getFeed, isNotOpenYet } from '../../showcase/api.js'
+import { ApiError, getFeed, isNotOpenYet } from '../../showcase/api.js'
 import PlatformFilter from '../../components/showcase/PlatformFilter.vue'
 import PostCard from '../../components/showcase/PostCard.vue'
 import OpenSoon from '../../components/showcase/OpenSoon.vue'
+import { token } from '../../showcase/adminSession.js'
 import { showcaseConfig } from '../../config/showcase.js'
 import TesterCallout from '../../components/showcase/TesterCallout.vue'
 import '../../assets/showcase.css'
@@ -32,6 +33,7 @@ const posts = ref([])
 const cursor = ref(null)
 const loading = ref(false)
 const failed = ref(false)
+const expired = ref(false)
 const soon = ref(false) // preview: the feed is not open yet, which is not an error
 let run = 0
 
@@ -40,6 +42,7 @@ async function load(more = false) {
   loading.value = true
   failed.value = false
   soon.value = false
+  expired.value = false
   try {
     const page = await getFeed({
       origin: platform.value === 'all' ? undefined : platform.value,
@@ -51,7 +54,11 @@ async function load(more = false) {
     cursor.value = page.next_cursor ?? null
   } catch (error) {
     if (id !== run) return
-    if (showcaseConfig.showcasePreview && isNotOpenYet(error)) soon.value = true
+    if (showcaseConfig.showcasePreview && token.value && error instanceof ApiError && error.status === 401) {
+      token.value = ''
+      expired.value = true
+      soon.value = true
+    } else if (showcaseConfig.showcasePreview && isNotOpenYet(error)) soon.value = true
     else failed.value = true
   } finally {
     if (id === run) loading.value = false
@@ -71,7 +78,7 @@ const showEmpty = computed(() => !loading.value && !failed.value && posts.value.
 </script>
 
 <template>
-  <OpenSoon v-if="soon" />
+  <OpenSoon v-if="soon" :expired="expired" />
   <main v-else class="sc">
     <div class="sc-wrap">
       <header class="sc-hero tl-hero" data-test="hero">

@@ -20,7 +20,7 @@ onBeforeUnmount(() => robots?.remove())
 </script>
 
 <template>
-  <OpenSoon v-if="state === 'soon'" />
+  <OpenSoon v-if="state === 'soon' || state === 'expired'" :expired="state === 'expired'" />
   <NotFound v-else-if="state === 'notfound'" data-test="notfound" />
   <main v-else-if="state === 'gone'" class="sc" data-test="gone">
     <div class="sc-wrap sc-go">

@@ -2,6 +2,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { mount, flushPromises } from '@vue/test-utils'
 import Feed from './Feed.vue'
 import { makeI18n, makeRouter } from '../../../test/mountHelpers.js'
+import { token } from '../../showcase/adminSession.js'
 import { showcaseConfig } from '../../config/showcase.js'
 
 const post = (over = {}) => ({
@@ -57,6 +58,15 @@ describe('Feed while the preview is on', () => {
     expect(wrapper.find('[data-test=soon] [role=alert]').exists()).toBe(false)
     expect(wrapper.find('[data-test=soon-admin]').attributes('href')).toBe('/recipes/admin/login')
     expect(document.head.querySelector('meta[name=robots]')?.content).toBe('noindex')
+  })
+
+  it('an expired admin token (401) is cleared and shows open-soon with a sign-in-again link', async () => {
+    token.value = 'ppad_old'
+    answer(401, 'platepal_admin_unauthorized')
+    await mountFeed('/recipes', null)
+    expect(token.value).toBe('')
+    expect(wrapper.find('[data-test=soon-admin]').text()).toBe('Sign in again')
+    expect(wrapper.find('[data-test=error]').exists()).toBe(false)
   })
 
   it('other failures stay an error with retry', async () => {

@@ -58,7 +58,8 @@ export default {
             "title": "Recepty se brzy otevřou",
             "text": "Komunitní recepty ještě nejsou otevřené. Zkus to prosím za chvíli znovu.",
             "home": "Zpět na úvodní stránku",
-            "admin": "Admin"
+            "admin": "Admin",
+            "signInAgain": "Přihlásit se znovu"
         },
         "state": {
             "loading": "Načítání",

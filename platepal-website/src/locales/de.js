@@ -57,7 +57,8 @@ export default {
             "title": "Rezepte starten bald",
             "text": "Die Community-Rezepte sind noch nicht geöffnet. Schau bald wieder vorbei.",
             "home": "Zurück zur Startseite",
-            "admin": "Admin"
+            "admin": "Admin",
+            "signInAgain": "Erneut anmelden"
         },
         "state": {
             "loading": "Lädt",

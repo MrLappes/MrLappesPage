@@ -57,7 +57,8 @@ export default {
             "title": "Recipes open soon",
             "text": "The community recipes are not open yet. Please come back in a little while.",
             "home": "Back to the start page",
-            "admin": "Admin"
+            "admin": "Admin",
+            "signInAgain": "Sign in again"
         },
         "state": {
             "loading": "Loading",

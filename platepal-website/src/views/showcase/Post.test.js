@@ -199,6 +199,36 @@ describe('Post page', () => {
     }
   })
 
+  it('with an admin session a 404 platepal_not_found is the real not-found page', async () => {
+    token.value = 'ppad_testtoken'
+    vi.stubGlobal('fetch', vi.fn(async () => ({ ok: false, status: 404, json: async () => ({ error: { code: 'platepal_not_found' } }) })))
+    for (const path of ['/recipes/p/abcdefghijkl', '/recipes/u/ghost']) {
+      const w = await open(path)
+      expect(t(w, 'notfound').exists()).toBe(true)
+      expect(t(w, 'soon').exists()).toBe(false)
+      w.unmount()
+    }
+  })
+
+  it('an expired admin token (401) is cleared and shows open-soon with a sign-in-again link', async () => {
+    for (const path of ['/recipes/p/abcdefghijkl', '/recipes/u/mia_k']) {
+      token.value = 'ppad_old'
+      vi.stubGlobal('fetch', vi.fn(async () => ({ ok: false, status: 401, json: async () => ({ error: { code: 'platepal_admin_unauthorized' } }) })))
+      const w = await open(path)
+      expect(token.value).toBe('')
+      expect(t(w, 'soon').exists()).toBe(true)
+      expect(t(w, 'soon-admin').text()).toBe('Sign in again')
+      expect(t(w, 'soon-admin').attributes('href')).toBe('/recipes/admin/login')
+      w.unmount()
+    }
+  })
+
+  it('the author page answers the showcase-off 503 with open-soon', async () => {
+    vi.stubGlobal('fetch', vi.fn(async () => ({ ok: false, status: 503, json: async () => ({ error: { code: 'platepal_showcase_off' } }) })))
+    const w = await open('/recipes/u/mia_k')
+    expect(t(w, 'soon').exists()).toBe(true)
+  })
+
   it('with an admin session a 410 stays gone and a 503 stays a retry', async () => {
     token.value = 'ppad_testtoken'
     stubFetch({ '/showcase/posts/abcdefghijkl': 503 })
