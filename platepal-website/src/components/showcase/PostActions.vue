@@ -2,7 +2,7 @@
 import { computed, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 import AppLinkPanel from './AppLinkPanel.vue'
-import { eatIntentUrl, eatLink, eatWebUrl, isAndroid, trackIntentUrl, trackLink } from '../../showcase/links.js'
+import { eatIntentUrl, eatLink, eatQrLink, eatWebUrl, isAndroid, trackIntentUrl, trackLink } from '../../showcase/links.js'
 import { installUrl } from '../../config/appLinks.js'
 
 const props = defineProps({ post: { type: Object, required: true } })
@@ -12,6 +12,7 @@ const android = computed(() => isAndroid(typeof navigator === 'undefined' ? '' :
 const open = ref(null) // 'tracker' | 'platepal' | null
 // Null for a recipe without a usable name: the button stays hidden.
 const eat = computed(() => eatLink(props.post))
+const eatQr = computed(() => eatQrLink(props.post))
 const eatIntent = computed(() => eatIntentUrl(props.post))
 const eatWeb = computed(() => eatWebUrl(props.post))
 
@@ -39,9 +40,9 @@ function toggle(app) {
       @close="open = null"
     />
     <AppLinkPanel
-      v-else-if="open === 'platepal' && eat"
+      v-else-if="open === 'platepal' && eat && eatQr"
       app="platepal"
-      :qr-value="eat"
+      :qr-value="eatQr"
       :primary-url="eatWeb || installUrl('platepal')"
       :primary-label="eatWeb ? t('showcase.actions.openWeb') : t('showcase.actions.getPlatePal')"
       @close="open = null"

@@ -6,7 +6,7 @@ import Author from './Author.vue'
 import GoLanding from './GoLanding.vue'
 import { makeI18n } from '../../../test/mountHelpers.js'
 import { ApiError } from '../../showcase/api.js'
-import { eatIntentUrl, eatLink, trackIntentUrl, trackLink } from '../../showcase/links.js'
+import { eatIntentUrl, eatLink, eatQrLink, trackIntentUrl, trackLink } from '../../showcase/links.js'
 import { appLinks, installUrl } from '../../config/appLinks.js'
 import en from '../../locales/en.js'
 import de from '../../locales/de.js'
@@ -109,12 +109,13 @@ describe('Post page', () => {
     expect(panel.find('ol').exists()).toBe(true)
   })
 
-  it('the PlatePal panel QR value is eatLink(post) and offers the web app while webCreatePlate is on', async () => {
+  it('the PlatePal panel QR is the short eat link and the button offers the web app while webCreatePlate is on', async () => {
     stubFetch({ '/showcase/posts/abcdefghijkl': post() })
     const w = await open('/recipes/p/abcdefghijkl')
     await t(w, 'eat').trigger('click')
     const panel = w.findComponent({ name: 'AppLinkPanel' })
-    expect(panel.props('qrValue')).toBe(eatLink(post()))
+    expect(panel.props('qrValue')).toBe(eatQrLink(post()))
+    expect(panel.props('qrValue')).toBe('https://plate-pal.de/go/eat/abcdefghijkl')
     expect(panel.props('primaryUrl')).toBe(eatLink(post()))
   })
 
@@ -280,11 +281,20 @@ describe('GoLanding', () => {
     expect(w.findAll('ol a').length).toBeGreaterThan(0)
   })
 
-  it('/go/eat/:id uses the PlatePal link and steps', async () => {
+  it('/go/eat/:id uses the short PlatePal link and steps', async () => {
     stubFetch({ '/showcase/posts/abcdefghijkl': post() })
     const w = await open('/go/eat/abcdefghijkl')
-    expect(w.findComponent({ name: 'QrCode' }).props('value')).toBe(eatLink(post()))
+    expect(w.findComponent({ name: 'QrCode' }).props('value')).toBe(eatQrLink(post()))
     expect(w.findAll('ol a').map((a) => a.attributes('href'))).toContain(appLinks.platepal.optInUrl)
+  })
+
+  it('a 50-ingredient recipe still gets a QR value that fits a code', async () => {
+    const big = post({ ingredients: Array.from({ length: 50 }, (_, i) => ({ name: `Zutat ${i} ${'ä'.repeat(80)}`, amount: 1, unit: 'g', barcode: null })) })
+    stubFetch({ '/showcase/posts/abcdefghijkl': big })
+    const w = await open('/recipes/p/abcdefghijkl')
+    await t(w, 'eat').trigger('click')
+    expect(w.findComponent({ name: 'AppLinkPanel' }).props('qrValue')).toBe('https://plate-pal.de/go/eat/abcdefghijkl')
+    expect(eatLink(big).length).toBeGreaterThan(2900)
   })
 
   it('a malformed id never reaches the API', async () => {

@@ -3,7 +3,7 @@ import { computed } from 'vue'
 import { useRoute } from 'vue-router'
 import { useI18n } from 'vue-i18n'
 import { getPost } from '../../showcase/api.js'
-import { eatIntentUrl, eatLink, eatWebUrl, isAndroid, isPostId, trackIntentUrl, trackLink } from '../../showcase/links.js'
+import { eatIntentUrl, eatQrLink, eatWebUrl, isAndroid, isPostId, trackIntentUrl, trackLink } from '../../showcase/links.js'
 import { useLoad } from '../../showcase/useLoad.js'
 import { installUrl, isTesting } from '../../config/appLinks.js'
 import LoadState from '../../components/showcase/LoadState.vue'
@@ -22,7 +22,7 @@ const { data: post, state, reload } = useLoad(id, () => getPost(id.value), () =>
 const android = computed(() => isAndroid(typeof navigator === 'undefined' ? '' : navigator.userAgent))
 const appName = computed(() => t(props.app === 'tracker' ? 'showcase.tester.appTracker' : 'showcase.tester.appPlatePal'))
 const intent = computed(() => (props.app === 'tracker' ? trackIntentUrl(id.value) : eatIntentUrl(post.value)))
-const qr = computed(() => (props.app === 'tracker' ? trackLink(id.value) : eatLink(post.value)))
+const qr = computed(() => (props.app === 'tracker' ? trackLink(id.value) : eatQrLink(post.value)))
 const primary = computed(() => (props.app === 'tracker' ? installUrl('tracker') : eatWebUrl(post.value) || installUrl('platepal')))
 </script>
 

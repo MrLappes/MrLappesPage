@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 import {
-  createPlatePayload, cutText, eatIntentUrl, eatLink, eatWebUrl, isAndroid, isPostId,
+  createPlatePayload, cutText, eatIntentUrl, eatLink, eatQrLink, eatWebUrl, isAndroid, isPostId,
   postUrl, trackIntentUrl, trackLink,
 } from './links.js'
 import { withConfig } from '../../test/helpers.js'
@@ -118,5 +118,18 @@ describe('links', () => {
     expect(isAndroid('Mozilla/5.0 (X11; Linux x86_64) Chrome/126.0 Safari/537.36')).toBe(false)
     expect(isAndroid('')).toBe(false)
     expect(isAndroid(undefined)).toBe(false)
+  })
+
+  it('the Eat QR code holds the short landing link, never the whole create-plate URL', () => {
+    expect(eatQrLink(post)).toBe('https://plate-pal.de/go/eat/abcdefghijkl')
+    expect(eatQrLink({ ...post, id: 'ab cd/ef&gh?' })).toBe('https://plate-pal.de/go/eat/ab%20cd%2Fef%26gh%3F')
+    expect(eatQrLink({ ...post, title: ' ' })).toBeNull()
+    const big = {
+      ...post,
+      caption: 'x'.repeat(300),
+      ingredients: Array.from({ length: 50 }, (_, i) => ({ name: `Zutat Nummer ${i} mit einem langen Namen ${'ä'.repeat(70)}`, amount: 1, unit: 'g' })),
+    }
+    expect(eatLink(big).length).toBeGreaterThan(2900) // too much for a QR code
+    expect(eatQrLink(big).length).toBeLessThan(60)
   })
 })

@@ -118,6 +118,13 @@ export function eatLink(post) {
   return webCreatePlate(post)
 }
 
+// What the Eat QR code holds: the short landing link, which fits any recipe (the full
+// create-plate URL of a big recipe is too long for a QR code). Null for an empty name.
+export function eatQrLink(post) {
+  if (!createPlatePayload(post)) return null
+  return `${SITE}/go/eat/${encodeURIComponent(post.id)}`
+}
+
 // Null while the config says the web app does not accept create-plate.
 export function eatWebUrl(post) {
   return appLinks.platepal.webCreatePlate ? webCreatePlate(post) : null
