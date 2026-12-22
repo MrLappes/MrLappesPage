@@ -191,13 +191,13 @@ const toggleTouchMode = () => {
             {{ t('waubble.nav') }}
           </router-link>
           <router-link
-            to="/wiki"
+            to="/recipes"
             class="px-3 py-1.5 rounded-md text-sm font-medium transition-colors duration-200"
-            :class="route.path.startsWith('/wiki')
+            :class="route.path.startsWith('/recipes')
               ? 'bg-[#e384c7]/15 text-[#9e6593] dark:text-[#e384c7]'
               : 'text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700'"
           >
-            {{ t('wiki.nav') }}
+            {{ t('showcase.nav') }}
           </router-link>
         </nav>
 
@@ -336,14 +336,14 @@ const toggleTouchMode = () => {
               🐶 {{ t('waubble.nav') }}
             </router-link>
             <router-link
-              to="/wiki"
+              to="/recipes"
               @click="mobileMenuOpen = false"
               class="flex-1 text-center px-3 py-2 rounded-md text-sm font-medium transition-colors duration-200"
-              :class="route.path.startsWith('/wiki')
+              :class="route.path.startsWith('/recipes')
                 ? 'bg-gradient-to-r from-[#e384c7] to-[#9e6593] text-white shadow'
                 : 'bg-gray-100 dark:bg-gray-700 text-gray-700 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-600'"
             >
-              📖 {{ t('wiki.nav') }}
+              📖 {{ t('showcase.nav') }}
             </router-link>
           </div>
 

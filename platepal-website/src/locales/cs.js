@@ -1,129 +1,9 @@
 export default {
-    "wiki": {
+    "showcase": {
         "nav": "Recepty",
-        "recipes": {
-            "title": "Wiki receptů",
-            "subtitle": "Procházejte recepty s automatickými nutričními hodnotami",
-            "searchPlaceholder": "Hledat recepty…",
-            "empty": "Zatím žádné recepty. Zkuste to brzy znovu!"
-        },
-        "ingredients": {
-            "title": "Suroviny",
-            "subtitle": "Nutriční hodnoty každé suroviny",
-            "searchPlaceholder": "Hledat suroviny…",
-            "empty": "Zatím žádné suroviny."
-        },
-        "recipe": {
-            "back": "Zpět na recepty",
-            "notFound": "Recept nenalezen.",
-            "servings": "{count} porcí",
-            "perServing": "porce",
-            "ingredients": "Suroviny",
-            "instructions": "Postup",
-            "export": {
-                "button": "Exportovat do PlatePal Tracker",
-                "hint": "P\u0159idat tento recept jako pokrm do aplikace PlatePal Tracker.",
-                "perServing": "Na porci",
-                "wholeRecipe": "Cel\u00fd recept",
-                "copy": "Kop\u00edrovat JSON",
-                "download": "St\u00e1hnout soubor",
-                "copied": "Zkop\u00edrov\u00e1no do schr\u00e1nky",
-                "downloaded": "Soubor sta\u017een",
-                "failed": "Export se nezda\u0159il",
-                "usage": "V aplikaci Tracker: vlo\u017ete JSON v Nastaven\u00ed \u2192 Import dat \u2192 Import z JSON, nebo otev\u0159ete sta\u017een\u00fd soubor pomoc\u00ed Vybrat soubor."
-            }
-        },
-        "ingredient": {
-            "back": "Zpět na suroviny",
-            "notFound": "Surovina nenalezena.",
-            "per100g": "Hodnoty na 100 g",
-            "about": "Popis",
-            "usedIn": "Použito v"
-        },
-        "nutrition": "Nutriční hodnoty",
-        "perServing": "Na porci",
-        "total": "Celkem",
-        "perServingHint": "Automaticky vypočítáno ze surovin pro {count} porcí.",
-        "nutrients": {
-            "kcal": "Kalorie",
-            "protein": "Bílkoviny",
-            "carbs": "Sacharidy",
-            "fat": "Tuky",
-            "fiber": "Vláknina",
-            "sugar": "Cukry",
-            "salt": "Sůl"
-        },
-        "imageUpload": {
-            "hint": "Není vybrán žádný obrázek",
-            "choose": "Nahrát obrázek",
-            "remove": "Odebrat",
-            "invalid": "Vyberte prosím obrázkový soubor.",
-            "tooLarge": "Obrázek je příliš velký (max. 8 MB).",
-            "failed": "Nahrání se nezdařilo."
-        },
-        "picker": {
-            "select": "Vyberte surovinu…",
-            "add": "Přidat",
-            "empty": "Žádné suroviny k dispozici. Nejprve nějakou vytvořte."
-        },
-        "editor": {
-            "linkPrompt": "Zadejte URL"
-        },
-        "admin": {
-            "login": {
-                "title": "Přístup administrátora",
-                "username": "Uživatelské jméno",
-                "password": "Heslo",
-                "submit": "Přihlásit se",
-                "invalid": "Neplatné přihlašovací údaje.",
-                "passwordMismatch": "Hesla se neshodují.",
-                "changeHint": "Z bezpečnostních důvodů si prosím zvolte nové heslo.",
-                "newPassword": "Nové heslo",
-                "confirmPassword": "Potvrďte heslo",
-                "setPassword": "Nastavit heslo",
-                "totpSetupHint": "Naskenujte tento QR kód aplikací autentikátoru a poté zadejte 6místný kód.",
-                "enterCode": "Ověřovací kód",
-                "enableTotp": "Zapnout dvoufázové ověření",
-                "totpHint": "Zadejte kód z aplikace autentikátoru.",
-                "verify": "Ověřit",
-                "recoveryHint": "Ztratili jste zařízení? Zadejte místo toho záložní kód.",
-                "invalidCode": "Neplatný kód.",
-                "recoveryTitle": "Uložte si záložní kódy",
-                "recoveryWarning": "Uschovejte je na bezpečném místě. Každý kód funguje jen jednou a zobrazí se pouze nyní.",
-                "download": "Stáhnout",
-                "copy": "Kopírovat",
-                "savedContinue": "Uložil jsem je — pokračovat"
-            },
-            "dashboard": {
-                "title": "Správa wiki",
-                "welcome": "Přihlášen jako {name}",
-                "recovery": "Záložní kódy",
-                "logout": "Odhlásit se",
-                "new": "Nový",
-                "draft": "Koncept",
-                "confirmDelete": "Smazat tuto položku? Tuto akci nelze vrátit.",
-                "confirmRegenerate": "Vygenerovat nové záložní kódy? Vaše staré kódy přestanou fungovat."
-            },
-            "editor": {
-                "newRecipe": "Nový recept",
-                "editRecipe": "Upravit recept",
-                "newIngredient": "Nová surovina",
-                "editIngredient": "Upravit surovinu",
-                "image": "Obrázek",
-                "nutritionPer100": "Nutriční hodnoty na 100 g",
-                "name": "Název",
-                "title": "Název",
-                "summary": "Krátký souhrn",
-                "description": "Popis",
-                "descriptionPlaceholder": "Napište popis ve stylu wiki…",
-                "instructionsPlaceholder": "Napište postup přípravy…",
-                "servings": "Porce",
-                "published": "Publikováno (viditelné pro všechny)",
-                "cancel": "Zrušit",
-                "save": "Uložit",
-                "missingNames": "Zadejte prosím název pro: {locales}",
-                "missingTitles": "Zadejte prosím název pro: {locales}"
-            }
+        "comingSoon": {
+            "title": "Recepty brzy přijdou",
+            "text": "Ukázka receptů brzy přijde."
         }
     },
     "header": {
@@ -276,7 +156,7 @@ export default {
             },
             "storage": {
                 "title": "Cookies a místní úložiště",
-                "content": "Tento web nepoužívá žádné analytické ani sledovací služby a návštěvníkům nenastavuje žádné cookies. Písma a ikony se načítají z našeho vlastního serveru. Vaše nastavení (jazyk, tmavý režim, efekty částic) se ukládají pouze ve vašem prohlížeči (local storage) a nejsou nám odesílána. Technicky nezbytné cookie nastavuje pouze přihlášení administrátora do receptové wiki."
+                "content": "Tento web nepoužívá žádné analytické ani sledovací služby a návštěvníkům nenastavuje žádné cookies. Písma a ikony se načítají z našeho vlastního serveru. Vaše nastavení (jazyk, tmavý režim, efekty částic) se ukládají pouze ve vašem prohlížeči (local storage) a nejsou nám odesílána."
             },
             "email": {
                 "title": "Kontakt e-mailem",

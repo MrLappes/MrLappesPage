@@ -1,6 +1,5 @@
 import { createRouter, createWebHistory } from 'vue-router';
 import HomePage from '../components/HomePage.vue';
-import { auth, initAuth } from '../wiki/auth.js';
 
 // The PlatePal Tracker legal pages bring their own full-width layout and
 // background, so the app shell drops the page container and the particle
@@ -97,71 +96,16 @@ const routes = [
     name: 'Waubble',
     component: () => import('../views/Waubble.vue')
   },
-  // --- Recipe wiki (public) ---
+  // --- Recipes showcase ---
   {
-    path: '/wiki',
-    redirect: { name: 'WikiRecipes' }
+    path: '/recipes',
+    name: 'Recipes',
+    component: () => import('../views/showcase/Feed.vue'),
+    meta: trackerLegal
   },
-  {
-    path: '/wiki/recipes',
-    name: 'WikiRecipes',
-    component: () => import('../views/wiki/RecipesList.vue')
-  },
-  {
-    path: '/wiki/recipes/:slug',
-    name: 'WikiRecipe',
-    component: () => import('../views/wiki/RecipeDetail.vue'),
-    props: true
-  },
-  {
-    path: '/wiki/ingredients',
-    name: 'WikiIngredients',
-    component: () => import('../views/wiki/IngredientsList.vue')
-  },
-  {
-    path: '/wiki/ingredients/:slug',
-    name: 'WikiIngredient',
-    component: () => import('../views/wiki/IngredientDetail.vue'),
-    props: true
-  },
-  // --- Recipe wiki (admin) ---
-  {
-    path: '/wiki/admin/login',
-    name: 'WikiAdminLogin',
-    component: () => import('../views/wiki/AdminLogin.vue')
-  },
-  {
-    path: '/wiki/admin',
-    name: 'WikiAdminDashboard',
-    component: () => import('../views/wiki/AdminDashboard.vue'),
-    meta: { requiresAdmin: true }
-  },
-  {
-    path: '/wiki/admin/recipes/new',
-    name: 'WikiAdminRecipeNew',
-    component: () => import('../views/wiki/RecipeEditor.vue'),
-    meta: { requiresAdmin: true }
-  },
-  {
-    path: '/wiki/admin/recipes/:id',
-    name: 'WikiAdminRecipeEdit',
-    component: () => import('../views/wiki/RecipeEditor.vue'),
-    props: true,
-    meta: { requiresAdmin: true }
-  },
-  {
-    path: '/wiki/admin/ingredients/new',
-    name: 'WikiAdminIngredientNew',
-    component: () => import('../views/wiki/IngredientEditor.vue'),
-    meta: { requiresAdmin: true }
-  },
-  {
-    path: '/wiki/admin/ingredients/:id',
-    name: 'WikiAdminIngredientEdit',
-    component: () => import('../views/wiki/IngredientEditor.vue'),
-    props: true,
-    meta: { requiresAdmin: true }
-  },
+  // Old wiki links. The admin pages move in a later task; /recipes/admin has no route yet.
+  { path: '/wiki/admin/:rest(.*)*', redirect: '/recipes/admin' },
+  { path: '/wiki/:rest(.*)*', redirect: '/recipes' },
   { path: '/imprint', redirect: '/impressum' },
   {
     path: '/:pathMatch(.*)*',
@@ -180,16 +124,6 @@ const router = createRouter({
       return { top: 0 };
     }
   }
-});
-
-// Guard admin routes: wait for the initial silent refresh, then require auth.
-router.beforeEach(async (to) => {
-  if (!to.meta.requiresAdmin) return true;
-  if (!auth.ready) await initAuth();
-  if (!auth.isAuthenticated) {
-    return { name: 'WikiAdminLogin' };
-  }
-  return true;
 });
 
 export default router;

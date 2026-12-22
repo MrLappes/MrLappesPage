@@ -8,16 +8,12 @@
     "build": "vite build",
     "build:prod": "vite build",
     "preview": "vite preview",
-    "test": "vitest run"
+    "test": "vitest run",
+    "check:assetlinks": "node scripts/check-assetlinks.mjs"
   },
   "dependencies": {
     "@fortawesome/fontawesome-free": "^7.3.1",
     "@tailwindcss/vite": "^4.3.5",
-    "@tiptap/extension-link": "^2.27.3",
-    "@tiptap/pm": "^2.27.3",
-    "@tiptap/starter-kit": "^2.27.3",
-    "@tiptap/vue-3": "^2.27.3",
-    "dompurify": "^3.5.1",
     "qrcode": "^1.5.4",
     "tailwindcss": "^4.3.5",
     "vue": "^3.5.48",
