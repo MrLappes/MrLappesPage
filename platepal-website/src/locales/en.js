@@ -1,9 +1,57 @@
 export default {
     "showcase": {
         "nav": "Recipes",
-        "comingSoon": {
-            "title": "Recipes are coming soon",
-            "text": "The recipe showcase is coming soon."
+        "feed": {
+            "metaTitle": "Recipes - PlatePal",
+            "metaDescription": "Meals shared by the PlatePal community, with nutrition per serving.",
+            "title": "Recipes",
+            "lead": "Meals people actually cooked and logged, shared by hand-approved posts.",
+            "loadMore": "Load more",
+            "loading": "Loading recipes",
+            "error": "The recipes could not be loaded.",
+            "retry": "Try again",
+            "empty": "No recipes yet."
+        },
+        "filter": {
+            "platform": "Filter by app",
+            "language": "Filter by language",
+            "all": "All",
+            "tracker": "PlatePal Tracker",
+            "platepal": "PlatePal",
+            "de": "Deutsch",
+            "en": "English",
+            "es": "Español"
+        },
+        "card": {
+            "by": "by {name}",
+            "perServing": "{kcal} kcal per serving",
+            "noValues": "No nutrition values shared",
+            "tracked": "Tracked {n} times //",
+            "imageAlt": "Photo of {title}"
+        },
+        "empty": {
+            "platepal": "Coming with the next PlatePal release"
+        },
+        "tester": {
+            "title": "Help us launch: become a tester",
+            "text": "PlatePal Tracker and PlatePal are not public on Google Play yet. Each app needs 12 testers for 14 days. It is free and takes a few short steps on Android.",
+            "note": "Android only. You can leave the test at any time.",
+            "steps": {
+                "group": {
+                    "title": "Join the tester group",
+                    "hint": "Use the Google account of your phone."
+                },
+                "optIn": {
+                    "title": "Become a tester",
+                    "hint": "Open the link with the same Google account and confirm."
+                },
+                "install": {
+                    "title": "Install from Google Play",
+                    "hint": "The store page works once you are a tester."
+                }
+            },
+            "appTracker": "PlatePal Tracker",
+            "appPlatePal": "PlatePal"
         }
     },
     "header": {

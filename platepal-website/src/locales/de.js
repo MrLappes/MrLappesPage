@@ -1,9 +1,57 @@
 export default {
     "showcase": {
         "nav": "Rezepte",
-        "comingSoon": {
-            "title": "Rezepte kommen bald",
-            "text": "Die Rezept-Showcase kommt bald."
+        "feed": {
+            "metaTitle": "Rezepte - PlatePal",
+            "metaDescription": "Mahlzeiten aus der PlatePal-Community, mit Nährwerten pro Portion.",
+            "title": "Rezepte",
+            "lead": "Gerichte, die wirklich gekocht und eingetragen wurden, als von Hand freigegebene Beiträge.",
+            "loadMore": "Mehr laden",
+            "loading": "Rezepte werden geladen",
+            "error": "Die Rezepte konnten nicht geladen werden.",
+            "retry": "Erneut versuchen",
+            "empty": "Noch keine Rezepte."
+        },
+        "filter": {
+            "platform": "Nach App filtern",
+            "language": "Nach Sprache filtern",
+            "all": "Alle",
+            "tracker": "PlatePal Tracker",
+            "platepal": "PlatePal",
+            "de": "Deutsch",
+            "en": "English",
+            "es": "Español"
+        },
+        "card": {
+            "by": "von {name}",
+            "perServing": "{kcal} kcal pro Portion",
+            "noValues": "Keine Nährwerte geteilt",
+            "tracked": "{n}-mal getrackt //",
+            "imageAlt": "Foto von {title}"
+        },
+        "empty": {
+            "platepal": "Kommt mit dem nächsten PlatePal-Release"
+        },
+        "tester": {
+            "title": "Hilf uns beim Start: werde Tester",
+            "text": "PlatePal Tracker und PlatePal sind noch nicht öffentlich bei Google Play. Jede App braucht 12 Tester für 14 Tage. Es ist kostenlos und auf Android in wenigen kurzen Schritten erledigt.",
+            "note": "Nur Android. Du kannst den Test jederzeit verlassen.",
+            "steps": {
+                "group": {
+                    "title": "Tritt der Testergruppe bei",
+                    "hint": "Nimm das Google-Konto deines Handys."
+                },
+                "optIn": {
+                    "title": "Werde Tester",
+                    "hint": "Öffne den Link mit demselben Google-Konto und bestätige."
+                },
+                "install": {
+                    "title": "Installiere die App aus Google Play",
+                    "hint": "Die Store-Seite funktioniert, sobald du Tester bist."
+                }
+            },
+            "appTracker": "PlatePal Tracker",
+            "appPlatePal": "PlatePal"
         }
     },
     "header": {

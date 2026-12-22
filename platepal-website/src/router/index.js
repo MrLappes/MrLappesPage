@@ -1,5 +1,6 @@
 import { createRouter, createWebHistory } from 'vue-router';
 import HomePage from '../components/HomePage.vue';
+import { applyRobots } from './seo.js';
 
 // The PlatePal Tracker legal pages bring their own full-width layout and
 // background, so the app shell drops the page container and the particle
@@ -101,7 +102,13 @@ const routes = [
     path: '/recipes',
     name: 'Recipes',
     component: () => import('../views/showcase/Feed.vue'),
-    meta: trackerLegal
+    meta: { ...trackerLegal, titleKey: 'showcase.feed.metaTitle', descriptionKey: 'showcase.feed.metaDescription' }
+  },
+  {
+    path: '/go/test/:app(tracker|platepal)',
+    name: 'GoTest',
+    component: () => import('../views/showcase/GoTest.vue'),
+    meta: { ...trackerLegal, robots: 'noindex', titleKey: 'showcase.tester.title' }
   },
   // Old wiki links. The admin pages move in a later task; /recipes/admin has no route yet.
   { path: '/wiki/admin/:rest(.*)*', redirect: '/recipes/admin' },
@@ -125,5 +132,7 @@ const router = createRouter({
     }
   }
 });
+
+router.afterEach(applyRobots);
 
 export default router;

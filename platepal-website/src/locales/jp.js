@@ -1,9 +1,58 @@
 export default {
+    // Machine-drafted, marked for review by a native speaker (spec 5.21).
     "showcase": {
         "nav": "レシピ",
-        "comingSoon": {
-            "title": "レシピは近日公開",
-            "text": "レシピのショーケースは近日公開予定です。"
+        "feed": {
+            "metaTitle": "レシピ - PlatePal",
+            "metaDescription": "PlatePal コミュニティが共有した食事。1食あたりの栄養価つき。",
+            "title": "レシピ",
+            "lead": "実際に作って記録された食事を、手作業で承認した投稿として紹介します。",
+            "loadMore": "さらに読み込む",
+            "loading": "レシピを読み込み中",
+            "error": "レシピを読み込めませんでした。",
+            "retry": "もう一度試す",
+            "empty": "まだレシピはありません。"
+        },
+        "filter": {
+            "platform": "アプリで絞り込む",
+            "language": "言語で絞り込む",
+            "all": "すべて",
+            "tracker": "PlatePal Tracker",
+            "platepal": "PlatePal",
+            "de": "Deutsch",
+            "en": "English",
+            "es": "Español"
+        },
+        "card": {
+            "by": "{name} さん",
+            "perServing": "1食あたり {kcal} kcal",
+            "noValues": "栄養価は共有されていません",
+            "tracked": "{n}回記録 //",
+            "imageAlt": "{title} の写真"
+        },
+        "empty": {
+            "platepal": "次の PlatePal リリースで登場"
+        },
+        "tester": {
+            "title": "リリースにご協力ください：テスターになる",
+            "text": "PlatePal Tracker と PlatePal は、まだ Google Play で一般公開されていません。どちらのアプリにも、14日間参加する12人のテスターが必要です。無料で、Android でいくつかの短いステップで完了します。",
+            "note": "Android のみ。テストはいつでもやめられます。",
+            "steps": {
+                "group": {
+                    "title": "テスターグループに参加する",
+                    "hint": "スマートフォンの Google アカウントを使ってください。"
+                },
+                "optIn": {
+                    "title": "テスターになる",
+                    "hint": "同じ Google アカウントでリンクを開いて確定します。"
+                },
+                "install": {
+                    "title": "Google Play からインストールする",
+                    "hint": "テスターになると、ストアページが使えるようになります。"
+                }
+            },
+            "appTracker": "PlatePal Tracker",
+            "appPlatePal": "PlatePal"
         }
     },
     "header": {

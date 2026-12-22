@@ -2,6 +2,7 @@ import { createApp } from 'vue'
 import { createI18n } from 'vue-i18n'
 import App from './App.vue'
 import router from './router'
+import { installDocumentMeta } from './router/seo.js'
 import en from './locales/en'
 import de from './locales/de'
 import cs from './locales/cs'
@@ -35,4 +36,5 @@ const i18n = createI18n({
 const app = createApp(App)
 app.use(router)
 app.use(i18n)
+installDocumentMeta(router, i18n)
 app.mount('#app')

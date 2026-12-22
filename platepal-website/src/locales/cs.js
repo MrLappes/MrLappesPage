@@ -1,9 +1,58 @@
 export default {
+    // Machine-drafted, marked for review by a native speaker (spec 5.21).
     "showcase": {
         "nav": "Recepty",
-        "comingSoon": {
-            "title": "Recepty brzy přijdou",
-            "text": "Ukázka receptů brzy přijde."
+        "feed": {
+            "metaTitle": "Recepty - PlatePal",
+            "metaDescription": "Jídla sdílená komunitou PlatePal s výživovými hodnotami na porci.",
+            "title": "Recepty",
+            "lead": "Jídla, která lidé opravdu uvařili a zapsali, jako ručně schválené příspěvky.",
+            "loadMore": "Načíst další",
+            "loading": "Načítání receptů",
+            "error": "Recepty se nepodařilo načíst.",
+            "retry": "Zkusit znovu",
+            "empty": "Zatím žádné recepty."
+        },
+        "filter": {
+            "platform": "Filtrovat podle aplikace",
+            "language": "Filtrovat podle jazyka",
+            "all": "Vše",
+            "tracker": "PlatePal Tracker",
+            "platepal": "PlatePal",
+            "de": "Deutsch",
+            "en": "English",
+            "es": "Español"
+        },
+        "card": {
+            "by": "od {name}",
+            "perServing": "{kcal} kcal na porci",
+            "noValues": "Výživové hodnoty nesdíleny",
+            "tracked": "Zaznamenáno {n}× //",
+            "imageAlt": "Fotka: {title}"
+        },
+        "empty": {
+            "platepal": "Přijde s dalším vydáním PlatePal"
+        },
+        "tester": {
+            "title": "Pomoz nám se startem: staň se testerem",
+            "text": "PlatePal Tracker a PlatePal zatím nejsou na Google Play veřejně dostupné. Každá aplikace potřebuje 12 testerů na 14 dní. Je to zdarma a na Androidu to zabere pár krátkých kroků.",
+            "note": "Pouze Android. Test můžeš kdykoli opustit.",
+            "steps": {
+                "group": {
+                    "title": "Přidej se do skupiny testerů",
+                    "hint": "Použij účet Google ze svého telefonu."
+                },
+                "optIn": {
+                    "title": "Staň se testerem",
+                    "hint": "Otevři odkaz se stejným účtem Google a potvrď."
+                },
+                "install": {
+                    "title": "Nainstaluj aplikaci z Google Play",
+                    "hint": "Stránka v obchodě funguje, jakmile jsi tester."
+                }
+            },
+            "appTracker": "PlatePal Tracker",
+            "appPlatePal": "PlatePal"
         }
     },
     "header": {
