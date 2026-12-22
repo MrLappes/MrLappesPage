@@ -14,18 +14,18 @@ const dir = resolve(process.cwd(), 'src/content/tracker-legal') + '/'
 const read = (name) => readFileSync(dir + name, 'utf8')
 
 // SHA-256 of the copies of docs/legal/ in the PlatePal Tracker repository
-// (commit 1d5d0fd). The tracker repo is the source of truth and is not
+// (commit ba53cc1). The tracker repo is the source of truth and is not
 // available in this repo's CI, so the copies are pinned here. When the texts
 // change there: copy the files, then update these hashes in the same commit.
 const PINNED = {
-  'privacy.de.md': 'b8c332010705cf501f559e085e840f6256c4cff089db1a057f7694b8e9d06af0',
-  'privacy.en.md': '5395ba03900c0ba3d6b4ed0048746d266a6aed84c4b826e8868df565004c0cd2',
+  'privacy.de.md': 'bfb205739b5a2d055c1294c336bde29a5c92c16cc8d46eaf7077e9be37cd455a',
+  'privacy.en.md': '268e674ac1862d43e16eb47fbf3dc8e295f38ecc0d8cc1489099394e417e9df2',
   'terms.de.md': 'b51c148e63467f7d1eec8548c2f115b2024bfe2dbdf9b2d50787abe6d0840f62',
   'terms.en.md': 'bd242e8bc69494da6e18faf6478a6c038736c0c5b66543e18ec01736eab82b01',
   'delete-account.de.md': '591ad77ee7fdf16f4699fafe867c12cdb5431b88dae35eded7eed92c20b527a3',
   'delete-account.en.md': 'b3aa02ddaada527bc8b7a5ed065b45a3c4044b3e6b1a4acb4e48b52c99574062',
-  'community-rules.de.md': 'c77851bd007e8e0b05b8252703050b4539513e542f4fd16ba344c1398326836b',
-  'community-rules.en.md': 'cade1339f95c8f108576034a09d694ea41bee0330c76288565acbafc7a244b86',
+  'community-rules.de.md': '9b50ed3e0351976c67590df9b13703a8ce9c5589bb97d78fed883e909cac6dca',
+  'community-rules.en.md': '74c0d01e765dafcf5b515d7ce407d9ce847685a582461c3afd9543f6289254bb',
 }
 
 const DOCS = ['privacy', 'terms', 'ai-notice', 'delete-account', 'community-rules', 'impressum']
